@@ -111,6 +111,8 @@ Write:
 
 - `create_product`, `update_product` (also `cost`, `sku`, `sold_out_today`, `tax_exempt` and `tax_choice`, whose ids come from `get_shop_overview`: an id the shop does not have is refused with `unknown_tax`; `clear_cost` empties the cost), `update_variant`, `duplicate_product`, `restore_product`
 - `set_variants` (destructive: replaces every variant)
+- `set_product_choices` (destructive: replaces every choice group, such as sugar level or topping; a choice of the same name keeps its ID, and the answer lists what was there before)
+- `open_photo_box` (an upload box in the chat, up to 12 products, or those still without a photo when none is named), `create_photo_upload` and `add_product_photo` (see [Product photos](#product-photos))
 - `archive_product` (destructive)
 - `adjust_stock`, `receive_stock` (a purchase price becomes the cost; a `total` is recorded as Belanja), `record_waste`
 - `set_recipe`, `record_production` (needs Resep & bahan baku on)
@@ -132,7 +134,17 @@ Tools that write over something (`update_product`, `update_variant`, `adjust_sto
 
 `update_variant` writes only that size and only what is sent, so several sizes can be changed at once. A variant's stock changes only through the stock route: with only a price, cost, SKU or weight, stock is left alone and a sale made in between stays sold. Pass `expected_stock` with a stock change to have it refused (`stock_changed`) when the stock moved since the agent read it.
 
-An agent can never reach payment settings and methods, payment confirmation, asking the gateway again about a payment (**Cek status pembayaran**), erasing a customer's data, balance withdrawals, bank and payout accounts, the shop's own payment gateway account, staff, domains, billing and plan, the page builder, or images. The counter's own work stays in the dashboard and the Kasir too: devices and pairing, PINs, shifts and the cash drawer, ringing up a sale, the kitchen and tables, outlets, which apps run, the points programme's settings, crew, stock counts (including the morning count of daily stock), voiding an order, the catalogue's order, attendance and payroll, taking and seating reservations, Excel import and export, shelf labels and **Buat kode**, a category's kitchen station and its no-prep switch, and where a product is sold (`sell_on`, read by `get_product`; `sold_out_today` only marks today's Habis hari ini at the online outlet). An expense can be recorded, paid, corrected and restored, but deleting one or undoing a payment stays in Keuangan.
+An agent can never reach payment settings and methods, payment confirmation, asking the gateway again about a payment (**Cek status pembayaran**), erasing a customer's data, balance withdrawals, bank and payout accounts, the shop's own payment gateway account, staff, domains, billing and plan, the page builder, or taking a photo off a product. The counter's own work stays in the dashboard and the Kasir too: devices and pairing, PINs, shifts and the cash drawer, ringing up a sale, the kitchen and tables, outlets, which apps run, the points programme's settings, crew, stock counts (including the morning count of daily stock), voiding an order, the catalogue's order, attendance and payroll, taking and seating reservations, Excel import and export, shelf labels and **Buat kode**, a category's kitchen station and its no-prep switch, and where a product is sold (`sell_on`, read by `get_product`; `sold_out_today` only marks today's Habis hari ini at the online outlet). An expense can be recorded, paid, corrected and restored, but deleting one or undoing a payment stays in Keuangan.
+
+## Product photos
+
+| Client                                                 | How                                                                                                                                |
+| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| ChatGPT, Claude in a browser                           | Ask for it ("add photos to my products"). `open_photo_box` shows a box in the chat: pick a photo per product, then **Simpan**.     |
+| Claude Code, Codex and other agents with a terminal    | `create_photo_upload` gives an address to `PUT` one file to, valid for 15 minutes. Then `add_product_photo` with its `upload_key`. |
+| A client that shows no box, or cannot open the gallery | The product's page in the backoffice; `open_photo_box` answers with the link.                                                      |
+
+JPEG, PNG or WebP, 10 MB at most; the box shrinks a larger photo by itself. The first photo of your own replaces a **foto contoh**. Any other photo is kept, and the new one becomes the main photo in the box, or with `cover: true`. How many a product takes depends on the plan (`plan_limit`). `list_products` says per product whether its `photo` is `own`, `sample` or `none`. A photo attached to a chat message is not passed on to Sepetak: choose it in the box.
 
 ## Rules for agents
 
