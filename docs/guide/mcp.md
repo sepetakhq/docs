@@ -11,7 +11,7 @@ A merchant can connect an AI assistant to their shops over the Model Context Pro
 - **Endpoint:** `https://mcp.sepetak.com/mcp` (Streamable HTTP, stateless, JSON responses)
 - **Sign-in:** OAuth for Claude and ChatGPT, or an API key for every other client
 
-Keys and sign-ins work only at this endpoint. The storefront API takes no key, and neither works on the storefront or admin API ([Access](/guide/access)).
+Keys and sign-ins for MCP work only at this endpoint. The [storefront API](/guide/access) takes no key, and the [merchant API](/merchant) takes its own, starting with `sak_`.
 
 ## Claude and ChatGPT
 
@@ -21,7 +21,7 @@ The connection stays while you use it. Change its shops or revoke it any time in
 
 ## Claude Code, Cursor, VS Code and other clients
 
-Create a key in the backoffice: **Akun** → **Asisten AI Anda** → **Buat kunci API**. Give it a name, tick its shops with an access level each (**Baca saja** or **Baca & ubah**, as on the sign-in screen) and pick a lifetime of 30, 90 or 365 days, or none. The secret starts with `spk_` and is shown once; copy it then. A shop's own card (**Domain & API**, or **Asisten AI** for a shop without a storefront, → **Asisten AI toko ini**) also makes a key for that one shop.
+Create a key in the backoffice: **Akun** → **Asisten AI Anda** → **Buat kunci asisten AI**. Give it a name, tick its shops with an access level each (**Baca saja** or **Baca & ubah**, as on the sign-in screen) and pick a lifetime of 30, 90 or 365 days, or none. The secret starts with `spk_` and is shown once; copy it then. A shop's own card (**Domain & API**, or **API & asisten AI** for a shop without a storefront, → **Asisten AI toko ini**) also makes a key for that one shop.
 
 Claude Code:
 
@@ -80,6 +80,7 @@ A call the shop rules refuse never reaches the shop, and its error carries the c
 - One key or connection is one person, on the shops they chose.
 - Each person manages their own keys and connections under **Akun** → **Asisten AI Anda**. A shop's owner sees every key and connection that reaches the shop and can take the shop out of any of them (**Cabut dari toko ini**); the rest of that key keeps working.
 - An operator account connects like any account: only to shops it is an owner or staff member of, with that role. A key never carries operator reach to other shops.
+- Changing or resetting the password stops that person's keys and connections; make or approve them again.
 - Leaving a shop takes it out of that person's keys and connections; one left with no shop stops working.
 - The plan's API access caps what an agent can do on each shop: `none` refuses its calls, `read` allows the read tools only. Today every plan includes write.
 - An app that asked for read access only cannot be widened to write later from the backoffice; connect it again from the app.

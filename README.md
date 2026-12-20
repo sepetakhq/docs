@@ -1,15 +1,17 @@
 # Sepetak docs
 
-The source of [docs.sepetak.com](https://docs.sepetak.com): how to build a storefront on a Sepetak shop with the storefront API. Docusaurus for the guide, [Scalar](https://scalar.com) for the reference at `/api` (rendered in the browser from the committed specs, pinned CDN version), static, deployed by Cloudflare Pages on every push to `main`.
+The source of [docs.sepetak.com](https://docs.sepetak.com): how to connect a system to a shop (the merchant API, `/merchant`, in Indonesian) and how to build a storefront on one (the storefront API). Docusaurus for the guides, [Scalar](https://scalar.com) for the references at `/merchant/api` and `/api` (rendered in the browser from the committed specs, pinned CDN version), static, deployed by Cloudflare Pages on every push to `main`.
 
 ## What is where
 
-| Path                                                                               | What                                                                                              | Edited by           |
-| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------- |
-| `docs/index.md`, `docs/guide/*.md`                                                 | The guide                                                                                         | hand                |
-| `specs/<version>.json`                                                             | The OpenAPI document per API version, copied from `https://sepetak.com/openapi.json`              | `npm run spec:sync` |
-| `docs/changelog.md`                                                                | What each version changed (`info.x-changes`)                                                      | `npm run generate`  |
-| `build/**/*.md`, `build/llms.txt`, `build/llms-full.txt`, `build/api/reference.md` | The site for machines: every page as Markdown at its route plus `.md`, plus the index agents read | `npm run build`     |
+| Path                                                                               | What                                                                                                                                                                                       | Edited by           |
+| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------- |
+| `docs/index.md`, `docs/guide/*.md`                                                 | The guide                                                                                                                                                                                  | hand                |
+| `specs/<version>.json`                                                             | The OpenAPI document per API version, copied from `https://sepetak.com/openapi.json`                                                                                                       | `npm run spec:sync` |
+| `docs/merchant/*.md`                                                               | The merchant API guide, Indonesian                                                                                                                                                         | hand                |
+| `specs/merchant-v1.json`                                                           | The merchant API's OpenAPI document, copied from `https://api.sepetak.com/api/merchant/v1/openapi.json`; until that is live, from `backend/internal/httpapi/openapi/` in the platform repo | `npm run spec:sync` |
+| `docs/changelog.md`                                                                | What each version changed (`info.x-changes`)                                                                                                                                               | `npm run generate`  |
+| `build/**/*.md`, `build/llms.txt`, `build/llms-full.txt`, `build/api/reference.md` | The site for machines: every page as Markdown at its route plus `.md`, plus the index agents read                                                                                          | `npm run build`     |
 
 Nothing about the API's shape is written here by hand. The platform generates the spec from its own types; this repo renders it. If the reference is wrong, the fix is in the platform.
 
@@ -23,7 +25,7 @@ npm test             # the scripts
 npm run lint         # prettier + markdownlint on hand-written pages
 ```
 
-When the platform releases a new API version:
+When the platform releases, the `Spec sync` workflow opens a PR with the new specs (daily, or run it by hand). To do it yourself:
 
 ```sh
 npm run spec:sync    # pulls every version sepetak.com serves into specs/
@@ -31,7 +33,14 @@ npm run generate     # regenerates the changelog
 git add specs docs && git commit
 ```
 
-CI fails when `specs/` differs from the live API or when the changelog is stale, so a spec change always lands as a reviewable diff.
+CI fails when the changelog is stale, or when the merchant guide names a path, field, error code or sample the spec does not have. It never asks the live API: a PR here must not depend on what the platform shipped.
+
+Two checks need the platform and run by hand before a release:
+
+```sh
+SEPETAK_BACKEND=../sepetak-platform/backend npm test     # the limits pages against the code
+SEPETAK_API=http://localhost:8090/api/merchant/v1 SEPETAK_KEY=sak_... npm run samples   # every program in the guide
+```
 
 ## Versions
 

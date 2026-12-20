@@ -1,0 +1,102 @@
+---
+title: Ubah harga dan produk
+description: Kirim harga untuk 100 barang sekaligus, buat dan ubah produk, dan pasang foto dari server Anda.
+sidebar_position: 20
+---
+
+# Ubah harga dan produk
+
+Perlu izin **Harga & produk**. Produk dengan varian: kode, harga, dan modalnya ada di varian.
+
+## Produk baru
+
+```sh title="produk-baru.sh"
+curl -s "https://api.sepetak.com/api/merchant/v1/shops/$SEPETAK_SHOP/products" \
+  -H "Authorization: Bearer $SEPETAK_KEY" \
+  -d '{
+    "name": "Kopi Susu Gula Aren",
+    "status": "published",
+    "category": "Kopi",
+    "weight_grams": 350,
+    "options": [{"name": "Ukuran", "values": ["Regular", "Large"]}],
+    "variants": [
+      {"options": {"Ukuran": "Regular"}, "sku": "KSG-R", "price": 18000},
+      {"options": {"Ukuran": "Large"}, "sku": "KSG-L", "price": 23000}
+    ]
+  }'
+```
+
+- Tanpa varian, tulis `sku` dan `price` langsung di produknya dan hilangkan `options` dan `variants`.
+- Tanpa `status`, produk menjadi `draft` dan belum dijual.
+- `category` memakai nama. Kategorinya dibuat kalau belum ada. Sudah punya `key`-nya? Pakai `category_key`.
+- Stok mulai dari 0. Toko diingatkan saat tersisa 12; ganti dengan `min_stock`, `0` berarti hanya saat habis.
+- Dijual per kg, liter, atau meter? Kelipatannya mulai dari 0,1. Untuk menjual 1,25 kg, kirim `"qty_step": 0.25`. `qty_min` adalah jumlah paling sedikit. Isi juga `min_stock`, karena bawaannya hanya 0,012.
+
+**`sku` wajib, karena itu yang membuat pengulangan aman.** Jawaban hilang di jalan? Kirim lagi. Kalau yang pertama ternyata berhasil, jawabannya `409 sku_taken` dengan `details.product_id`: itulah produk Anda. Kalau `details.archived` bernilai `true`, kodenya ada di produk yang diarsipkan. Aktifkan lagi dengan `{"archived": false}`, jangan buat yang kedua.
+
+Ribuan produk sekaligus? Impor Excel di backoffice lebih cepat.
+
+## Harga
+
+Paling banyak 100 barang per panggilan, menurut `sku` atau ID kami. Semua tersimpan, atau tidak sama sekali.
+
+```sh title="harga.sh"
+curl -s "https://api.sepetak.com/api/merchant/v1/shops/$SEPETAK_SHOP/prices" \
+  -H "Authorization: Bearer $SEPETAK_KEY" \
+  -d '{"lines": [
+        {"sku": "KSG-R", "price": 19000},
+        {"sku": "KSG-L", "price": 24000, "cost": 9000}
+      ]}'
+```
+
+- `price` adalah harga sebelum promosi, dan berlaku saat itu juga di toko online dan Kasir.
+- `cost` perlu izin **Harga modal**. Field yang tidak dikirim tidak berubah.
+- Satu baris salah? Tidak ada yang tersimpan. `details.lines` menyebut baris dan sebabnya ([Kesalahan](/merchant/kesalahan)).
+- Mengirim ulang isi yang sama tidak mengubah apa pun.
+
+Pemilik toko bisa melihat harga lama dan baru di backoffice, dan mendapat email kalau lebih dari 20 barang berubah.
+
+## Ubah produk
+
+`PATCH /shops/{shop}/products/{id}` mengubah hanya field yang Anda kirim dan menjawab produk utuh.
+
+```sh title="ubah-produk.sh"
+curl -s -X PATCH "https://api.sepetak.com/api/merchant/v1/shops/$SEPETAK_SHOP/products/$SEPETAK_PRODUCT" \
+  -H "Authorization: Bearer $SEPETAK_KEY" \
+  -d '{"description": "Espresso, susu segar, dan gula aren."}'
+```
+
+- `null` hanya untuk mengosongkan field yang memang boleh kosong, seperti `description`. Di field lain ditolak, jadi hilangkan yang tidak berubah.
+- Jangan mengirim balik seluruh produk yang Anda baca: field seperti `images` dan `created_at` ditolak.
+- Tidak ada hapus produk. `{"archived": true}` menyimpannya, `false` mengembalikannya.
+- Varian tidak bisa ditambah atau dihapus di sini. Harga varian lewat `/prices`.
+
+Varian yang belum punya kode diisi lewat alamatnya sendiri, satu per satu. `weight_grams` juga bisa:
+
+```sh title="kode-varian.sh"
+curl -s -X PATCH "https://api.sepetak.com/api/merchant/v1/shops/$SEPETAK_SHOP/products/$SEPETAK_PRODUCT/variants/$SEPETAK_VARIANT" \
+  -H "Authorization: Bearer $SEPETAK_KEY" \
+  -d '{"sku": "KSG-R"}'
+```
+
+## Foto
+
+Tiga langkah: minta alamat unggah, kirim berkasnya, lalu pasang ke produk. Contoh ini memakai `jq` untuk membaca jawabannya.
+
+```sh title="foto.sh"
+API="https://api.sepetak.com/api/merchant/v1/shops/$SEPETAK_SHOP"
+KUNCI="Authorization: Bearer $SEPETAK_KEY"
+
+unggah=$(curl -s "$API/image-uploads" -H "$KUNCI" -d '{"content_type": "image/jpeg"}')
+
+curl -sf --upload-file kopi.jpg -H 'Content-Type: image/jpeg' "$(echo "$unggah" | jq -r .url)"
+
+curl -s "$API/products/$SEPETAK_PRODUCT/images" -H "$KUNCI" \
+  -d "{\"upload_id\": $(echo "$unggah" | jq .upload_id), \"alt\": \"Kopi susu gula aren dalam gelas\"}"
+```
+
+- JPEG, PNG, atau WebP, paling besar 10 MB. Foto pertama menjadi sampul.
+- Langkah kedua tidak memakai kunci API. Pakai `url` dan `headers` apa adanya.
+- `status` `processing` berarti fotonya sudah tampil dan ukuran kecilnya sedang dibuat. `refused` berarti berkasnya tidak bisa dipakai; `reason` menyebut sebabnya.
+- `sizes` berisi ukuran kecilnya, siap pakai, setelah `status` `ready`.
+- Urutan: `PUT /shops/{shop}/products/{id}/images/order` dengan semua ID fotonya; `details.missing` menyebut yang tertinggal. Hapus: `DELETE /shops/{shop}/products/{id}/images/{image}`.

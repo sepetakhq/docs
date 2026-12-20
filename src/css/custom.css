@@ -47,3 +47,11 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* A wide table scrolls inside itself on a phone; a column of prose is not
+   squeezed to one word a line first. */
+@media (max-width: 640px) {
+  .markdown td {
+    min-width: 8.5rem;
+  }
+}

@@ -18,6 +18,8 @@ Old versions stay served. See [Versions](/guide/versions).
 - products and lines carry a unit
 - storefront config says whether to show the Sepetak badge
 - storefront config names the shop's time zone
+- storefront config says whether GoSend/Grab can be quoted
+- rate options say their delivery type
 
 Reference: [2026-10-20](/api) (pick it in the document switcher) · [openapi.json](https://sepetak.com/openapi.json?version=2026-10-20)
 

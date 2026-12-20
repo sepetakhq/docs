@@ -8,9 +8,11 @@
 4. Keep the page short. State rules the server enforces; put explanations in the reference, where the shape is.
 5. `npm run lint && npm run build`.
 
+The merchant guide (`docs/merchant/`) is Indonesian, says Anda, and shows only what the committed spec has: pages and `<!-- part:... -->` blocks of a later release stay hidden until the spec sync brings their routes (`scripts/parts.mjs`; webhooks have a switch there). The tests check every release. A code block with a `title` is a whole program that `npm run samples` runs; add its name to the test. A new limit gets a row in `LIMITS` in `scripts/scripts.test.mjs` with the file it comes from.
+
 ## When the API changes
 
-The platform is the source of truth. After it deploys:
+The platform is the source of truth. The `Spec sync` workflow opens a PR within a day; by hand:
 
 ```sh
 npm run spec:sync && npm run generate

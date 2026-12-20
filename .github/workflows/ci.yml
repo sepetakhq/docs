@@ -16,11 +16,8 @@ jobs:
           cache: npm
       - run: npm ci
 
-      # The audit trail: specs/ must equal what sepetak.com serves, and the
-      # generated pages must equal what specs/ produce. Either drifting is a
-      # failed build, never a silently stale site.
-      - name: specs match the live API
-        run: npm run spec:check
+      # The generated page must equal what specs/ produce. Whether specs/ equals
+      # what the platform serves is spec-sync.yml's job, not a PR's.
       - name: changelog is committed
         run: |
           npm run generate
@@ -32,4 +29,4 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - name: machine-readable outputs exist
-        run: test -s build/llms.txt && test -s build/llms-full.txt && test -s build/api/reference.md && test -s build/guide/checkout.md
+        run: test -s build/llms.txt && test -s build/llms-full.txt && test -s build/api/reference.md && test -s build/guide/checkout.md && test -s build/merchant/api/reference.md && test -s build/merchant/penjualan.md

@@ -8,6 +8,7 @@
     "generate": "node scripts/changelog.mjs",
     "spec:sync": "node scripts/spec-sync.mjs",
     "spec:check": "node scripts/spec-sync.mjs --check",
+    "samples": "node scripts/samples.mjs",
     "serve": "docusaurus serve",
     "clear": "docusaurus clear",
     "test": "node --test scripts/scripts.test.mjs",
@@ -53,6 +54,6 @@
   "engines": {
     "node": ">=20"
   },
-  "description": "docs.sepetak.com \u2014 the Sepetak storefront API, for people and for their AI.",
+  "description": "docs.sepetak.com \u2014 the Sepetak merchant and storefront APIs, for people and for their AI.",
   "license": "MIT"
 }

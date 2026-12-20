@@ -8,7 +8,7 @@ sidebar_position: 1
 
 The storefront API takes no API key. The shop is the host you call.
 
-API keys exist only for AI agents a merchant connects over MCP, and they work only at the MCP endpoint, never on the storefront or admin API ([Connect AI](/guide/mcp)).
+Keys belong to the other two doors, and none opens another's: `sak_` keys open the [merchant API](/merchant), `spk_` keys open [MCP](/guide/mcp).
 
 | From      | Rule                                                                                                                                                |
 | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -19,7 +19,21 @@ API keys exist only for AI agents a merchant connects over MCP, and they work on
 
 The shop owner attaches your site's domain in the backoffice: **Pengaturan → Domain & API** → **Domain**. Mula, Tumbuh and Skala include own domains. On Gratis, the owner buys the **Domain sendiri** add-on first, one slot per hostname.
 
-The API matches your origin by hostname only, over `http` or `https`; the port does not matter. Production does not accept `localhost` or an IP address as an origin, and neither can be attached. During development, call the API through your dev server's proxy, or from a hostname you have attached.
+The API matches your origin by hostname only, over `http` or `https`; the port does not matter. Production does not accept `localhost` or an IP address as an origin, and neither can be attached. During development, call the API through your dev server's proxy and have the proxy remove the `Origin` header. A proxy forwards the browser's `http://localhost:…` by default, and the API answers that with `403 forbidden`. With Vite:
+
+```js title="vite.config.js"
+export default {
+  server: {
+    proxy: {
+      '/api': {
+        target: 'https://bakery.sepetak.com',
+        changeOrigin: true,
+        configure: (proxy) => proxy.on('proxyReq', (req) => req.removeHeader('origin')),
+      },
+    },
+  },
+};
+```
 
 ## Requests from a browser
 

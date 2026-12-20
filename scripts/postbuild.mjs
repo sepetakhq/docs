@@ -6,7 +6,8 @@
 //   build/api/reference.md the current API as plain Markdown, derived from
 //                          the spec (Scalar renders /api in the browser, so
 //                          there is no page source to mirror)
-//   build/api.md           a pointer to api/reference.md, for the guessed URL
+//   build/merchant/api/reference.md  the same for the merchant API
+//   build/api.md, build/merchant/api.md  pointers to them, for the guessed URL
 //   build/llms.txt         the index (llmstxt.org)
 //   build/llms-full.txt    everything above in one file
 //
@@ -16,7 +17,8 @@ import {existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync} from 'n
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
-import {readSpec, specVersions} from './specs.mjs';
+import {LIVE_SPEC_URL, MERCHANT_SPEC_URL, readMerchantSpec, readSpec, specVersions} from './specs.mjs';
+import {hiddenPages, outsideCode, publish} from './parts.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const SITE = 'https://docs.sepetak.com';
@@ -33,6 +35,7 @@ export function docRoutes(root = ROOT) {
       .filter((m) => m.permalink && m.source)
       // A metadata file can outlive its doc (the cache is not cleared on delete).
       .filter((m) => existsSync(join(root, m.source.replace(/^@site\//, ''))))
+      .filter((m) => !hiddenPages().some((id) => m.source.endsWith(`docs/${id}.md`)))
       .map((m) => ({
         permalink: m.permalink,
         title: m.title,
@@ -50,9 +53,8 @@ export function docRoutes(root = ROOT) {
 // fenced block, and site links point at the Markdown mirrors, so an agent
 // reading one .md file can follow every link without landing on HTML.
 export function toPlainMarkdown(src) {
-  return (
-    src
-      .replace(/^---\n[\s\S]*?\n---\n/, '')
+  const md = outsideCode(src.replace(/^---\n[\s\S]*?\n---\n/, ''), (prose) =>
+    prose
       .split('\n')
       .filter((l) => !/^import .* from ['"].*['"];?$/.test(l))
       .map((l) => {
@@ -65,70 +67,138 @@ export function toPlainMarkdown(src) {
       .join('\n')
       .replace(/\(pathname:\/\/\//g, `(${SITE}/`)
       .replace(/\]\(\/([^)#\s]*)(#[^)\s]*)?\)/g, (_, path, hash = '') =>
-        path === 'api' ? `](${SITE}/api/reference.md${hash})` : `](${SITE}/${path || 'index'}.md${hash})`,
+        /^(merchant\/)?api$/.test(path)
+          ? `](${SITE}/${path}/reference.md${hash})`
+          : `](${SITE}/${path || 'index'}.md${hash})`,
       )
-      .replace(/\n{3,}/g, '\n\n')
-      .trim() + '\n'
+      .replace(/\n{3,}/g, '\n\n'),
   );
+  return md.trim() + '\n';
 }
 
-// The spec as Markdown: every operation, its summary, and the fields of its
-// request and 200 response flattened to dotted paths -- the shape a model
-// needs to write a correct call.
-export function referenceMarkdown(spec) {
-  const out = [`# Sepetak storefront API ${spec.info.version}`, '', spec.info.description, ''];
-  out.push('Base URL: `https://<shop>.sepetak.com/api/v1`. Every error is the `Error` schema below.', '');
+// The error codes a response's description names: "`a`: why" at the start of
+// a paragraph, or the plain list "`a`, `b`". Not the ones its prose mentions.
+export function codesOf(description = '') {
+  return [...description.matchAll(/(?:^|\n\n)`(\w+)`(?=:|((?:, `\w+`)*)$)/g)].flatMap(([, first, rest]) => [
+    first,
+    ...[...(rest ?? '').matchAll(/\w+/g)].map((m) => m[0]),
+  ]);
+}
+
+// A spec as Markdown: every operation with its parameters, body, answer and
+// error codes, the fields flattened to dotted paths -- the shape a model needs
+// to write a correct call. A named schema is printed once, under Schemas, and
+// named where it is used.
+export function referenceMarkdown(spec, base = '`https://<shop>.sepetak.com/api/v1`') {
+  const name = spec.info.title ?? 'Sepetak storefront API';
+  const out = [`# ${name} ${spec.info.version}`, '', spec.info.description, ''];
+  out.push(`Base URL: ${base}. Every error is the \`Error\` schema below.`, '');
   for (const [path, item] of Object.entries(spec.paths)) {
     for (const [method, op] of Object.entries(item)) {
       out.push(`## ${method.toUpperCase()} ${path}`, '');
       if (op.summary) out.push(op.summary, '');
+      if (op.description && op.description !== op.summary) out.push(op.description, '');
+      if (op.parameters?.length) out.push('Parameters:', '', ...op.parameters.map(paramLine), '');
       const req = op.requestBody?.content?.['application/json']?.schema;
       if (req) out.push('Request:', '', ...fieldLines(req), '');
-      const res = op.responses?.['200']?.content?.['application/json']?.schema;
-      if (res) out.push('Response 200:', '', ...fieldLines(res), '');
+      const errors = [];
+      for (const [status, res] of Object.entries(op.responses ?? {})) {
+        const schema = res.content?.['application/json']?.schema;
+        if (/^2/.test(status)) {
+          const csv = res.content?.['text/csv'] ? ' (or text/csv)' : '';
+          if (schema) out.push(`Response ${status}${csv}:`, '', ...fieldLines(schema), '');
+        } else if (/^[45]/.test(status)) {
+          const codes = codesOf(res.description).map((c) => `\`${c}\``);
+          if (codes.length) errors.push(`${status} ${codes.join(', ')}`);
+        }
+      }
+      if (errors.length) out.push(`Errors: ${errors.join(' · ')}`, '');
     }
   }
-  for (const [name, schema] of Object.entries(spec.components?.schemas ?? {})) {
-    out.push(`## Schema: ${name}`, '', ...fieldLines(schema), '');
+  for (const [schemaName, schema] of Object.entries(spec.components?.schemas ?? {})) {
+    if (schema.description)
+      out.push(`## Schema: ${schemaName}`, '', schema.description, '', ...fieldLines(schema), '');
+    else out.push(`## Schema: ${schemaName}`, '', ...fieldLines(schema), '');
   }
   return out.join('\n');
 }
 
-export function fieldLines(schema, prefix = '') {
-  if (schema.type === 'object' && schema.properties) {
-    return Object.entries(schema.properties).flatMap(([k, v]) =>
-      fieldLines(v, prefix ? `${prefix}.${k}` : k),
-    );
-  }
-  if (schema.type === 'array') return fieldLines(schema.items ?? {}, `${prefix}[]`);
-  const type = schema.format ? `${schema.type} (${schema.format})` : (schema.type ?? 'any');
-  return [`- \`${prefix || '(body)'}\`: ${type}`];
+function paramLine(p) {
+  const s = p.schema ?? {};
+  const facts = [
+    typeName(s),
+    p.in,
+    p.required && 'required',
+    s.enum && `one of ${s.enum.join(', ')}`,
+    s.default !== undefined && `default ${s.default}`,
+    s.minimum !== undefined && s.maximum !== undefined && `${s.minimum} to ${s.maximum}`,
+  ].filter(Boolean);
+  return `- \`${p.name}\`: ${facts.join(', ')}${p.description ? `. ${p.description}` : ''}`;
 }
 
+// "integer | null", "Order[]", "string (date-time)".
+function typeName(s) {
+  if (s.$ref) return s.$ref.split('/').pop();
+  const parts = s.anyOf ?? s.oneOf;
+  if (parts) return parts.map(typeName).join(' | ');
+  const types = [s.type ?? 'any'].flat().map((t) => {
+    if (t !== 'array') return t;
+    const item = typeName(s.items ?? {});
+    return item.includes(' ') ? `(${item})[]` : `${item}[]`;
+  });
+  return types.join(' | ') + (s.format ? ` (${s.format})` : '');
+}
+
+export function fieldLines(schema, prefix = '', required = true) {
+  const types = [schema.type].flat();
+  const nullable = types.includes('null') ? ', can be null' : '';
+  const note = schema.description && prefix ? `. ${schema.description.replace(/\s+/g, ' ')}` : '';
+  if (types.includes('object') && schema.properties) {
+    const own = nullable ? [`- \`${prefix}\`: object${nullable}${note}`] : [];
+    return own.concat(
+      Object.entries(schema.properties).flatMap(([k, v]) =>
+        fieldLines(v, prefix ? `${prefix}.${k}` : k, (schema.required ?? []).includes(k)),
+      ),
+    );
+  }
+  if (types.includes('array') && schema.items?.properties) {
+    const own = nullable || note ? [`- \`${prefix}\`: array${nullable}${note}`] : [];
+    return own.concat(fieldLines(schema.items, `${prefix}[]`));
+  }
+  return [`- \`${prefix || '(body)'}\`: ${typeName(schema)}${required ? '' : ', optional'}${note}`];
+}
+
+// The index an agent reads first: which API, then its guide, reference and
+// spec. The two APIs never mix, so a model is not offered a key where none is
+// taken.
 export function llmsIndex(routes, current) {
-  const home = routes.find((r) => r.permalink === '/');
-  const guide = routes.filter((r) => r.permalink.startsWith('/guide'));
-  const rest = routes.filter((r) => !r.permalink.startsWith('/guide') && r.permalink !== '/');
-  const line = (r) => `- [${r.title}](${SITE}${r.permalink}.md)${r.description ? `: ${r.description}` : ''}`;
+  const line = (r) =>
+    `- [${r.title}](${SITE}${r.permalink === '/' ? '/index' : r.permalink}.md)${r.description ? `: ${r.description}` : ''}`;
+  const under = (dir) =>
+    routes.filter((r) => r.permalink === `/${dir}` || r.permalink.startsWith(`/${dir}/`));
+  const home = routes.filter((r) => r.permalink === '/');
+  const [guide, merchant] = [under('guide'), under('merchant')];
+  const rest = routes.filter((r) => ![...home, ...guide, ...merchant].includes(r));
   return [
     '# Sepetak',
     '',
-    "> Sepetak is a hosted storefront platform for Indonesian small shops. Each shop has a public storefront API at https://<shop>.sepetak.com/api/v1; a merchant's own site (headless) calls it from a domain registered to the shop. No API key. Merchants connect AI agents to their shop over MCP at https://mcp.sepetak.com/mcp.",
+    "> Sepetak runs online stores and tills for Indonesian small shops. It has three doors for programs; pick one. (1) Merchant API, https://api.sepetak.com/api/merchant/v1: connects an ERP, accounting, warehouse or other own system to a shop, server to server, with an API key (sak_) of the shop's owner, from the Mula plan. (2) Storefront API, https://<shop>.sepetak.com/api/v1: build a shop's own buyer-facing site, catalogue to checkout; no API key, every plan. (3) MCP, https://mcp.sepetak.com/mcp: an AI assistant runs a shop, every plan.",
     '',
-    '## Guide',
+    '## Merchant API (server to server, API key)',
     '',
-    ...(home ? [`- [Overview](${SITE}/index.md)${home.description ? `: ${home.description}` : ''}`] : []),
-    ...guide.map(line),
+    ...merchant.map(line),
+    `- [Every operation and field](${SITE}/merchant/api/reference.md)`,
+    `- [OpenAPI 3.1 document](${MERCHANT_SPEC_URL}): no key needed to read it`,
     '',
-    '## API reference',
+    '## Storefront API (no key) and MCP',
     '',
+    ...[...home, ...guide].map(line),
     `- [Every operation and field, current version ${current}](${SITE}/api/reference.md)`,
-    `- [OpenAPI 3.1 document](https://sepetak.com/openapi.json): \`?version=YYYY-MM-DD\` for an older shape; \`info.x-versions\` lists them`,
+    `- [OpenAPI 3.1 document](${LIVE_SPEC_URL}): \`?version=YYYY-MM-DD\` for an older shape; \`info.x-versions\` lists them`,
     '',
     '## Other',
     '',
     ...rest.map(line),
-    `- [JavaScript client](https://www.npmjs.com/package/@sepetakhq/storefront-kit): the fetch layer the hosted templates use`,
     '',
   ].join('\n');
 }
@@ -138,27 +208,33 @@ export function run(root = ROOT) {
   const routes = docRoutes(root);
   const pages = [];
   for (const r of routes) {
-    const md = toPlainMarkdown(readFileSync(join(root, r.file), 'utf8'));
+    const md = toPlainMarkdown(publish(readFileSync(join(root, r.file), 'utf8')));
     const target = join(build, r.permalink === '/' ? 'index.md' : `${r.permalink}.md`);
     mkdirSync(dirname(target), {recursive: true});
     writeFileSync(target, md);
     pages.push({...r, md});
   }
   const [current] = specVersions();
-  const reference = referenceMarkdown(readSpec(current));
-  mkdirSync(join(build, 'api'), {recursive: true});
-  writeFileSync(join(build, 'api/reference.md'), reference);
-  writeFileSync(
-    join(build, 'api.md'),
-    `# Sepetak storefront API reference\n\nThe reference as Markdown is at ${SITE}/api/reference.md.\n`,
-  );
+  const merchant = readMerchantSpec();
+  const references = {
+    'merchant/api': referenceMarkdown(merchant, merchant.servers[0].url),
+    api: referenceMarkdown(readSpec(current)),
+  };
+  for (const [route, md] of Object.entries(references)) {
+    mkdirSync(join(build, route), {recursive: true});
+    writeFileSync(join(build, `${route}/reference.md`), md);
+    writeFileSync(
+      join(build, `${route}.md`),
+      `${md.split('\n')[0]}\n\nThe reference as Markdown is at ${SITE}/${route}/reference.md.\n`,
+    );
+  }
   writeFileSync(join(build, 'llms.txt'), llmsIndex(routes, current));
   writeFileSync(
     join(build, 'llms-full.txt'),
     [
       llmsIndex(routes, current),
       ...pages.map((p) => `\n---\n\n<!-- ${SITE}${p.permalink} -->\n\n${p.md}`),
-      '\n---\n\n' + reference,
+      ...Object.values(references).map((md) => '\n---\n\n' + md),
     ].join('\n'),
   );
   return {pages: pages.length, current};
@@ -166,5 +242,7 @@ export function run(root = ROOT) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const {pages, current} = run();
-  console.log(`postbuild: ${pages} markdown mirrors, api/reference.md (${current}), llms.txt, llms-full.txt`);
+  console.log(
+    `postbuild: ${pages} markdown mirrors, api/reference.md (${current}), merchant/api/reference.md, llms.txt, llms-full.txt`,
+  );
 }

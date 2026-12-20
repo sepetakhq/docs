@@ -9,20 +9,23 @@
                 "type": "string"
               },
               "details": {
-                "properties": {
-                  "x": {
-                    "type": "string"
-                  }
-                },
+                "additionalProperties": true,
                 "type": "object"
               },
               "message": {
                 "type": "string"
               }
             },
+            "required": [
+              "code",
+              "message"
+            ],
             "type": "object"
           }
         },
+        "required": [
+          "error"
+        ],
         "type": "object"
       },
       "ErrorDestinationUnserved": {
@@ -59,26 +62,53 @@
                           "type": "string"
                         }
                       },
+                      "required": [
+                        "city",
+                        "district",
+                        "label",
+                        "province",
+                        "ref",
+                        "subdistrict",
+                        "zip_code"
+                      ],
                       "type": "object"
                     },
-                    "type": "array"
+                    "type": [
+                      "array",
+                      "null"
+                    ]
                   }
                 },
+                "required": [
+                  "alternatives"
+                ],
                 "type": "object"
               },
               "message": {
                 "type": "string"
               }
             },
+            "required": [
+              "code",
+              "details",
+              "message"
+            ],
             "type": "object"
           }
         },
+        "required": [
+          "error"
+        ],
         "type": "object"
       }
     }
   },
   "info": {
-    "description": "The storefront API. The shop is the request's Host. Every field may be null; the schema shows each field's type when present. Errors are {error:{code,message,details}}. Send X-API-Version to pin the shape you were written against.",
+    "description": "The storefront API. The shop is the request's Host. A field outside required can be left out of the answer; null is in its type when it can be null. New fields can appear at any time. Errors are {error:{code,message,details}}. Send X-API-Version to pin the shape you were written against.",
+    "license": {
+      "name": "Ketentuan API",
+      "url": "https://sepetak.com/syarat/api"
+    },
     "title": "Sepetak storefront API",
     "version": "2026-09-05",
     "x-changes": [],
@@ -137,16 +167,81 @@
                             "type": "string"
                           }
                         },
+                        "required": [
+                          "image",
+                          "image_srcset",
+                          "key",
+                          "label",
+                          "material_spec",
+                          "spec_label",
+                          "subtitle"
+                        ],
                         "type": "object"
                       },
-                      "type": "array"
+                      "type": [
+                        "array",
+                        "null"
+                      ]
                     }
                   },
+                  "required": [
+                    "categories"
+                  ],
                   "type": "object"
                 }
               }
             },
             "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_api_version`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`forbidden`, `plan_limit`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`not_found`, `storefront_off`"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`internal`"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unavailable`"
           },
           "default": {
             "content": {
@@ -167,7 +262,7 @@
     },
     "/checkout/draft": {
       "post": {
-        "description": "Price a cart server-side. Returns whether an OTP is required.",
+        "description": "Price a cart server-side. Returns whether an OTP is required. Up to 200 items; variant_id is required for a product with variants. A shop with live rates (commerce.shipping.mode in the config) requires shipping_quote_id, any other shop courier_code.",
         "operationId": "postCheckoutDraft",
         "parameters": [
           {
@@ -214,6 +309,10 @@
                           "type": "string"
                         }
                       },
+                      "required": [
+                        "product_id",
+                        "qty"
+                      ],
                       "type": "object"
                     },
                     "type": "array"
@@ -231,6 +330,15 @@
                     "type": "string"
                   }
                 },
+                "required": [
+                  "address",
+                  "city",
+                  "contact",
+                  "customer_name",
+                  "items",
+                  "payment_method",
+                  "phone"
+                ],
                 "type": "object"
               }
             }
@@ -238,7 +346,7 @@
           "required": true
         },
         "responses": {
-          "200": {
+          "201": {
             "content": {
               "application/json": {
                 "schema": {
@@ -252,6 +360,10 @@
                           "type": "string"
                         }
                       },
+                      "required": [
+                        "channel",
+                        "masked"
+                      ],
                       "type": "object"
                     },
                     "discount_total": {
@@ -313,9 +425,24 @@
                             "type": "string"
                           }
                         },
+                        "required": [
+                          "image",
+                          "image_srcset",
+                          "line_total",
+                          "name",
+                          "preorder",
+                          "product_id",
+                          "qty",
+                          "undiscounted_unit_price",
+                          "unit_price",
+                          "unlimited_stock"
+                        ],
                         "type": "object"
                       },
-                      "type": "array"
+                      "type": [
+                        "array",
+                        "null"
+                      ]
                     },
                     "otp_required": {
                       "type": "boolean"
@@ -371,14 +498,114 @@
                           "type": "string"
                         }
                       },
+                      "required": [
+                        "applied",
+                        "code"
+                      ],
                       "type": "object"
                     }
                   },
+                  "required": [
+                    "contact",
+                    "discount_total",
+                    "draft_id",
+                    "expires_at",
+                    "free_shipping",
+                    "lines",
+                    "otp_required",
+                    "payment_fee",
+                    "preorder_lead_days",
+                    "shipping_cost",
+                    "shipping_discount",
+                    "subtotal",
+                    "total",
+                    "unique_code"
+                  ],
                   "type": "object"
                 }
               }
             },
             "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`bad_request`, `unsupported_api_version`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`forbidden`, `plan_limit`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`not_found`, `storefront_off`"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`insufficient_stock`, `quote_expired`, `shipping_unavailable`, `store_closed`, `unavailable`"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`qty_step`, `unit_needs_update`"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`rate_limited`"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`internal`"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unavailable`"
           },
           "default": {
             "content": {
@@ -422,6 +649,9 @@
                     "type": "string"
                   }
                 },
+                "required": [
+                  "draft_id"
+                ],
                 "type": "object"
               }
             }
@@ -447,11 +677,87 @@
                       "type": "boolean"
                     }
                   },
+                  "required": [
+                    "channel",
+                    "expires_in_seconds",
+                    "masked",
+                    "sent"
+                  ],
                   "type": "object"
                 }
               }
             },
             "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`bad_request`, `unsupported_api_version`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`forbidden`, `plan_limit`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`not_found`, `storefront_off`"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`draft_consumed`, `draft_expired`, `store_closed`, `voucher_limit`"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`rate_limited`"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`internal`"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unavailable`"
           },
           "default": {
             "content": {
@@ -472,7 +778,7 @@
     },
     "/checkout/otp/verify": {
       "post": {
-        "description": "Verify the code and place the order. track_token is returned once.",
+        "description": "Verify the code and place the order. code may be left out when the draft said otp_required: false. track_token is returned once.",
         "operationId": "postCheckoutOtpVerify",
         "parameters": [
           {
@@ -482,6 +788,15 @@
             "required": false,
             "schema": {
               "example": "2026-09-05",
+              "type": "string"
+            }
+          },
+          {
+            "description": "A retry with the same key and body answers the first result, with Idempotent-Replay: true.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
               "type": "string"
             }
           }
@@ -498,6 +813,9 @@
                     "type": "string"
                   }
                 },
+                "required": [
+                  "draft_id"
+                ],
                 "type": "object"
               }
             }
@@ -505,7 +823,7 @@
           "required": true
         },
         "responses": {
-          "200": {
+          "201": {
             "content": {
               "application/json": {
                 "schema": {
@@ -578,9 +896,23 @@
                                 "type": "string"
                               }
                             },
+                            "required": [
+                              "image",
+                              "image_srcset",
+                              "line_total",
+                              "name",
+                              "preorder",
+                              "qty",
+                              "undiscounted_unit_price",
+                              "unit_price",
+                              "unlimited_stock"
+                            ],
                             "type": "object"
                           },
-                          "type": "array"
+                          "type": [
+                            "array",
+                            "null"
+                          ]
                         },
                         "number": {
                           "type": "string"
@@ -636,9 +968,17 @@
                                 "type": "string"
                               }
                             },
+                            "required": [
+                              "done",
+                              "key",
+                              "label"
+                            ],
                             "type": "object"
                           },
-                          "type": "array"
+                          "type": [
+                            "array",
+                            "null"
+                          ]
                         },
                         "total": {
                           "type": "integer"
@@ -650,6 +990,28 @@
                           "type": "string"
                         }
                       },
+                      "required": [
+                        "city",
+                        "contact_masked",
+                        "courier_code",
+                        "customer_name",
+                        "discount_total",
+                        "id",
+                        "lines",
+                        "number",
+                        "payment_fee",
+                        "payment_method",
+                        "placed_at",
+                        "preorder_lead_days",
+                        "shipping_cost",
+                        "shipping_discount",
+                        "status",
+                        "status_label",
+                        "subtotal",
+                        "timeline",
+                        "total",
+                        "unique_code"
+                      ],
                       "type": "object"
                     },
                     "payment": {
@@ -701,6 +1063,12 @@
                           "type": "string"
                         }
                       },
+                      "required": [
+                        "amount",
+                        "kind",
+                        "method",
+                        "status"
+                      ],
                       "type": "object"
                     },
                     "track_token": {
@@ -710,11 +1078,96 @@
                       "type": "string"
                     }
                   },
+                  "required": [
+                    "order",
+                    "track_token",
+                    "track_url"
+                  ],
                   "type": "object"
                 }
               }
             },
             "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`bad_request`, `otp_required`, `unsupported_api_version`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`forbidden`, `plan_limit`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`not_found`, `storefront_off`"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`conflict`, `draft_consumed`, `draft_expired`, `order_exists`, `store_closed`, `unavailable`, `voucher_limit`"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unprocessable`"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`rate_limited`"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`internal`"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unavailable`"
           },
           "default": {
             "content": {
@@ -730,6 +1183,131 @@
         "summary": "Verify and place",
         "tags": [
           "Checkout"
+        ]
+      }
+    },
+    "/map/place": {
+      "get": {
+        "description": "Map point of a destination, to open a pin picker there.",
+        "operationId": "getMapPlace",
+        "parameters": [
+          {
+            "description": "The API date this client was written against. Absent means the baseline.",
+            "in": "header",
+            "name": "X-API-Version",
+            "required": false,
+            "schema": {
+              "example": "2026-09-05",
+              "type": "string"
+            }
+          },
+          {
+            "description": "destination.ref from /shipping/destinations/resolve.",
+            "in": "query",
+            "name": "ref",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "lat": {
+                      "type": "number"
+                    },
+                    "lng": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "lat",
+                    "lng"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_api_version`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`forbidden`, `plan_limit`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`not_found`, `storefront_off`"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`rate_limited`"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`internal`"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unavailable`"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error envelope."
+          }
+        },
+        "summary": "Place of a destination",
+        "tags": [
+          "Shipping"
         ]
       }
     },
@@ -758,6 +1336,9 @@
                     "type": "string"
                   }
                 },
+                "required": [
+                  "contact"
+                ],
                 "type": "object"
               }
             }
@@ -783,11 +1364,77 @@
                       "type": "boolean"
                     }
                   },
+                  "required": [
+                    "channel",
+                    "expires_in_seconds",
+                    "masked",
+                    "sent"
+                  ],
                   "type": "object"
                 }
               }
             },
             "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`bad_request`, `unsupported_api_version`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`forbidden`, `plan_limit`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`not_found`, `storefront_off`"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`rate_limited`"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`internal`"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unavailable`"
           },
           "default": {
             "content": {
@@ -834,6 +1481,10 @@
                     "type": "string"
                   }
                 },
+                "required": [
+                  "code",
+                  "contact"
+                ],
                 "type": "object"
               }
             }
@@ -915,9 +1566,23 @@
                                   "type": "string"
                                 }
                               },
+                              "required": [
+                                "image",
+                                "image_srcset",
+                                "line_total",
+                                "name",
+                                "preorder",
+                                "qty",
+                                "undiscounted_unit_price",
+                                "unit_price",
+                                "unlimited_stock"
+                              ],
                               "type": "object"
                             },
-                            "type": "array"
+                            "type": [
+                              "array",
+                              "null"
+                            ]
                           },
                           "number": {
                             "type": "string"
@@ -973,9 +1638,17 @@
                                   "type": "string"
                                 }
                               },
+                              "required": [
+                                "done",
+                                "key",
+                                "label"
+                              ],
                               "type": "object"
                             },
-                            "type": "array"
+                            "type": [
+                              "array",
+                              "null"
+                            ]
                           },
                           "total": {
                             "type": "integer"
@@ -987,16 +1660,94 @@
                             "type": "string"
                           }
                         },
+                        "required": [
+                          "city",
+                          "contact_masked",
+                          "courier_code",
+                          "customer_name",
+                          "discount_total",
+                          "id",
+                          "lines",
+                          "number",
+                          "payment_fee",
+                          "payment_method",
+                          "placed_at",
+                          "preorder_lead_days",
+                          "shipping_cost",
+                          "shipping_discount",
+                          "status",
+                          "status_label",
+                          "subtotal",
+                          "timeline",
+                          "total",
+                          "unique_code"
+                        ],
                         "type": "object"
                       },
-                      "type": "array"
+                      "type": [
+                        "array",
+                        "null"
+                      ]
                     }
                   },
+                  "required": [
+                    "orders"
+                  ],
                   "type": "object"
                 }
               }
             },
             "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`bad_request`, `unsupported_api_version`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`forbidden`, `plan_limit`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`not_found`, `storefront_off`"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`internal`"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unavailable`"
           },
           "default": {
             "content": {
@@ -1113,9 +1864,23 @@
                                 "type": "string"
                               }
                             },
+                            "required": [
+                              "image",
+                              "image_srcset",
+                              "line_total",
+                              "name",
+                              "preorder",
+                              "qty",
+                              "undiscounted_unit_price",
+                              "unit_price",
+                              "unlimited_stock"
+                            ],
                             "type": "object"
                           },
-                          "type": "array"
+                          "type": [
+                            "array",
+                            "null"
+                          ]
                         },
                         "number": {
                           "type": "string"
@@ -1171,9 +1936,17 @@
                                 "type": "string"
                               }
                             },
+                            "required": [
+                              "done",
+                              "key",
+                              "label"
+                            ],
                             "type": "object"
                           },
-                          "type": "array"
+                          "type": [
+                            "array",
+                            "null"
+                          ]
                         },
                         "total": {
                           "type": "integer"
@@ -1185,6 +1958,28 @@
                           "type": "string"
                         }
                       },
+                      "required": [
+                        "city",
+                        "contact_masked",
+                        "courier_code",
+                        "customer_name",
+                        "discount_total",
+                        "id",
+                        "lines",
+                        "number",
+                        "payment_fee",
+                        "payment_method",
+                        "placed_at",
+                        "preorder_lead_days",
+                        "shipping_cost",
+                        "shipping_discount",
+                        "status",
+                        "status_label",
+                        "subtotal",
+                        "timeline",
+                        "total",
+                        "unique_code"
+                      ],
                       "type": "object"
                     },
                     "payment": {
@@ -1236,14 +2031,77 @@
                           "type": "string"
                         }
                       },
-                      "type": "object"
+                      "required": [
+                        "amount",
+                        "kind",
+                        "method",
+                        "status"
+                      ],
+                      "type": [
+                        "object",
+                        "null"
+                      ]
                     }
                   },
+                  "required": [
+                    "order",
+                    "payment"
+                  ],
                   "type": "object"
                 }
               }
             },
             "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_api_version`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`forbidden`, `plan_limit`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`not_found`, `storefront_off`"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`internal`"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unavailable`"
           },
           "default": {
             "content": {
@@ -1341,14 +2199,106 @@
                           "type": "string"
                         }
                       },
-                      "type": "object"
+                      "required": [
+                        "amount",
+                        "kind",
+                        "method",
+                        "status"
+                      ],
+                      "type": [
+                        "object",
+                        "null"
+                      ]
                     }
                   },
+                  "required": [
+                    "payment"
+                  ],
                   "type": "object"
                 }
               }
             },
             "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_api_version`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`forbidden`, `plan_limit`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`not_found`, `storefront_off`"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`method_unavailable`, `order_not_payable`, `payment_already_made`, `payment_in_progress`, `payment_window_closed`, `payment_window_closing`"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`payment_refused`, `unprocessable`"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`rate_limited`"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`internal`"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unavailable`"
           },
           "default": {
             "content": {
@@ -1465,9 +2415,23 @@
                                 "type": "string"
                               }
                             },
+                            "required": [
+                              "image",
+                              "image_srcset",
+                              "line_total",
+                              "name",
+                              "preorder",
+                              "qty",
+                              "undiscounted_unit_price",
+                              "unit_price",
+                              "unlimited_stock"
+                            ],
                             "type": "object"
                           },
-                          "type": "array"
+                          "type": [
+                            "array",
+                            "null"
+                          ]
                         },
                         "number": {
                           "type": "string"
@@ -1523,9 +2487,17 @@
                                 "type": "string"
                               }
                             },
+                            "required": [
+                              "done",
+                              "key",
+                              "label"
+                            ],
                             "type": "object"
                           },
-                          "type": "array"
+                          "type": [
+                            "array",
+                            "null"
+                          ]
                         },
                         "total": {
                           "type": "integer"
@@ -1537,6 +2509,28 @@
                           "type": "string"
                         }
                       },
+                      "required": [
+                        "city",
+                        "contact_masked",
+                        "courier_code",
+                        "customer_name",
+                        "discount_total",
+                        "id",
+                        "lines",
+                        "number",
+                        "payment_fee",
+                        "payment_method",
+                        "placed_at",
+                        "preorder_lead_days",
+                        "shipping_cost",
+                        "shipping_discount",
+                        "status",
+                        "status_label",
+                        "subtotal",
+                        "timeline",
+                        "total",
+                        "unique_code"
+                      ],
                       "type": "object"
                     },
                     "payment": {
@@ -1588,14 +2582,97 @@
                           "type": "string"
                         }
                       },
-                      "type": "object"
+                      "required": [
+                        "amount",
+                        "kind",
+                        "method",
+                        "status"
+                      ],
+                      "type": [
+                        "object",
+                        "null"
+                      ]
                     }
                   },
+                  "required": [
+                    "order",
+                    "payment"
+                  ],
                   "type": "object"
                 }
               }
             },
             "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_api_version`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`forbidden`, `plan_limit`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`not_found`, `storefront_off`"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`conflict`"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`rate_limited`"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`internal`"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unavailable`"
           },
           "default": {
             "content": {
@@ -1616,7 +2693,7 @@
     },
     "/products": {
       "get": {
-        "description": "Catalogue listing; filter by cat, tag, q (name or slug, case-insensitive), sort, limit, offset.",
+        "description": "Catalogue listing. A page shorter than limit is the last one.",
         "operationId": "getProducts",
         "parameters": [
           {
@@ -1626,6 +2703,84 @@
             "required": false,
             "schema": {
               "example": "2026-09-05",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Products per page, 1 to 60.",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 24,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Products to skip.",
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Order of the list.",
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "schema": {
+              "default": "featured",
+              "enum": [
+                "featured",
+                "priceAsc",
+                "priceDesc",
+                "nameAsc"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Category key.",
+            "in": "query",
+            "name": "cat",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Tag.",
+            "in": "query",
+            "name": "tag",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Words in the name or slug, up to 80 characters.",
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "1 keeps only what is discounted right now.",
+            "in": "query",
+            "name": "on_sale",
+            "required": false,
+            "schema": {
+              "enum": [
+                "0",
+                "1",
+                "false",
+                "true"
+              ],
               "type": "string"
             }
           }
@@ -1717,16 +2872,97 @@
                             "type": "boolean"
                           }
                         },
+                        "required": [
+                          "availability",
+                          "badge",
+                          "category_key",
+                          "category_label",
+                          "compare_at_price",
+                          "has_variants",
+                          "id",
+                          "image",
+                          "image_height",
+                          "image_srcset",
+                          "image_width",
+                          "name",
+                          "on_sale",
+                          "preorder",
+                          "preorder_lead_days",
+                          "price",
+                          "price_max",
+                          "slug",
+                          "sold_out",
+                          "stock",
+                          "unlimited_stock"
+                        ],
                         "type": "object"
                       },
-                      "type": "array"
+                      "type": [
+                        "array",
+                        "null"
+                      ]
                     }
                   },
+                  "required": [
+                    "limit",
+                    "offset",
+                    "products"
+                  ],
                   "type": "object"
                 }
               }
             },
             "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`bad_request`, `unsupported_api_version`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`forbidden`, `plan_limit`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`not_found`, `storefront_off`"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`internal`"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unavailable`"
           },
           "default": {
             "content": {
@@ -1836,9 +3072,20 @@
                             "type": "integer"
                           }
                         },
+                        "required": [
+                          "alt",
+                          "height",
+                          "id",
+                          "srcset",
+                          "url",
+                          "width"
+                        ],
                         "type": "object"
                       },
-                      "type": "array"
+                      "type": [
+                        "array",
+                        "null"
+                      ]
                     },
                     "material_spec": {
                       "type": "string"
@@ -1859,12 +3106,22 @@
                             "items": {
                               "type": "string"
                             },
-                            "type": "array"
+                            "type": [
+                              "array",
+                              "null"
+                            ]
                           }
                         },
+                        "required": [
+                          "name",
+                          "values"
+                        ],
                         "type": "object"
                       },
-                      "type": "array"
+                      "type": [
+                        "array",
+                        "null"
+                      ]
                     },
                     "preorder": {
                       "type": "boolean"
@@ -1953,9 +3210,35 @@
                             "type": "boolean"
                           }
                         },
+                        "required": [
+                          "availability",
+                          "badge",
+                          "category_key",
+                          "category_label",
+                          "compare_at_price",
+                          "has_variants",
+                          "id",
+                          "image",
+                          "image_height",
+                          "image_srcset",
+                          "image_width",
+                          "name",
+                          "on_sale",
+                          "preorder",
+                          "preorder_lead_days",
+                          "price",
+                          "price_max",
+                          "slug",
+                          "sold_out",
+                          "stock",
+                          "unlimited_stock"
+                        ],
                         "type": "object"
                       },
-                      "type": "array"
+                      "type": [
+                        "array",
+                        "null"
+                      ]
                     },
                     "sell_from": {
                       "format": "date-time",
@@ -1999,12 +3282,13 @@
                             "type": "boolean"
                           },
                           "options": {
-                            "properties": {
-                              "x": {
-                                "type": "string"
-                              }
+                            "additionalProperties": {
+                              "type": "string"
                             },
-                            "type": "object"
+                            "type": [
+                              "object",
+                              "null"
+                            ]
                           },
                           "price": {
                             "type": "integer"
@@ -2022,16 +3306,113 @@
                             "type": "integer"
                           }
                         },
+                        "required": [
+                          "badge",
+                          "compare_at_price",
+                          "id",
+                          "image_id",
+                          "on_sale",
+                          "options",
+                          "price",
+                          "sku",
+                          "sold_out",
+                          "stock",
+                          "weight_grams"
+                        ],
                         "type": "object"
                       },
-                      "type": "array"
+                      "type": [
+                        "array",
+                        "null"
+                      ]
                     }
                   },
+                  "required": [
+                    "availability",
+                    "badge",
+                    "care_copy",
+                    "category_key",
+                    "category_label",
+                    "compare_at_price",
+                    "description",
+                    "has_variants",
+                    "id",
+                    "image",
+                    "image_height",
+                    "image_srcset",
+                    "image_width",
+                    "images",
+                    "material_spec",
+                    "name",
+                    "on_sale",
+                    "options",
+                    "preorder",
+                    "preorder_lead_days",
+                    "price",
+                    "price_max",
+                    "related",
+                    "slug",
+                    "sold_out",
+                    "spec_label",
+                    "stock",
+                    "unlimited_stock",
+                    "variants"
+                  ],
                   "type": "object"
                 }
               }
             },
             "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_api_version`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`forbidden`, `plan_limit`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`not_found`, `storefront_off`"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`internal`"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unavailable`"
           },
           "default": {
             "content": {
@@ -2078,6 +3459,9 @@
                     "type": "string"
                   }
                 },
+                "required": [
+                  "q"
+                ],
                 "type": "object"
               }
             }
@@ -2115,16 +3499,91 @@
                             "type": "string"
                           }
                         },
+                        "required": [
+                          "city",
+                          "district",
+                          "label",
+                          "province",
+                          "ref",
+                          "subdistrict",
+                          "zip_code"
+                        ],
                         "type": "object"
                       },
-                      "type": "array"
+                      "type": [
+                        "array",
+                        "null"
+                      ]
                     }
                   },
+                  "required": [
+                    "results"
+                  ],
                   "type": "object"
                 }
               }
             },
             "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`bad_request`, `unsupported_api_version`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`forbidden`, `plan_limit`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`not_found`, `storefront_off`"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`rate_limited`"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`internal`"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unavailable`"
           },
           "default": {
             "content": {
@@ -2168,6 +3627,9 @@
                     "type": "string"
                   }
                 },
+                "required": [
+                  "ref"
+                ],
                 "type": "object"
               }
             }
@@ -2204,14 +3666,103 @@
                           "type": "string"
                         }
                       },
+                      "required": [
+                        "city",
+                        "district",
+                        "label",
+                        "province",
+                        "ref",
+                        "subdistrict",
+                        "zip_code"
+                      ],
                       "type": "object"
                     }
                   },
+                  "required": [
+                    "destination"
+                  ],
                   "type": "object"
                 }
               }
             },
             "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`bad_request`, `unsupported_api_version`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`forbidden`, `plan_limit`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`not_found`, `storefront_off`"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorDestinationUnserved"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "`destination_unserved`, `no_routes`"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`rate_limited`"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`internal`"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`rates_unavailable`, `unavailable`"
           },
           "default": {
             "content": {
@@ -2232,7 +3783,7 @@
     },
     "/shipping/rates": {
       "post": {
-        "description": "Shipping quotes for a cart and a destination. Returns the shipping_quote_id the draft needs.",
+        "description": "Shipping quotes for a cart and a destination. Returns the quote_id the draft takes as shipping_quote_id. Up to 200 items; variant_id is required for a product with variants. location_needed asks for destination_point.",
         "operationId": "postShippingRates",
         "parameters": [
           {
@@ -2254,6 +3805,21 @@
                   "destination_label": {
                     "type": "string"
                   },
+                  "destination_point": {
+                    "properties": {
+                      "lat": {
+                        "type": "number"
+                      },
+                      "lng": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "lat",
+                      "lng"
+                    ],
+                    "type": "object"
+                  },
                   "destination_ref": {
                     "type": "string"
                   },
@@ -2270,11 +3836,19 @@
                           "type": "string"
                         }
                       },
+                      "required": [
+                        "product_id",
+                        "qty"
+                      ],
                       "type": "object"
                     },
                     "type": "array"
                   }
                 },
+                "required": [
+                  "destination_ref",
+                  "items"
+                ],
                 "type": "object"
               }
             }
@@ -2321,19 +3895,97 @@
                             "type": "string"
                           }
                         },
+                        "required": [
+                          "cost",
+                          "courier_code",
+                          "courier_name",
+                          "courier_service",
+                          "etd",
+                          "name",
+                          "quote_id"
+                        ],
                         "type": "object"
                       },
-                      "type": "array"
+                      "type": [
+                        "array",
+                        "null"
+                      ]
                     },
                     "weight_grams": {
                       "type": "integer"
                     }
                   },
+                  "required": [
+                    "destination_label",
+                    "free_shipping",
+                    "options",
+                    "weight_grams"
+                  ],
                   "type": "object"
                 }
               }
             },
             "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`bad_request`, `unsupported_api_version`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`forbidden`, `plan_limit`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`not_found`, `storefront_off`"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`location_needed`, `no_routes`, `rate_checks_exhausted`, `shipping_unavailable`"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`internal`"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`rates_unavailable`, `unavailable`"
           },
           "default": {
             "content": {
@@ -2391,7 +4043,15 @@
                               "type": "string"
                             }
                           },
-                          "type": "object"
+                          "required": [
+                            "alt",
+                            "srcset",
+                            "url"
+                          ],
+                          "type": [
+                            "object",
+                            "null"
+                          ]
                         },
                         "about_title": {
                           "type": "string"
@@ -2424,9 +4084,17 @@
                                 "type": "string"
                               }
                             },
+                            "required": [
+                              "alt",
+                              "srcset",
+                              "url"
+                            ],
                             "type": "object"
                           },
-                          "type": "array"
+                          "type": [
+                            "array",
+                            "null"
+                          ]
                         },
                         "hero_stats": {
                           "items": {
@@ -2438,9 +4106,16 @@
                                 "type": "string"
                               }
                             },
+                            "required": [
+                              "label",
+                              "value"
+                            ],
                             "type": "object"
                           },
-                          "type": "array"
+                          "type": [
+                            "array",
+                            "null"
+                          ]
                         },
                         "icon_image": {
                           "properties": {
@@ -2454,7 +4129,15 @@
                               "type": "string"
                             }
                           },
-                          "type": "object"
+                          "required": [
+                            "alt",
+                            "srcset",
+                            "url"
+                          ],
+                          "type": [
+                            "object",
+                            "null"
+                          ]
                         },
                         "logo_image": {
                           "properties": {
@@ -2468,7 +4151,15 @@
                               "type": "string"
                             }
                           },
-                          "type": "object"
+                          "required": [
+                            "alt",
+                            "srcset",
+                            "url"
+                          ],
+                          "type": [
+                            "object",
+                            "null"
+                          ]
                         },
                         "nav": {
                           "items": {
@@ -2480,9 +4171,16 @@
                                 "type": "string"
                               }
                             },
+                            "required": [
+                              "label",
+                              "route"
+                            ],
                             "type": "object"
                           },
-                          "type": "array"
+                          "type": [
+                            "array",
+                            "null"
+                          ]
                         },
                         "opening_hours": {
                           "type": "string"
@@ -2589,6 +4287,37 @@
                               "type": "string"
                             }
                           },
+                          "required": [
+                            "about_address_heading",
+                            "about_contact_heading",
+                            "about_hours_heading",
+                            "campaign_cta",
+                            "cats_heading",
+                            "countdown_label",
+                            "footer_categories_heading",
+                            "footer_contact_heading",
+                            "footer_payment_heading",
+                            "footer_shipping_heading",
+                            "footer_shop_heading",
+                            "grid_see_all",
+                            "hero_chip_couriers",
+                            "hero_chip_payment",
+                            "hero_chip_shipping",
+                            "hero_chip_shipping_note",
+                            "hero_secondary_cta",
+                            "origin_note",
+                            "origin_prefix",
+                            "product_ask_label",
+                            "product_ask_message",
+                            "product_care_heading",
+                            "product_details_heading",
+                            "product_shipping_heading",
+                            "promo_subtitle",
+                            "promo_title",
+                            "related_heading",
+                            "story_cta",
+                            "story_eyebrow"
+                          ],
                           "type": "object"
                         },
                         "social_image": {
@@ -2603,7 +4332,15 @@
                               "type": "string"
                             }
                           },
-                          "type": "object"
+                          "required": [
+                            "alt",
+                            "srcset",
+                            "url"
+                          ],
+                          "type": [
+                            "object",
+                            "null"
+                          ]
                         },
                         "social_links": {
                           "items": {
@@ -2615,9 +4352,16 @@
                                 "type": "string"
                               }
                             },
+                            "required": [
+                              "kind",
+                              "url"
+                            ],
                             "type": "object"
                           },
-                          "type": "array"
+                          "type": [
+                            "array",
+                            "null"
+                          ]
                         },
                         "tagline": {
                           "type": "string"
@@ -2641,6 +4385,36 @@
                           "type": "string"
                         }
                       },
+                      "required": [
+                        "about_body",
+                        "about_image",
+                        "about_title",
+                        "address_line1",
+                        "address_line2",
+                        "copyright",
+                        "email",
+                        "hero_eyebrow",
+                        "hero_images",
+                        "hero_stats",
+                        "icon_image",
+                        "logo_image",
+                        "nav",
+                        "opening_hours",
+                        "origin_city",
+                        "phone",
+                        "product_care_copy",
+                        "product_shipping_copy",
+                        "section_copy",
+                        "social_image",
+                        "social_links",
+                        "tagline",
+                        "tagline_short",
+                        "template",
+                        "whatsapp_text",
+                        "whatsapp_url",
+                        "wordmark_accent",
+                        "wordmark_primary"
+                      ],
                       "type": "object"
                     },
                     "commerce": {
@@ -2676,9 +4450,19 @@
                                 "type": "array"
                               }
                             },
+                            "required": [
+                              "code",
+                              "cost",
+                              "enabled",
+                              "eta",
+                              "name"
+                            ],
                             "type": "object"
                           },
-                          "type": "array"
+                          "type": [
+                            "array",
+                            "null"
+                          ]
                         },
                         "free_shipping_disabled": {
                           "type": "boolean"
@@ -2717,9 +4501,22 @@
                                 "type": "string"
                               }
                             },
+                            "required": [
+                              "code",
+                              "enabled",
+                              "fee_basis_pt",
+                              "fee_flat",
+                              "max_order_total",
+                              "min_order_total",
+                              "name",
+                              "sub"
+                            ],
                             "type": "object"
                           },
-                          "type": "array"
+                          "type": [
+                            "array",
+                            "null"
+                          ]
                         },
                         "shipping": {
                           "properties": {
@@ -2727,9 +4524,19 @@
                               "type": "string"
                             }
                           },
+                          "required": [
+                            "mode"
+                          ],
                           "type": "object"
                         }
                       },
+                      "required": [
+                        "couriers",
+                        "free_shipping_disabled",
+                        "free_shipping_min",
+                        "payment_methods",
+                        "shipping"
+                      ],
                       "type": "object"
                     },
                     "contact": {
@@ -2738,6 +4545,9 @@
                           "type": "string"
                         }
                       },
+                      "required": [
+                        "channel"
+                      ],
                       "type": "object"
                     },
                     "payment": {
@@ -2752,6 +4562,11 @@
                           "type": "string"
                         }
                       },
+                      "required": [
+                        "account_holder",
+                        "qris_merchant_name",
+                        "qris_nmid"
+                      ],
                       "type": "object"
                     },
                     "tenant": {
@@ -2763,14 +4578,75 @@
                           "type": "string"
                         }
                       },
+                      "required": [
+                        "name",
+                        "slug"
+                      ],
                       "type": "object"
                     }
                   },
+                  "required": [
+                    "brand",
+                    "commerce",
+                    "contact",
+                    "payment",
+                    "tenant"
+                  ],
                   "type": "object"
                 }
               }
             },
             "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_api_version`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`forbidden`, `plan_limit`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`not_found`, `storefront_off`"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`internal`"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unavailable`"
           },
           "default": {
             "content": {
@@ -2820,6 +4696,10 @@
                           "type": "string"
                         }
                       },
+                      "required": [
+                        "enabled",
+                        "text"
+                      ],
                       "type": "object"
                     },
                     "sections": {
@@ -2837,6 +4717,11 @@
                                 "type": "string"
                               }
                             },
+                            "required": [
+                              "bg",
+                              "cta",
+                              "text"
+                            ],
                             "type": "object"
                           },
                           "campaign": {
@@ -2852,7 +4737,10 @@
                               },
                               "ends_at": {
                                 "format": "date-time",
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               },
                               "headline": {
                                 "type": "string"
@@ -2932,14 +4820,49 @@
                                       "type": "boolean"
                                     }
                                   },
+                                  "required": [
+                                    "availability",
+                                    "badge",
+                                    "category_key",
+                                    "category_label",
+                                    "compare_at_price",
+                                    "has_variants",
+                                    "id",
+                                    "image",
+                                    "image_height",
+                                    "image_srcset",
+                                    "image_width",
+                                    "name",
+                                    "on_sale",
+                                    "preorder",
+                                    "preorder_lead_days",
+                                    "price",
+                                    "price_max",
+                                    "slug",
+                                    "sold_out",
+                                    "stock",
+                                    "unlimited_stock"
+                                  ],
                                   "type": "object"
                                 },
-                                "type": "array"
+                                "type": [
+                                  "array",
+                                  "null"
+                                ]
                               },
                               "title": {
                                 "type": "string"
                               }
                             },
+                            "required": [
+                              "badge",
+                              "discount_type",
+                              "discount_value",
+                              "ends_at",
+                              "headline",
+                              "products",
+                              "title"
+                            ],
                             "type": "object"
                           },
                           "cats": {
@@ -2967,6 +4890,15 @@
                                   "type": "string"
                                 }
                               },
+                              "required": [
+                                "image",
+                                "image_srcset",
+                                "key",
+                                "label",
+                                "material_spec",
+                                "spec_label",
+                                "subtitle"
+                              ],
                               "type": "object"
                             },
                             "type": "array"
@@ -2986,14 +4918,26 @@
                                       "type": "string"
                                     }
                                   },
+                                  "required": [
+                                    "body",
+                                    "mark",
+                                    "title"
+                                  ],
                                   "type": "object"
                                 },
-                                "type": "array"
+                                "type": [
+                                  "array",
+                                  "null"
+                                ]
                               },
                               "title": {
                                 "type": "string"
                               }
                             },
+                            "required": [
+                              "items",
+                              "title"
+                            ],
                             "type": "object"
                           },
                           "grid": {
@@ -3073,14 +5017,44 @@
                                       "type": "boolean"
                                     }
                                   },
+                                  "required": [
+                                    "availability",
+                                    "badge",
+                                    "category_key",
+                                    "category_label",
+                                    "compare_at_price",
+                                    "has_variants",
+                                    "id",
+                                    "image",
+                                    "image_height",
+                                    "image_srcset",
+                                    "image_width",
+                                    "name",
+                                    "on_sale",
+                                    "preorder",
+                                    "preorder_lead_days",
+                                    "price",
+                                    "price_max",
+                                    "slug",
+                                    "sold_out",
+                                    "stock",
+                                    "unlimited_stock"
+                                  ],
                                   "type": "object"
                                 },
-                                "type": "array"
+                                "type": [
+                                  "array",
+                                  "null"
+                                ]
                               },
                               "title": {
                                 "type": "string"
                               }
                             },
+                            "required": [
+                              "products",
+                              "title"
+                            ],
                             "type": "object"
                           },
                           "hero": {
@@ -3098,6 +5072,12 @@
                                 "type": "string"
                               }
                             },
+                            "required": [
+                              "cta",
+                              "em",
+                              "sub",
+                              "title"
+                            ],
                             "type": "object"
                           },
                           "id": {
@@ -3112,26 +5092,92 @@
                                 "type": "string"
                               }
                             },
+                            "required": [
+                              "text",
+                              "title"
+                            ],
                             "type": "object"
                           },
                           "type": {
                             "type": "string"
                           }
                         },
+                        "required": [
+                          "id",
+                          "type"
+                        ],
                         "type": "object"
                       },
-                      "type": "array"
+                      "type": [
+                        "array",
+                        "null"
+                      ]
                     },
                     "server_time": {
                       "format": "date-time",
                       "type": "string"
                     }
                   },
+                  "required": [
+                    "announcement",
+                    "sections",
+                    "server_time"
+                  ],
                   "type": "object"
                 }
               }
             },
             "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_api_version`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`forbidden`, `plan_limit`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`not_found`, `storefront_off`"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`internal`"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unavailable`"
           },
           "default": {
             "content": {
@@ -3189,6 +5235,10 @@
                           "type": "string"
                         }
                       },
+                      "required": [
+                        "enabled",
+                        "text"
+                      ],
                       "type": "object"
                     },
                     "sections": {
@@ -3206,6 +5256,11 @@
                                 "type": "string"
                               }
                             },
+                            "required": [
+                              "bg",
+                              "cta",
+                              "text"
+                            ],
                             "type": "object"
                           },
                           "campaign": {
@@ -3221,7 +5276,10 @@
                               },
                               "ends_at": {
                                 "format": "date-time",
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               },
                               "headline": {
                                 "type": "string"
@@ -3301,14 +5359,49 @@
                                       "type": "boolean"
                                     }
                                   },
+                                  "required": [
+                                    "availability",
+                                    "badge",
+                                    "category_key",
+                                    "category_label",
+                                    "compare_at_price",
+                                    "has_variants",
+                                    "id",
+                                    "image",
+                                    "image_height",
+                                    "image_srcset",
+                                    "image_width",
+                                    "name",
+                                    "on_sale",
+                                    "preorder",
+                                    "preorder_lead_days",
+                                    "price",
+                                    "price_max",
+                                    "slug",
+                                    "sold_out",
+                                    "stock",
+                                    "unlimited_stock"
+                                  ],
                                   "type": "object"
                                 },
-                                "type": "array"
+                                "type": [
+                                  "array",
+                                  "null"
+                                ]
                               },
                               "title": {
                                 "type": "string"
                               }
                             },
+                            "required": [
+                              "badge",
+                              "discount_type",
+                              "discount_value",
+                              "ends_at",
+                              "headline",
+                              "products",
+                              "title"
+                            ],
                             "type": "object"
                           },
                           "cats": {
@@ -3336,6 +5429,15 @@
                                   "type": "string"
                                 }
                               },
+                              "required": [
+                                "image",
+                                "image_srcset",
+                                "key",
+                                "label",
+                                "material_spec",
+                                "spec_label",
+                                "subtitle"
+                              ],
                               "type": "object"
                             },
                             "type": "array"
@@ -3355,14 +5457,26 @@
                                       "type": "string"
                                     }
                                   },
+                                  "required": [
+                                    "body",
+                                    "mark",
+                                    "title"
+                                  ],
                                   "type": "object"
                                 },
-                                "type": "array"
+                                "type": [
+                                  "array",
+                                  "null"
+                                ]
                               },
                               "title": {
                                 "type": "string"
                               }
                             },
+                            "required": [
+                              "items",
+                              "title"
+                            ],
                             "type": "object"
                           },
                           "grid": {
@@ -3442,14 +5556,44 @@
                                       "type": "boolean"
                                     }
                                   },
+                                  "required": [
+                                    "availability",
+                                    "badge",
+                                    "category_key",
+                                    "category_label",
+                                    "compare_at_price",
+                                    "has_variants",
+                                    "id",
+                                    "image",
+                                    "image_height",
+                                    "image_srcset",
+                                    "image_width",
+                                    "name",
+                                    "on_sale",
+                                    "preorder",
+                                    "preorder_lead_days",
+                                    "price",
+                                    "price_max",
+                                    "slug",
+                                    "sold_out",
+                                    "stock",
+                                    "unlimited_stock"
+                                  ],
                                   "type": "object"
                                 },
-                                "type": "array"
+                                "type": [
+                                  "array",
+                                  "null"
+                                ]
                               },
                               "title": {
                                 "type": "string"
                               }
                             },
+                            "required": [
+                              "products",
+                              "title"
+                            ],
                             "type": "object"
                           },
                           "hero": {
@@ -3467,6 +5611,12 @@
                                 "type": "string"
                               }
                             },
+                            "required": [
+                              "cta",
+                              "em",
+                              "sub",
+                              "title"
+                            ],
                             "type": "object"
                           },
                           "id": {
@@ -3481,26 +5631,92 @@
                                 "type": "string"
                               }
                             },
+                            "required": [
+                              "text",
+                              "title"
+                            ],
                             "type": "object"
                           },
                           "type": {
                             "type": "string"
                           }
                         },
+                        "required": [
+                          "id",
+                          "type"
+                        ],
                         "type": "object"
                       },
-                      "type": "array"
+                      "type": [
+                        "array",
+                        "null"
+                      ]
                     },
                     "server_time": {
                       "format": "date-time",
                       "type": "string"
                     }
                   },
+                  "required": [
+                    "announcement",
+                    "sections",
+                    "server_time"
+                  ],
                   "type": "object"
                 }
               }
             },
             "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_api_version`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`forbidden`, `plan_limit`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`not_found`, `storefront_off`"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`internal`"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unavailable`"
           },
           "default": {
             "content": {
@@ -3520,12 +5736,13 @@
       }
     }
   },
+  "security": [],
   "servers": [
     {
       "url": "https://{host}/api/v1",
       "variables": {
         "host": {
-          "default": "toko.sepetak.com",
+          "default": "demo.sepetak.com",
           "description": "Any host the shop answers on."
         }
       }
@@ -3533,18 +5750,23 @@
   ],
   "tags": [
     {
+      "description": "What the shop shows: brand, navigation and pages.",
       "name": "Storefront"
     },
     {
+      "description": "Categories and products.",
       "name": "Catalogue"
     },
     {
+      "description": "Destinations and live rates.",
       "name": "Shipping"
     },
     {
+      "description": "From a cart to a placed order.",
       "name": "Checkout"
     },
     {
+      "description": "Tracking, payment and a buyer's past orders.",
       "name": "Orders"
     }
   ]
