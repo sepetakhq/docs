@@ -91,7 +91,7 @@ A call the shop rules refuse never reaches the shop, and its error carries the c
 Read:
 
 - `list_shops`, `get_business_summary` (every shop on the connection at once)
-- `get_shop_overview` (also the shop's `taxes`: the ids `tax_choice` names, whether each is charged on the service charge too, `on_service`, and a Produk tertentu tax's `product_ids`)
+- `get_shop_overview` (also the payment methods, each with whether it is on and works now, the couriers, `free_shipping_from`, the announcement, and the shop's `taxes`: the ids `tax_choice` names, whether each is charged on the service charge too, `on_service`, and a Produk tertentu tax's `product_ids`)
 - `list_products`, `get_product` (stock is the online outlet's, and `sold_out_today` its Habis hari ini mark; search also matches product and variant codes; each product has its own `sku`; `get_product` also says `cost` (harga modal), `tax_exempt`, `tax_choice` and where the product is sold, `sell_on`)
 - `list_categories`
 - `list_orders`, `get_order` (each with the `outlet_id` it was sold at, its `customer_id`, table, kitchen status, ojol app, who sold it and, for a voided sale, why and by whom; `list_orders` filters by `customer` too; `get_order` lists each tax under `taxes`, and only `tax_added` grew the total, plus the buyer's `timeline`, the cashier, the queue number and each line's `product_id`)
@@ -105,11 +105,13 @@ Read:
 - `get_corrections_report` (Batal & diskon: every void, free item and till discount, with who did it and who approved it; paged, `capped` past 1,000 rows), `get_usage_report` (Pemakaian bahan, in each ingredient's unit; needs Resep & bahan baku on)
 - `list_expenses` (filter by `source`: `manual`, `receipt`, `drawer` or `payroll`; 50 rows a page with `next_offset`; the `tiles` cover the whole range), `get_expense` (one expense and its payments)
 - `get_loyalty_settings` (owner only)
-- `get_balance` (also when money arrives and what a withdrawal costs; never the bank account)
+- `get_balance` (also when money arrives and what a withdrawal costs; never the bank account), `list_balance_history` (every order credited with its fee, withdrawals and adjustments), `list_withdrawals` (status, amount, fee and dates; no bank data)
 
 Write:
 
 - `create_product`, `update_product` (also `cost`, `sku`, `sold_out_today`, `tax_exempt` and `tax_choice`, whose ids come from `get_shop_overview`: an id the shop does not have is refused with `unknown_tax`; `clear_cost` empties the cost), `update_variant`, `duplicate_product`, `restore_product`
+- `create_products` (1–20 at once, with variants, opening stock, cost and choices; see [Many products at once](#many-products-at-once))
+- `change_prices` (destructive; up to 100 prices, a preview first; see [Many products at once](#many-products-at-once))
 - `set_variants` (destructive: replaces every variant)
 - `set_product_choices` (destructive: replaces every choice group, such as sugar level or topping; a choice of the same name keeps its ID, and the answer lists what was there before)
 - `open_photo_box` (an upload box in the chat, up to 12 products, or those still without a photo when none is named), `create_photo_upload` and `add_product_photo` (see [Product photos](#product-photos))
@@ -119,7 +121,7 @@ Write:
 - `cancel_production` (destructive; today's batch only, before what it made was sold or moved)
 - `create_transfer` (a transfer between outlets, as a draft or sent at once with `send: true`; `ref_id` is required, and a retry with the same one moves stock once; when `send: true` fails, `details.transfer_id` is the draft left behind: send it with `send_transfer` once the stock is there, or cancel it and create a new one with a new `ref_id` to change its items), `send_transfer`, `receive_transfer` (left without `lines`, everything arrived; a line short is named by its id)
 - `cancel_transfer` (destructive; a sent transfer's stock goes back to the sender)
-- `record_expense`, `pay_expense`, `update_expense` (only what is sent changes; `outlet_id: "pusat"` is the whole shop; a drawer expense keeps its amount, date and outlet, a payroll one is refused), `restore_expense`
+- `record_expense`, `pay_expense`, `update_expense` (only what is sent changes; `outlet_id: "pusat"` is the whole shop; a drawer expense keeps its amount, date and outlet, a payroll one is refused), `delete_expense` (destructive, with its payments), `restore_expense` (brings it back whole)
 - `create_category`, `update_category`
 - `delete_category` (destructive)
 - `ship_order` (needs the AWB), `update_awb`, `complete_order`
@@ -130,21 +132,28 @@ Write:
 - `update_customer` (the name only)
 - `set_announcement`
 
-Tools that write over something (`update_product`, `update_variant`, `adjust_stock`, `set_recipe`, `update_category`, `update_promotion`, `update_expense`) are marked destructive too, so some apps ask before running them.
+An edit answers with what it wrote over, under `previous`, so it can be put back. Tools that write over something (`update_product`, `update_variant`, `adjust_stock`, `set_recipe`, `update_category`, `update_promotion`, `update_expense`) are marked destructive too, so some apps ask before running them.
 
 `update_variant` writes only that size and only what is sent, so several sizes can be changed at once. A variant's stock changes only through the stock route: with only a price, cost, SKU or weight, stock is left alone and a sale made in between stays sold. Pass `expected_stock` with a stock change to have it refused (`stock_changed`) when the stock moved since the agent read it.
 
-An agent can never reach payment settings and methods, payment confirmation, asking the gateway again about a payment (**Cek status pembayaran**), erasing a customer's data, balance withdrawals, bank and payout accounts, the shop's own payment gateway account, staff, domains, billing and plan, the page builder, or taking a photo off a product. The counter's own work stays in the dashboard and the Kasir too: devices and pairing, PINs, shifts and the cash drawer, ringing up a sale, the kitchen and tables, outlets, which apps run, the points programme's settings, crew, stock counts (including the morning count of daily stock), voiding an order, the catalogue's order, attendance and payroll, taking and seating reservations, Excel import and export, shelf labels and **Buat kode**, a category's kitchen station and its no-prep switch, and where a product is sold (`sell_on`, read by `get_product`; `sold_out_today` only marks today's Habis hari ini at the online outlet). An expense can be recorded, paid, corrected and restored, but deleting one or undoing a payment stays in Keuangan.
+An agent can never reach payment settings and methods, payment confirmation, asking the gateway again about a payment (**Cek status pembayaran**), erasing a customer's data, asking for a withdrawal, bank and payout accounts, the shop's own payment gateway account, staff, domains, billing and plan, the page builder, or taking a photo off a product. The counter's own work stays in the dashboard and the Kasir too: devices and pairing, PINs, shifts and the cash drawer, ringing up a sale, the kitchen and tables, outlets, which apps run, the points programme's settings, crew, stock counts (including the morning count of daily stock), voiding an order, the catalogue's order, attendance and payroll, taking and seating reservations, Excel import and export, shelf labels and **Buat kode**, a category's kitchen station and its no-prep switch, and where a product is sold (`sell_on`, read by `get_product`; `sold_out_today` only marks today's Habis hari ini at the online outlet). An expense can be recorded, paid, corrected, deleted and restored, but undoing one of its payments stays in Keuangan.
+
+## Many products at once
+
+`create_products` answers per product: `created`, `exists` (the name is taken; nothing changed), `incomplete` (a draft still without its variants: correct the row and send it again), `refused` with the reason, or `not_tried`. The plan's room is checked for the whole list before anything is made, and each variant counts as one. Sending the same list again is safe. New products are drafts unless `publish` is true.
+
+`change_prices` takes one of `category_key`, `product_ids` or `all` with a `percent` or an `amount`, or an exact `prices` list. The first call changes nothing: it shows every old and new price and a `confirm` code. The second, with the same input and the code, changes all of them or none. If a price moved since the preview, or the change was already made, it is refused with `price_moved`, so a raise sent twice is made once. The answer keeps the old prices.
 
 ## Product photos
 
-| Client                                                 | How                                                                                                                                |
-| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| ChatGPT, Claude in a browser                           | Ask for it ("add photos to my products"). `open_photo_box` shows a box in the chat: pick a photo per product, then **Simpan**.     |
-| Claude Code, Codex and other agents with a terminal    | `create_photo_upload` gives an address to `PUT` one file to, valid for 15 minutes. Then `add_product_photo` with its `upload_key`. |
-| A client that shows no box, or cannot open the gallery | The product's page in the backoffice; `open_photo_box` answers with the link.                                                      |
+| Client                                                 | How                                                                                                                                                                          |
+| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ChatGPT, Claude in a browser                           | Ask for it ("add photos to my products"). `open_photo_box` shows a box in the chat: pick a photo per product, then **Simpan**.                                               |
+| Claude Code, Codex and other agents with a terminal    | `create_photo_upload` gives an address to `PUT` one file to, valid for 15 minutes. Then `add_product_photo` with its `upload_key`.                                           |
+| Any client                                             | `add_product_photo` with `photo_url`, a direct public https link to the picture. A Google Drive or Dropbox share link usually opens a page, not the picture, and is refused. |
+| A client that shows no box, or cannot open the gallery | The product's page in the backoffice; `open_photo_box` answers with the link.                                                                                                |
 
-JPEG, PNG or WebP, 10 MB at most; the box shrinks a larger photo by itself. The first photo of your own replaces a **foto contoh**. Any other photo is kept, and the new one becomes the main photo in the box, or with `cover: true`. How many a product takes depends on the plan (`plan_limit`). `list_products` says per product whether its `photo` is `own`, `sample` or `none`. A photo attached to a chat message is not passed on to Sepetak: choose it in the box.
+JPEG, PNG or WebP, 10 MB at most; the box shrinks a larger photo by itself. The first photo of your own replaces a **foto contoh**. Any other photo is kept, and the new one becomes the main photo in the box, or with `cover: true`. How many a product takes depends on the plan (`plan_limit`). `list_products` says per product whether its `photo` is `own`, `sample` or `none`. In ChatGPT, a photo attached to the message can be added directly. Claude does not pass attached photos on to Sepetak: choose them in the box.
 
 ## Rules for agents
 
