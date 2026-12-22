@@ -124,10 +124,10 @@ test('toPlainMarkdown points site links at the Markdown mirrors', () => {
   );
 });
 
-test('an English page links to English mirrors, and to the one reference', () => {
+test('an Indonesian page links to Indonesian mirrors, and to the one reference', () => {
   assert.equal(
-    toPlainMarkdown('[A](/pos/storefront/access#x) [H](/) [R](/pos/integration/api)\n', '/en'),
-    '[A](https://docs.sepetak.com/en/pos/storefront/access.md#x) [H](https://docs.sepetak.com/en/index.md) ' +
+    toPlainMarkdown('[A](/pos/storefront/access#x) [H](/) [R](/pos/integration/api)\n', '/id'),
+    '[A](https://docs.sepetak.com/id/pos/storefront/access.md#x) [H](https://docs.sepetak.com/id/index.md) ' +
       '[R](https://docs.sepetak.com/pos/integration/api/reference.md)\n',
   );
 });
@@ -229,8 +229,8 @@ test('llms index keeps the three APIs apart, each with its rules', () => {
     {permalink: '/pos/ai/tools', title: 'Alat', description: ''},
     {permalink: '/pos/conventions', title: 'Konvensi', description: ''},
   ].map(({permalink: path, ...r}) => ({...r, path, md: `${path === '/' ? '/index' : path}.md`}));
-  assert.match(llmsIndex(routes, '2026-09-09'), /in English: https:\/\/docs\.sepetak\.com\/en\/llms\.txt/);
-  assert.match(llmsIndex(routes, '2026-09-09', 'en'), /sepetak\.com\/en\/pos\/integration\/llms-full\.txt/);
+  assert.match(llmsIndex(routes, '2026-09-09'), /in Indonesian: https:\/\/docs\.sepetak\.com\/id\/llms\.txt/);
+  assert.match(llmsIndex(routes, '2026-09-09', 'id'), /sepetak\.com\/id\/pos\/integration\/llms-full\.txt/);
   const [, merchant, storefront, mcp, other] = llmsIndex(routes, '2026-09-09').split('\n## ');
   assert.match(merchant, /\(https:\/\/docs\.sepetak\.com\/pos\/integration\.md\)\n- \[Buat kunci\]/);
   assert.match(merchant, /environment variable/);
@@ -547,7 +547,7 @@ const program = (code) => {
     signs: lines.map((l) =>
       (COMMENT[lang] ? l.replace(COMMENT[lang], '') : l)
         .replace(/'[^']*'|"[^"]*"/g, 'S')
-        .replaceAll('/en/llms.txt', '/llms.txt')
+        .replaceAll('/id/llms.txt', '/llms.txt')
         .replace(/[\p{L}\d_-]+/gu, 'w')
         .replace(/\s+/g, '')
         .replace(/w+/g, 'w'),

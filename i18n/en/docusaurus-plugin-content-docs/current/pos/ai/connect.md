@@ -14,7 +14,7 @@ Choose the app you use. The address is always the same: `https://mcp.sepetak.com
 
 Using Claude Code, Cursor or VS Code? Copy this prompt:
 
-<CopyPrompt text="Read https://docs.sepetak.com/en/pos/ai/connect.md and connect the Sepetak MCP server to this app. Tell me where to make the key in Sepetak, and let me put it in the settings file or terminal myself; do not ask me to paste it in this chat. Then call list_shops to check that it works." />
+<CopyPrompt text="Read https://docs.sepetak.com/pos/ai/connect.md and connect the Sepetak MCP server to this app. Tell me where to make the key in Sepetak, and let me put it in the settings file or terminal myself; do not ask me to paste it in this chat. Then call list_shops to check that it works." />
 
 ## Claude and ChatGPT
 

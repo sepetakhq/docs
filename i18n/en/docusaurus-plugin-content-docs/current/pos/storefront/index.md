@@ -24,7 +24,7 @@ Build your own shopping site on a Sepetak shop. Your site uses the same API as o
 
 ## Using AI? Copy this prompt
 
-<CopyPrompt text="Read https://docs.sepetak.com/en/llms.txt first, follow its Storefront API rules exactly, and open the pages you need from it. Then build a storefront for my Sepetak shop at https://<shop>.sepetak.com/api/v1: product list, product page, cart, checkout and order tracking. Ask me for the shop address. No API key is needed. Do not place test orders on a shop I have not named." />
+<CopyPrompt text="Read https://docs.sepetak.com/llms.txt first, follow its Storefront API rules exactly, and open the pages you need from it. Then build a storefront for my Sepetak shop at https://<shop>.sepetak.com/api/v1: product list, product page, cart, checkout and order tracking. Ask me for the shop address. No API key is needed. Do not place test orders on a shop I have not named." />
 
 ## From catalogue to paid
 

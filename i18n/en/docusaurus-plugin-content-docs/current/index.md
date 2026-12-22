@@ -39,7 +39,7 @@ Till, online store, stock and reports, for one shop or many outlets.
 Give your coding assistant this address. It has every page, the rules it must follow, and the specifications:
 
 ```text
-https://docs.sepetak.com/en/llms.txt
+https://docs.sepetak.com/llms.txt
 ```
 
 Every guide page also exists as Markdown: add `.md` to its address, or tap **Copy page** at its top.

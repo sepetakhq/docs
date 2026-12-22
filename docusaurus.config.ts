@@ -89,12 +89,13 @@ const config: Config = {
   onBrokenAnchors: 'throw',
   markdown: {hooks: {onBrokenMarkdownLinks: 'throw'}},
 
-  // Indonesian is the source; English is a twin of every page under
-  // i18n/en/, at /en/<same path>. scripts.test.mjs keeps the two alike.
+  // A reader gets English at / and picks Indonesian, at /id/<same path>.
+  // docs/ holds the Indonesian pages and i18n/en/ their English twins;
+  // scripts.test.mjs keeps the two alike.
   i18n: {
-    defaultLocale: 'id',
-    locales: ['id', 'en'],
-    localeConfigs: {id: {label: 'Bahasa Indonesia'}, en: {label: 'English'}},
+    defaultLocale: 'en',
+    locales: ['en', 'id'],
+    localeConfigs: {en: {label: 'English'}, id: {label: 'Bahasa Indonesia'}},
   },
 
   // Each page's own Markdown copy is linked from src/theme/DocItem/Content.

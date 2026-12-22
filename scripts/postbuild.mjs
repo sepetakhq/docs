@@ -12,7 +12,7 @@
 //   build/llms-full.txt    everything above in one file
 //   build/pos/{integration,storefront,ai}/llms-full.txt  one API at a time
 //
-// The English site gets the same under build/en/. The references are English
+// The Indonesian site gets the same under build/id/. The references are English
 // already, so both languages point at the one copy.
 //
 // Routes and sources come from what Docusaurus itself resolved, not from a
@@ -28,14 +28,14 @@ const SITE = 'https://docs.sepetak.com';
 
 // Where a language's pages live, and what its addresses start with.
 const LOCALES = {
-  id: {prefix: '', source: '@site/docs/'},
-  en: {prefix: '/en', source: '@site/i18n/en/docusaurus-plugin-content-docs/current/'},
+  id: {prefix: '/id', source: '@site/docs/'},
+  en: {prefix: '', source: '@site/i18n/en/docusaurus-plugin-content-docs/current/'},
 };
 
 // Docusaurus leaves one JSON per doc under .docusaurus/.../default/, each
 // naming its permalink, source file and sidebar position. `path` is the
 // permalink without its language, the same for a page and its twin.
-export function docRoutes(root = ROOT, locale = 'id') {
+export function docRoutes(root = ROOT, locale = 'en') {
   const {prefix, source} = LOCALES[locale];
   const dir = join(root, '.docusaurus/docusaurus-plugin-content-docs/default');
   if (!existsSync(dir)) throw new Error('run `docusaurus build` first');
@@ -269,7 +269,7 @@ const references = (current) => ({
 // The index an agent reads first: which API, the rules it must follow, then
 // its guide, reference and spec. The APIs never mix, so a model is not offered
 // a key where none is taken.
-export function llmsIndex(routes, current, locale = 'id') {
+export function llmsIndex(routes, current, locale = 'en') {
   const {prefix} = LOCALES[locale];
   const used = APIS.flatMap((api) => pagesOf(routes, api));
   return [
@@ -278,8 +278,8 @@ export function llmsIndex(routes, current, locale = 'id') {
     "> Sepetak runs online stores and tills for Indonesian small shops. The product is POS (addresses under /pos). It has three doors for programs; pick one, because their keys and quantities differ. (1) Integration API: connects an ERP, accounting, warehouse or bot to a shop, server to server, with an API key of its owner. (2) Storefront API: build a shop's own buyer-facing site, catalogue to checkout, without a key. (3) MCP: an AI assistant runs a shop.",
     '',
     locale === 'en'
-      ? `These guides are in English. The same in Indonesian: ${SITE}/llms.txt`
-      : `These guides are in Indonesian; field names, error codes and the references are in English. The same guides in English: ${SITE}/en/llms.txt`,
+      ? `These guides are in English. The same in Indonesian: ${SITE}/id/llms.txt`
+      : `These guides are in Indonesian; field names, error codes and the references are in English. The same guides in English: ${SITE}/llms.txt`,
     '',
     ...APIS.flatMap((api) => [
       `## ${api.title}`,
@@ -363,6 +363,6 @@ export function run(root = ROOT) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const {pages, current} = run();
   console.log(
-    `postbuild: ${pages} markdown mirrors per language, both references (storefront ${current}), llms.txt, llms-full.txt (whole and per API), also under en/`,
+    `postbuild: ${pages} markdown mirrors per language, both references (storefront ${current}), llms.txt, llms-full.txt (whole and per API), also under id/`,
   );
 }

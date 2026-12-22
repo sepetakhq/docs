@@ -29,4 +29,4 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - name: machine-readable outputs exist
-        run: test -s build/llms.txt && test -s build/llms-full.txt && test -s build/pos/storefront/api/reference.md && test -s build/pos/storefront/checkout.md && test -s build/pos/integration/api/reference.md && test -s build/pos/integration/sales.md && test -s build/en/llms.txt && test -s build/en/pos/integration/sales.md
+        run: test -s build/llms.txt && test -s build/llms-full.txt && test -s build/pos/storefront/api/reference.md && test -s build/pos/storefront/checkout.md && test -s build/pos/integration/api/reference.md && test -s build/pos/integration/sales.md && test -s build/id/llms.txt && test -s build/id/pos/integration/sales.md

@@ -39,7 +39,7 @@ Kasir, toko online, stok, dan laporan untuk satu toko sampai banyak outlet.
 Beri asisten koding Anda alamat ini. Isinya semua halaman, aturan yang wajib diikuti, dan spesifikasinya:
 
 ```text
-https://docs.sepetak.com/llms.txt
+https://docs.sepetak.com/id/llms.txt
 ```
 
 Setiap halaman panduan juga ada sebagai Markdown: tambahkan `.md` di belakang alamatnya, atau ketuk **Salin halaman** di atasnya.

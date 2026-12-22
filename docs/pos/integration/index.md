@@ -24,7 +24,7 @@ Hubungkan akuntansi, ERP, gudang, software gaji, atau bot pesanan ke toko. Serve
 
 ## Pakai AI? Salin prompt ini
 
-<CopyPrompt text="Read https://docs.sepetak.com/llms.txt first, follow its Integration API rules exactly, and open the pages you need from it. Then write a server-side program that connects my system to my Sepetak shop. Read the API key from the environment variable SEPETAK_KEY; never ask me to paste it, print it or write it in a file. Start with GET /key to list the shops, then ask me what to sync and where to store it." />
+<CopyPrompt text="Read https://docs.sepetak.com/id/llms.txt first, follow its Integration API rules exactly, and open the pages you need from it. Then write a server-side program that connects my system to my Sepetak shop. Read the API key from the environment variable SEPETAK_KEY; never ask me to paste it, print it or write it in a file. Start with GET /key to list the shops, then ask me what to sync and where to store it." />
 
 ## Apa yang ingin Anda lakukan?
 

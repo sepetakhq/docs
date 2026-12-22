@@ -14,7 +14,7 @@ export default function DocItemContent(props: ComponentProps<typeof Content>) {
   const {permalink} = metadata;
   // Home and a product's first page only point the way: nothing there to copy.
   const landing = frontMatter.hide_table_of_contents;
-  // The home page is / or /en/.
+  // The home page is / or /id/.
   const home = useBaseUrl('/');
   const md = permalink === home || `${permalink}/` === home ? `${home}index.md` : `${permalink}.md`;
   const idle = translate({id: 'docs.copyPage', message: 'Salin halaman'});

@@ -1,6 +1,6 @@
 # Sepetak docs
 
-The source of [docs.sepetak.com](https://docs.sepetak.com), in Indonesian and, under `/en`, in English: the products, each at its own address (today one: POS, `/pos`), and inside it how to connect a system to a shop (the Integration API, `/pos/integration`), build a storefront on one (`/pos/storefront`), and run one from an AI assistant (MCP, `/pos/ai`). Docusaurus for the guides, [Scalar](https://scalar.com) for the references at `/pos/integration/api` and `/pos/storefront/api` (rendered in the browser from the committed specs, pinned CDN version), static, deployed by Cloudflare Pages on every push to `main`.
+The source of [docs.sepetak.com](https://docs.sepetak.com), in English and, under `/id`, in Indonesian: the products, each at its own address (today one: POS, `/pos`), and inside it how to connect a system to a shop (the Integration API, `/pos/integration`), build a storefront on one (`/pos/storefront`), and run one from an AI assistant (MCP, `/pos/ai`). Docusaurus for the guides, [Scalar](https://scalar.com) for the references at `/pos/integration/api` and `/pos/storefront/api` (rendered in the browser from the committed specs, pinned CDN version), static, deployed by Cloudflare Pages on every push to `main`.
 
 ## What is where
 
@@ -51,7 +51,7 @@ SEPETAK_API=http://localhost:8090/merchant/v1 SEPETAK_KEY=sak_... npm run sample
 
 ## For AI agents
 
-`https://docs.sepetak.com/llms.txt` is the index, with the rules to follow for each API; `/pos/integration/llms-full.txt`, `/pos/storefront/llms-full.txt` and `/pos/ai/llms-full.txt` are one API in one file; every guide page exists as Markdown at its URL plus `.md` (the home page is `/index.md`); `/pos/storefront/api/reference.md` is the whole current storefront API as plain Markdown; the same in English starts at `https://docs.sepetak.com/en/llms.txt`; the OpenAPI document itself is served by the platform at `https://sepetak.com/openapi.json`.
+`https://docs.sepetak.com/llms.txt` is the index, with the rules to follow for each API; `/pos/integration/llms-full.txt`, `/pos/storefront/llms-full.txt` and `/pos/ai/llms-full.txt` are one API in one file; every guide page exists as Markdown at its URL plus `.md` (the home page is `/index.md`); `/pos/storefront/api/reference.md` is the whole current storefront API as plain Markdown; the same in Indonesian starts at `https://docs.sepetak.com/id/llms.txt`; the OpenAPI document itself is served by the platform at `https://sepetak.com/openapi.json`.
 
 ## License
 

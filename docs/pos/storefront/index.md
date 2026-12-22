@@ -24,7 +24,7 @@ Buat situs belanja sendiri di atas toko Sepetak. Situs Anda memakai API yang sam
 
 ## Pakai AI? Salin prompt ini
 
-<CopyPrompt text="Read https://docs.sepetak.com/llms.txt first, follow its Storefront API rules exactly, and open the pages you need from it. Then build a storefront for my Sepetak shop at https://<shop>.sepetak.com/api/v1: product list, product page, cart, checkout and order tracking. Ask me for the shop address. No API key is needed. Do not place test orders on a shop I have not named." />
+<CopyPrompt text="Read https://docs.sepetak.com/id/llms.txt first, follow its Storefront API rules exactly, and open the pages you need from it. Then build a storefront for my Sepetak shop at https://<shop>.sepetak.com/api/v1: product list, product page, cart, checkout and order tracking. Ask me for the shop address. No API key is needed. Do not place test orders on a shop I have not named." />
 
 ## Dari katalog sampai lunas
 
