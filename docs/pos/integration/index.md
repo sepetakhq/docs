@@ -1,6 +1,6 @@
 ---
 title: API Integrasi
-description: Hubungkan ERP, akuntansi, gudang, atau bot pesanan ke toko Sepetak. Dari server ke server, dengan kunci API, mulai paket Mula.
+description: Hubungkan ERP, akuntansi, gudang, atau bot pesanan ke toko Sepetak. Dari server ke server, dengan kunci API, di semua paket.
 slug: /pos/integration
 sidebar_position: 1
 ---
@@ -13,7 +13,7 @@ Hubungkan akuntansi, ERP, gudang, software gaji, atau bot pesanan ke toko. Serve
 
 - **Alamat:** `https://api.sepetak.com/merchant/v1`
 - **Kunci:** `sak_…`, dibuat [pemilik toko](/pos/integration/create-key)
-- **Paket:** berbayar, [mulai Mula](https://sepetak.com/harga)
+- **Paket:** semua, termasuk Gratis. [Batas per menit](/pos/integration/limits) mengikuti paket
 - **Spesifikasi:** [`openapi.json`](https://api.sepetak.com/merchant/v1/openapi.json) (OpenAPI 3.1), bisa dibuka tanpa kunci
 
 ## Mulai

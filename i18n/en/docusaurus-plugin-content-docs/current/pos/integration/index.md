@@ -1,6 +1,6 @@
 ---
 title: Integration API
-description: Connect an ERP, accounting, a warehouse or an order bot to a Sepetak shop. Server to server, with an API key, from the Mula plan.
+description: Connect an ERP, accounting, a warehouse or an order bot to a Sepetak shop. Server to server, with an API key, on every plan.
 slug: /pos/integration
 sidebar_position: 1
 ---
@@ -13,7 +13,7 @@ Connect accounting, an ERP, a warehouse, payroll software or an order bot to a s
 
 - **Address:** `https://api.sepetak.com/merchant/v1`
 - **Key:** `sak_…`, created by the [shop owner](/pos/integration/create-key)
-- **Plan:** paid, [from Mula](https://sepetak.com/harga)
+- **Plan:** all, including Gratis (the free plan). The [limit per minute](/pos/integration/limits) follows the plan
 - **Specification:** [`openapi.json`](https://api.sepetak.com/merchant/v1/openapi.json) (OpenAPI 3.1), opens without a key
 
 ## Start

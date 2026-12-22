@@ -729,9 +729,9 @@ const LIMITS = [
   ],
   [
     'pos/integration/limits',
-    /Mula +\| +120 \|\n\| Tumbuh +\| +240 \|\n\| Skala +\| +600 \|/,
+    /Gratis +\| +30 \|\n\| Mula +\| +120 \|\n\| Tumbuh +\| +240 \|\n\| Skala +\| +600 \|/,
     'migrations/*_integration_keys.sql',
-    /WHEN 'mula' THEN 120 WHEN 'tumbuh' THEN 240 ELSE 600/,
+    /slug = 'gratis' THEN 30\n\s+WHEN slug = 'mula' THEN 120 WHEN slug = 'tumbuh' THEN 240 ELSE 600/,
   ],
   [
     'pos/integration/limits',

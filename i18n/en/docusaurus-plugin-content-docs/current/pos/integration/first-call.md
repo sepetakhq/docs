@@ -136,7 +136,7 @@ for o in get(f'/shops/{shop}/orders?limit=5')['data']:
 | `401 invalid_key`     | The key is wrong, expired or revoked. Also check the word `Bearer` and the single space after it. |
 | `401 wrong_key_type`  | That is an AI assistant key (`spk_`). Create an API key.                                          |
 | `403 browser_refused` | The call came from a web page. Move it to a server.                                               |
-| `403 plan_required`   | The shop's plan does not include the API. It starts at the Mula plan.                             |
+| `403 plan_required`   | The shop's plan does not include the API. The owner has to change the plan.                       |
 
 ## Data format
 

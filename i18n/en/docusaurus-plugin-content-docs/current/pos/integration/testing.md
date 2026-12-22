@@ -9,8 +9,7 @@ sidebar_position: 4
 There is no separate test mode. Use your own shop, with your own account.
 
 1. Sign up at [sepetak.com/daftar](https://sepetak.com/daftar).
-2. Choose the [Mula plan or higher](https://sepetak.com/harga). The API is not part of Gratis (the free plan).
-3. Add a few products, then [create a key](/pos/integration/create-key).
+2. Add a few products, then [create a key](/pos/integration/create-key).
 
 ## What to try
 

@@ -67,7 +67,7 @@ Was a right added after the data was copied? Read everything once more from the 
 | It expires                     | Stops and cannot be turned on again. Tap **Perpanjang** (Extend) before the date. Already past it? **Buat pengganti** (Create a replacement). |
 | It is revoked                  | Stops at once.                                                                                                                                |
 | The owner changes the password | Keeps working.                                                                                                                                |
-| The plan drops to Gratis       | Pauses, `403 plan_required`. Works again after the plan goes up.                                                                              |
+| The plan drops to Gratis       | Keeps working, at 30 requests per minute.                                                                                                     |
 | The shop is suspended          | Pauses, `403 shop_suspended`.                                                                                                                 |
 
 All owners of the shop get an email when a key is created and 7 days before it expires.

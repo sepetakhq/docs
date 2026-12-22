@@ -12,11 +12,12 @@ Counted per shop, all its keys together:
 
 | Plan   | Requests per minute |
 | ------ | ------------------: |
+| Gratis |                  30 |
 | Mula   |                 120 |
 | Tumbuh |                 240 |
 | Skala  |                 600 |
 
-Gratis does not include the Integration API. `GET /key` has its own limit, 30 per minute for each key, and gives the shop's limit in `requests_per_minute`.
+Need more? [Upgrade the plan](https://sepetak.com/harga), the key stays the same. `GET /key` has its own limit, 30 per minute for each key, and gives the shop's limit in `requests_per_minute`.
 
 Every answer says how much of the allowance is left:
 

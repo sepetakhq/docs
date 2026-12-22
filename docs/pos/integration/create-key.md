@@ -67,7 +67,7 @@ Hak baru ditambahkan setelah data disalin? Baca ulang sekali dari awal, tanpa cu
 | Masa berlaku habis           | Berhenti dan tidak bisa dihidupkan lagi. Ketuk **Perpanjang** sebelum tanggalnya. Sudah lewat? **Buat pengganti**. |
 | Dicabut                      | Berhenti saat itu juga.                                                                                            |
 | Pemilik mengganti kata sandi | Tetap jalan.                                                                                                       |
-| Paket turun ke Gratis        | Berhenti sementara, `403 plan_required`. Jalan lagi setelah paket naik.                                            |
+| Paket turun ke Gratis        | Tetap jalan, dengan batas 30 permintaan per menit.                                                                 |
 | Toko dinonaktifkan           | Berhenti sementara, `403 shop_suspended`.                                                                          |
 
 Semua pemilik toko mendapat email saat kunci dibuat dan 7 hari sebelum berakhir.

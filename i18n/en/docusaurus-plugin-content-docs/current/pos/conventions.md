@@ -61,13 +61,13 @@ Your program checks the status and `code`. `message` is for people to read and c
 
 ### About plans
 
-| Code                | In              | Meaning                                                          |
-| ------------------- | --------------- | ---------------------------------------------------------------- |
-| `403 plan_required` | Integration API | The shop's plan does not include the API yet. It starts at Mula. |
-| `409 plan_limit`    | Integration API | The plan's capacity is full, for example the number of products. |
-| `plan_limit`        | MCP             | The same: the plan's capacity is full.                           |
-| `no_api_access`     | MCP             | That shop cannot be opened through an AI assistant.              |
-| `403 plan_limit`    | Storefront      | That shop's API access is limited. The shop owner contacts us.   |
+| Code                | In              | Meaning                                                                                                   |
+| ------------------- | --------------- | --------------------------------------------------------------------------------------------------------- |
+| `403 plan_required` | Integration API | The shop's plan does not include the API. Every plan on the [price page](https://sepetak.com/harga) does. |
+| `409 plan_limit`    | Integration API | The plan's capacity is full, for example the number of products.                                          |
+| `plan_limit`        | MCP             | The same: the plan's capacity is full.                                                                    |
+| `no_api_access`     | MCP             | That shop cannot be opened through an AI assistant.                                                       |
+| `403 plan_limit`    | Storefront      | That shop's API access is limited. The shop owner contacts us.                                            |
 
 ## Keys
 

@@ -25,7 +25,7 @@ Shop data flows to your system and back: sales, stock, products, orders and expe
 
 - Server to server
 - A `sak_…` key from the shop owner
-- From the Mula plan
+- Every plan
 
 </div>
 <div className="pick">

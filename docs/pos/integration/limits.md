@@ -12,11 +12,12 @@ Dihitung per toko, semua kuncinya digabung:
 
 | Paket  | Permintaan per menit |
 | ------ | -------------------: |
+| Gratis |                   30 |
 | Mula   |                  120 |
 | Tumbuh |                  240 |
 | Skala  |                  600 |
 
-Gratis belum termasuk API Integrasi. `GET /key` punya batas sendiri, 30 per menit untuk tiap kunci, dan menyebut batas toko di `requests_per_minute`.
+Perlu lebih? [Naikkan paketnya](https://sepetak.com/harga), kuncinya tetap sama. `GET /key` punya batas sendiri, 30 per menit untuk tiap kunci, dan menyebut batas toko di `requests_per_minute`.
 
 Setiap jawaban menyebut sisa jatahnya:
 

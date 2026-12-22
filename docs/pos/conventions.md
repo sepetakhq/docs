@@ -61,13 +61,13 @@ Program memeriksa status dan `code`. `message` untuk dibaca orang dan bisa berub
 
 ### Soal paket
 
-| Kode                | Di              | Artinya                                                          |
-| ------------------- | --------------- | ---------------------------------------------------------------- |
-| `403 plan_required` | API Integrasi   | Paket toko belum termasuk API. Mulai Mula.                       |
-| `409 plan_limit`    | API Integrasi   | Kapasitas paket penuh, misalnya jumlah produk.                   |
-| `plan_limit`        | MCP             | Sama: kapasitas paket penuh.                                     |
-| `no_api_access`     | MCP             | Toko itu tidak bisa dibuka lewat asisten AI.                     |
-| `403 plan_limit`    | API Toko Online | Akses API Integrasi itu dibatasi. Pemilik toko menghubungi kami. |
+| Kode                | Di              | Artinya                                                                                    |
+| ------------------- | --------------- | ------------------------------------------------------------------------------------------ |
+| `403 plan_required` | API Integrasi   | Paket toko tidak termasuk API. Semua paket di [harga](https://sepetak.com/harga) termasuk. |
+| `409 plan_limit`    | API Integrasi   | Kapasitas paket penuh, misalnya jumlah produk.                                             |
+| `plan_limit`        | MCP             | Sama: kapasitas paket penuh.                                                               |
+| `no_api_access`     | MCP             | Toko itu tidak bisa dibuka lewat asisten AI.                                               |
+| `403 plan_limit`    | API Toko Online | Akses API Integrasi itu dibatasi. Pemilik toko menghubungi kami.                           |
 
 ## Kunci
 

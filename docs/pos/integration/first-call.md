@@ -136,7 +136,7 @@ for p in ambil(f'/shops/{toko}/orders?limit=5')['data']:
 | `401 invalid_key`     | Kunci salah, sudah berakhir, atau dicabut. Periksa juga kata `Bearer` dan satu spasi setelahnya. |
 | `401 wrong_key_type`  | Itu kunci asisten AI (`spk_`). Buat kunci API.                                                   |
 | `403 browser_refused` | Panggilan datang dari halaman web. Pindahkan ke server.                                          |
-| `403 plan_required`   | Paket toko belum termasuk API. Mulai paket Mula.                                                 |
+| `403 plan_required`   | Paket toko tidak termasuk API. Pemilik toko perlu ganti paket.                                   |
 
 ## Bentuk data
 

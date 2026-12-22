@@ -25,7 +25,7 @@ Data toko mengalir ke sistem Anda, dan sebaliknya: penjualan, stok, produk, pesa
 
 - Server ke server
 - Kunci `sak_…` dari pemilik toko
-- Mulai paket Mula
+- Semua paket
 
 </div>
 <div className="pick">

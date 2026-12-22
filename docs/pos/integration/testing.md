@@ -9,8 +9,7 @@ sidebar_position: 4
 Tidak ada mode uji coba terpisah. Pakai toko Anda sendiri, dengan akun Anda sendiri.
 
 1. Daftar di [sepetak.com/daftar](https://sepetak.com/daftar).
-2. Pilih paket [Mula ke atas](https://sepetak.com/harga). API tidak termasuk di Gratis.
-3. Tambahkan beberapa produk, lalu [buat kunci](/pos/integration/create-key).
+2. Tambahkan beberapa produk, lalu [buat kunci](/pos/integration/create-key).
 
 ## Yang perlu dicoba
 
