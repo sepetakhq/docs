@@ -34,8 +34,6 @@ Setiap kunci bisa membaca pesanan, produk, stok, outlet, dan laporan penjualan. 
 
 Tanpa hak itu, field-nya tetap ada tetapi berisi `null`. `GET /key` menyebut hak mana yang menyala, jadi Anda tahu apakah `null` berarti kosong atau tidak diizinkan.
 
-<!-- part:write -->
-
 ### Bisa mengubah
 
 | Centang            | Nama di API      | Yang bisa                                                                     |
@@ -45,8 +43,6 @@ Tanpa hak itu, field-nya tetap ada tetapi berisi `null`. `GET /key` menyebut hak
 | **Pesanan**        | `write_orders`   | Membuat pesanan, mengirim, menyelesaikan, dan membatalkan yang belum dibayar. |
 
 Centang hanya yang dipakai sistem itu. Panggilan tanpa izinnya dijawab `403 right_required`. Harga yang diubah lewat kunci tercatat, harga lama dan barunya.
-
-<!-- /part -->
 
 ### Menambah izin nanti
 

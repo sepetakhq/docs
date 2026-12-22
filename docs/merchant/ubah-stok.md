@@ -32,6 +32,7 @@ curl -s "https://api.sepetak.com/api/merchant/v1/shops/$SEPETAK_SHOP/stock/adjus
 ```
 
 - `reason`: `receive` barang masuk, `waste` rusak atau hilang, `adjust` selain itu, misalnya terjual di sistem lain.
+- Barangnya boleh disebut dengan `sku`, atau `product_id`, ditambah `variant_id` untuk varian.
 - `delta` memakai satuan jual: `1.25` untuk 1,25 kg, `-2` untuk berkurang 2.
 - `unit_cost` pada `receive` ikut mengubah harga modal barang. Perlu izin **Harga modal**.
 

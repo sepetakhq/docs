@@ -9,7 +9,6 @@ import {
   readSpec,
   specVersions,
 } from './scripts/specs.mjs';
-import {hiddenPages, publish} from './scripts/parts.mjs';
 
 // The site is static (Cloudflare Pages). Everything about the APIs comes from
 // specs/*.json -- committed copies of what the platform serves -- never from
@@ -71,7 +70,7 @@ const scalar = {
 
 const config: Config = {
   title: 'Sepetak Docs',
-  tagline: 'Connect your own systems and storefront to a Sepetak shop.',
+  tagline: 'Hubungkan sistem dan toko online Anda sendiri ke Sepetak.',
   favicon: 'img/favicon.svg',
   future: {v4: true},
 
@@ -85,19 +84,15 @@ const config: Config = {
   // A rename that leaves a dangling link is a build failure, not a 404.
   onBrokenLinks: 'throw',
   onBrokenAnchors: 'throw',
-  markdown: {
-    hooks: {onBrokenMarkdownLinks: 'throw'},
-    // Text of a part of the merchant API shows once the spec has it.
-    preprocessor: ({fileContent}) => publish(fileContent),
-  },
+  markdown: {hooks: {onBrokenMarkdownLinks: 'throw'}},
 
-  i18n: {defaultLocale: 'en', locales: ['en']},
+  i18n: {defaultLocale: 'id', locales: ['id']},
 
-  // Every page also exists as Markdown at the same path (scripts/postbuild.mjs).
+  // Each page's own Markdown copy is linked from src/theme/DocItem/Content.
   headTags: [
     {
       tagName: 'link',
-      attributes: {rel: 'alternate', type: 'text/markdown', href: '/llms.txt', title: 'llms.txt'},
+      attributes: {rel: 'describedby', type: 'text/plain', href: '/llms.txt', title: 'llms.txt'},
     },
   ],
 
@@ -108,7 +103,7 @@ const config: Config = {
         docs: {
           routeBasePath: '/',
           sidebarPath: './sidebars.ts',
-          exclude: ['**/_*.{js,jsx,ts,tsx,md,mdx}', '**/_*/**', ...hiddenPages().map((id) => `${id}.md`)],
+          exclude: ['**/_*.{js,jsx,ts,tsx,md,mdx}', '**/_*/**'],
           editUrl: 'https://github.com/sepetakhq/docs/edit/main/',
         },
         blog: false,
@@ -184,17 +179,18 @@ const config: Config = {
       title: 'sepetak docs',
       items: [
         {type: 'docSidebar', sidebarId: 'merchant', position: 'left', label: 'API toko'},
-        {type: 'docSidebar', sidebarId: 'guide', position: 'left', label: 'Storefront & MCP'},
+        {type: 'docSidebar', sidebarId: 'storefront', position: 'left', label: 'Storefront'},
+        {type: 'docSidebar', sidebarId: 'mcp', position: 'left', label: 'Asisten AI'},
+        {to: '/konvensi', label: 'Konvensi', position: 'left'},
         {
           type: 'dropdown',
-          label: 'API reference',
+          label: 'Referensi',
           position: 'left',
           items: [
-            {to: '/merchant/api', label: 'Merchant API (API toko)'},
-            {to: '/api', label: 'Storefront API'},
+            {to: '/merchant/api', label: 'API toko'},
+            {to: '/api', label: 'Storefront'},
           ],
         },
-        {to: '/changelog', label: 'Changelog', position: 'left'},
         {href: 'https://sepetak.com', label: 'sepetak.com', position: 'right'},
         {href: 'https://github.com/sepetakhq/docs', label: 'GitHub', position: 'right'},
       ],
@@ -203,12 +199,12 @@ const config: Config = {
       style: 'dark',
       links: [
         {
-          title: 'For machines',
+          title: 'Untuk AI dan program',
           items: [
             {label: 'llms.txt', href: 'pathname:///llms.txt'},
             {label: 'llms-full.txt', href: 'pathname:///llms-full.txt'},
             {label: 'openapi.json (storefront)', href: LIVE_SPEC_URL},
-            {label: 'openapi.json (merchant)', href: MERCHANT_SPEC_URL},
+            {label: 'openapi.json (API toko)', href: MERCHANT_SPEC_URL},
           ],
         },
         {
@@ -221,12 +217,12 @@ const config: Config = {
         {
           title: 'Sepetak',
           items: [
-            {label: 'Sign in', href: 'https://sepetak.com/masuk'},
-            {label: 'Sign up', href: 'https://sepetak.com/daftar'},
+            {label: 'Masuk', href: 'https://sepetak.com/masuk'},
+            {label: 'Daftar', href: 'https://sepetak.com/daftar'},
           ],
         },
       ],
-      copyright: `© ${new Date().getFullYear()} Sepetak · Made in Indonesia`,
+      copyright: `© ${new Date().getFullYear()} Sepetak · Dibuat di Indonesia`,
     },
     prism: {
       theme: prismThemes.github,

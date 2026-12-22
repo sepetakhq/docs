@@ -1,52 +1,74 @@
 import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
 
-import {hiddenPages} from './scripts/parts.mjs';
+const conventions = {type: 'link' as const, label: 'Konvensi', href: '/konvensi'};
 
-const hidden = hiddenPages();
-const pages = (...names: string[]) => names.map((n) => `merchant/${n}`).filter((id) => !hidden.includes(id));
-const changes = pages('harga-produk', 'ubah-stok', 'buat-pesanan', 'ubah-pesanan');
-
-// One sidebar per API, in reading order. Each reference is Scalar's own page
+// One sidebar per API, in reading order. The home page and /konvensi belong to
+// all three, so to none. Each reference is Scalar's own page
 // (docusaurus.config.ts) and carries its own navigation.
 const sidebars: SidebarsConfig = {
-  guide: [
-    'index',
-    {
-      type: 'category',
-      label: 'Guide',
-      collapsed: false,
-      items: [
-        'guide/access',
-        'guide/quickstart',
-        'guide/checkout',
-        'guide/payments',
-        'guide/errors',
-        'guide/limits',
-        'guide/versions',
-        'guide/mcp',
-      ],
-    },
-    'changelog',
-  ],
   merchant: [
-    ...pages('index', 'kunci', 'mulai'),
+    'merchant/index',
+    'merchant/kunci',
+    'merchant/mulai',
     {
       type: 'category',
       label: 'Membaca data',
       collapsed: false,
-      items: pages('penjualan', 'produk-stok', 'pelanggan', 'laporan', 'webhook'),
+      items: [
+        'merchant/penjualan',
+        'merchant/jurnal',
+        'merchant/produk-stok',
+        'merchant/pelanggan',
+        'merchant/laporan',
+        'merchant/webhook',
+      ],
     },
-    ...(changes.length
-      ? [{type: 'category' as const, label: 'Mengubah data', collapsed: false, items: changes}]
-      : []),
+    {
+      type: 'category',
+      label: 'Mengubah data',
+      collapsed: false,
+      items: [
+        'merchant/harga-produk',
+        'merchant/ubah-stok',
+        'merchant/buat-pesanan',
+        'merchant/ubah-pesanan',
+      ],
+    },
     {
       type: 'category',
       label: 'Sebelum dipakai',
       collapsed: false,
-      items: pages('kesalahan', 'batas', 'uji-coba', 'versi', 'bantuan'),
+      items: [
+        'merchant/kesalahan',
+        'merchant/batas',
+        'merchant/uji-coba',
+        'merchant/versi',
+        'merchant/bantuan',
+      ],
     },
+    conventions,
     {type: 'link', label: 'Referensi (English)', href: '/merchant/api'},
   ],
+  storefront: [
+    'guide/index',
+    'guide/access',
+    'guide/quickstart',
+    {
+      type: 'category',
+      label: 'Membuat toko',
+      collapsed: false,
+      items: ['guide/products', 'guide/shipping', 'guide/checkout', 'guide/payments'],
+    },
+    {
+      type: 'category',
+      label: 'Sebelum dipakai',
+      collapsed: false,
+      items: ['guide/testing', 'guide/errors', 'guide/limits', 'guide/versions', 'changelog'],
+    },
+    conventions,
+    {type: 'link', label: 'Referensi (English)', href: '/api'},
+  ],
+  mcp: ['mcp/index', 'mcp/produk', 'mcp/alat', 'mcp/aturan', conventions],
 };
 
 export default sidebars;

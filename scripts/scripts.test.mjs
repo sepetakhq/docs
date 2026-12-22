@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {mkdtempSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
+import {existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {test} from 'node:test';
@@ -8,7 +8,6 @@ import {createHmac} from 'node:crypto';
 
 import {render} from './changelog.mjs';
 import {codesOf, fieldLines, llmsIndex, referenceMarkdown, toPlainMarkdown} from './postbuild.mjs';
-import {PARTS, hiddenPages, publish, released} from './parts.mjs';
 import {samples} from './samples.mjs';
 import {diff, fetchLive, fetchMerchant, write} from './spec-sync.mjs';
 import {canonical, merchantText, readMerchantSpec, readSpec, specVersions} from './specs.mjs';
@@ -77,8 +76,8 @@ test('changelog renders newest first, marks current and baseline, links each ref
   const read = (v) =>
     v === '2026-09-09' ? doc(v, {'x-changes': ['checkout draft requires a buyer phone']}) : doc(v);
   const md = render(['2026-09-09', '2026-09-05'], read);
-  assert.match(md, /## 2026-09-09 \(current\)\n\n- checkout draft requires a buyer phone/);
-  assert.match(md, /## 2026-09-05\n\n- Baseline\./);
+  assert.match(md, /## 2026-09-09 \(terbaru\)\n\n- checkout draft requires a buyer phone/);
+  assert.match(md, /## 2026-09-05\n\n- Versi pertama/);
   assert.match(md, /\[2026-09-09\]\(\/api\)/);
   assert.match(md, /\[2026-09-05\]\(\/api\)/);
   assert.match(md, /GENERATED/);
@@ -96,7 +95,7 @@ test('no line of code differs between a page and its mirror', () => {
   let seen = 0;
   for (const f of readdirSync(docs, {recursive: true}).filter((n) => n.endsWith('.md'))) {
     const src = readFileSync(new URL(f, docs), 'utf8');
-    const mirror = toPlainMarkdown(publish(src));
+    const mirror = toPlainMarkdown(src);
     for (const b of blocks(src)) assert.ok(mirror.includes(b), `${f}: ${b.slice(0, 60)}`);
     seen += blocks(src).length;
   }
@@ -202,28 +201,25 @@ test('reference names refs, nulls, parameters, any 2xx and the error codes', () 
   assert.match(md, /Errors: 403 `a_code`, `b_code` · 404 `c_code`, `d_code`/);
 });
 
-test('llms index keeps the two APIs apart', () => {
+test('llms index keeps the three APIs apart, each with its rules', () => {
   const routes = [
     {permalink: '/', title: 'Home', description: 'Start here.'},
+    {permalink: '/storefront', title: 'Storefront', description: ''},
     {permalink: '/guide/access', title: 'Access', description: 'No key.'},
-    {permalink: '/guide/checkout', title: 'Checkout', description: ''},
     {permalink: '/merchant', title: 'API toko', description: ''},
     {permalink: '/merchant/kunci', title: 'Buat kunci', description: ''},
-    {permalink: '/changelog', title: 'Changelog', description: 'Changes.'},
+    {permalink: '/mcp', title: 'MCP', description: ''},
+    {permalink: '/mcp/alat', title: 'Alat', description: ''},
+    {permalink: '/konvensi', title: 'Konvensi', description: ''},
   ];
-  const [, merchant, storefront, other] = llmsIndex(routes, '2026-09-09').split('\n## ');
+  const [, merchant, storefront, mcp, other] = llmsIndex(routes, '2026-09-09').split('\n## ');
   assert.match(merchant, /\(https:\/\/docs\.sepetak\.com\/merchant\.md\)\n- \[Buat kunci\]/);
-  assert.match(merchant, /docs\.sepetak\.com\/merchant\/api\/reference\.md/);
+  assert.match(merchant, /environment variable/);
   assert.match(merchant, /api\/merchant\/v1\/openapi\.json/);
-  assert.match(
-    storefront,
-    /\[Home\]\(https:\/\/docs\.sepetak\.com\/index\.md\): Start here\.\n- \[Access\][^\n]*: No key\.\n- \[Checkout\]/,
-  );
-  assert.match(
-    storefront,
-    /current version 2026-09-09\]\(https:\/\/docs\.sepetak\.com\/api\/reference\.md\)/,
-  );
-  assert.match(other, /^Other\n\n- \[Changelog\]/);
+  assert.match(storefront, /X-API-Version: 2026-09-09/);
+  assert.match(storefront, /storefront\.md\)\n- \[Access\][^\n]*: No key\./);
+  assert.match(mcp, /mcp\.md\)\n- \[Alat\]/);
+  assert.match(other, /^Other\n\n- \[Home\][^\n]*: Start here\.\n- \[Konvensi\]/);
 });
 
 test('the merchant spec is fetched when live, and the committed copy stands until then', async () => {
@@ -238,44 +234,8 @@ test('the merchant spec is fetched when live, and the committed copy stands unti
 
 // --- the guides against the specs -------------------------------------------
 
-const merchantPages = [
-  ...[
-    'index',
-    'kunci',
-    'mulai',
-    'penjualan',
-    'produk-stok',
-    'laporan',
-    'kesalahan',
-    'batas',
-    'uji-coba',
-    'versi',
-    'bantuan',
-  ],
-  ...Object.values(PARTS).map((p) => p.page),
-];
+const merchantPages = readdirSync(new URL('../docs/merchant/', import.meta.url)).map((f) => f.slice(0, -3));
 
-// The spec as it is at each release: without the routes of later parts.
-const later = {
-  stock: /\/stock\//,
-  products: /\/(prices|image-uploads|images.*)$|^(POST|PATCH) .*\/products/,
-  orders: /\/(ship|complete|cancel)$/,
-  create: /\/(menu|quote)$|^POST .*\/orders$/,
-  customers: /\/customers/,
-};
-const releases = [[], ['stock', 'products', 'orders'], Object.keys(later)].map((parts) => {
-  const spec = readMerchantSpec();
-  for (const [path, item] of Object.entries(spec.paths)) {
-    for (const method of Object.keys(item)) {
-      const op = `${method.toUpperCase()} ${path}`;
-      if (Object.keys(later).some((p) => !parts.includes(p) && later[p].test(op))) delete item[method];
-    }
-    if (Object.keys(item).length === 0) delete spec.paths[path];
-  }
-  const on = released(spec);
-  const pages = merchantPages.filter((p) => !hiddenPages(on).includes(`merchant/${p}`));
-  return {name: parts.join('+') || 'read', spec, on, pages, read: (p) => publish(page(`merchant/${p}`), on)};
-});
 const errorsOf = (spec) =>
   new Set(
     Object.values(spec.paths)
@@ -287,54 +247,110 @@ const errorsOf = (spec) =>
 // "`409 no_routes`" and "`400 bad_request`" as the pages write them.
 const codesIn = (md) => new Set([...md.matchAll(/`([45]\d\d [a-z_]+)`/g)].map((m) => m[1]));
 
-for (const {name, spec, on, pages, read} of releases) {
-  test(`release ${name}: paths, fields and links of the guide hold`, () => {
-    assert.equal(on.has('write'), name !== 'read');
-    const text = pages.map(read).join('\n');
-    assert.doesNotMatch(text, /<!--/);
-    for (const [, link] of text.matchAll(/\]\(\/merchant\/([\w-]+)[)#]/g)) {
-      assert.ok(link === 'api' || pages.includes(link), `a link to ${link}, which is not published`);
+test('paths and fields of the merchant guide are in the spec', () => {
+  const spec = readMerchantSpec();
+  const text = merchantPages.map((p) => page(`merchant/${p}`)).join('\n');
+  // Code writes the shop and IDs as variables; the pages write {shop}.
+  const coded = text
+    .replace(/\$\{?SEPETAK_SHOP\}?/g, '{shop}')
+    .replace(/\$\{?SEPETAK_VARIANT\}?/g, '{variant}')
+    .replace(/\$\{?SEPETAK_(PRODUCT|ORDER|UNPAID)\}?/g, '{id}')
+    .replace(/\/shops\/(\$\{?\w+\}?|\{\w+\})/g, '/shops/{shop}')
+    .replaceAll('/{nama}', '/orders'); // sinkron.py goes over 'orders', 'products', 'stock'
+  const paths = new Set(
+    [...coded.matchAll(/\/shops\/\{shop\}(?:\/[a-z{}-]+)+|GET (\/key)/g)].map((m) => m[1] ?? m[0]),
+  );
+  assert.ok(paths.size >= 8, 'found the paths');
+  for (const p of paths) assert.ok(spec.paths[p], `${p} is not in the spec`);
+
+  const names = new Set();
+  const walk = (v) => {
+    if (Array.isArray(v)) v.forEach(walk);
+    else if (v && typeof v === 'object') {
+      Object.keys(v.properties ?? {}).forEach((k) => names.add(k));
+      (v.enum ?? v['x-extensible-enum'] ?? []).forEach((k) => names.add(k));
+      if (v.in) names.add(v.name);
+      // Item codes, scopes and details are told in prose, in backticks.
+      if (typeof v.description === 'string')
+        for (const [, w] of v.description.matchAll(/`(?:details\.)?(\w+)`/g)) names.add(w);
+      Object.values(v).forEach(walk);
     }
-    // Code writes the shop and IDs as variables; the pages write {shop}.
-    const coded = text
-      .replace(/\$\{?SEPETAK_SHOP\}?/g, '{shop}')
-      .replace(/\$\{?SEPETAK_VARIANT\}?/g, '{variant}')
-      .replace(/\$\{?SEPETAK_(PRODUCT|ORDER|UNPAID)\}?/g, '{id}')
-      .replace(/\/shops\/(\$\{?\w+\}?|\{\w+\})/g, '/shops/{shop}')
-      .replaceAll('/{nama}', '/orders'); // sinkron.py goes over 'orders', 'products', 'stock'
-    const paths = new Set(
-      [...coded.matchAll(/\/shops\/\{shop\}(?:\/[a-z{}-]+)+|GET (\/key)/g)].map((m) => m[1] ?? m[0]),
-    );
-    assert.ok(paths.size >= 8, 'found the paths');
-    for (const p of paths) assert.ok(spec.paths[p], `${p} is not in the spec`);
+  };
+  walk(spec);
+  const known = new Set([...names, 'shop_id']); // shop_id: the webhook's own body
+  const words = [...text.matchAll(/`([^`\n]+)`/g)].flatMap(
+    (m) => m[1].match(/\b[a-z]+(?:_[a-z]+)+\b/g) ?? [],
+  );
+  assert.ok(words.length > 60);
+  for (const w of words) assert.ok(known.has(w), `\`${w}\` is not in the spec`);
+});
 
-    const names = new Set();
-    const walk = (v) => {
-      if (Array.isArray(v)) v.forEach(walk);
-      else if (v && typeof v === 'object') {
-        Object.keys(v.properties ?? {}).forEach((k) => names.add(k));
-        (v.enum ?? v['x-extensible-enum'] ?? []).forEach((k) => names.add(k));
-        if (v.in) names.add(v.name);
-        // Item codes, scopes and details are told in prose, in backticks.
-        if (typeof v.description === 'string')
-          for (const [, w] of v.description.matchAll(/`(?:details\.)?(\w+)`/g)) names.add(w);
-        Object.values(v).forEach(walk);
+test('kesalahan lists exactly the codes of the merchant spec', () => {
+  const spec = readMerchantSpec();
+  assert.deepEqual([...codesIn(page('merchant/kesalahan'))].sort(), [...errorsOf(spec)].sort());
+  for (const p of merchantPages)
+    for (const c of codesIn(page(`merchant/${p}`))) assert.ok(errorsOf(spec).has(c), `${p}: ${c}`);
+});
+
+test('every operation says what it does, its errors and an example', () => {
+  for (const spec of [readMerchantSpec(), ...specVersions().map((v) => readSpec(v))]) {
+    for (const [path, item] of Object.entries(spec.paths)) {
+      for (const [method, op] of Object.entries(item)) {
+        const name = `${spec.info.version} ${method.toUpperCase()} ${path}`;
+        assert.ok(op.summary && op.description, `${name}: no description`);
+        const example = (c) => !c || c.example !== undefined || Object.keys(c.examples ?? {}).length > 0;
+        assert.ok(example(op.requestBody?.content?.['application/json']), `${name}: no request example`);
+        for (const [status, res] of Object.entries(op.responses)) {
+          if (/^2/.test(status))
+            assert.ok(example(res.content?.['application/json']), `${name}: no ${status} example`);
+          else if (/^[45]/.test(status))
+            assert.ok(codesOf(res.description).length, `${name}: ${status} no code`);
+        }
       }
-    };
-    walk(spec);
-    const known = new Set([...names, ...(on.has('webhook') ? ['shop_id'] : [])]);
-    const words = [...text.matchAll(/`([^`\n]+)`/g)].flatMap(
-      (m) => m[1].match(/\b[a-z]+(?:_[a-z]+)+\b/g) ?? [],
-    );
-    assert.ok(words.length > 60);
-    for (const w of words) assert.ok(known.has(w), `\`${w}\` is not in the spec`);
-  });
+    }
+  }
+});
 
-  test(`release ${name}: kesalahan lists exactly the codes of the spec`, () => {
-    assert.deepEqual([...codesIn(read('kesalahan'))].sort(), [...errorsOf(spec)].sort());
-    for (const p of pages) for (const c of codesIn(read(p))) assert.ok(errorsOf(spec).has(c), `${p}: ${c}`);
-  });
-}
+const backend = process.env.SEPETAK_BACKEND;
+
+test('every MCP tool of the code is on the tools page, and no other', {skip: !backend}, () => {
+  const dir = join(backend ?? '', 'internal/mcpserver');
+  const code = readdirSync(dir)
+    .filter((f) => f.endsWith('.go') && !f.endsWith('_test.go'))
+    .map((f) => readFileSync(join(dir, f), 'utf8'))
+    .join('\n');
+  // add(r, reads, "list_orders", ...); destroys is the mark in the docs.
+  const kinds = new Map(
+    [...code.matchAll(/\b(reads|writes|destroys), "([a-z_]+)"/g)].map((m) => [m[2], m[1]]),
+  );
+  for (const t of ['list_shops', 'get_business_summary']) kinds.set(t, 'reads'); // these span the shops
+  assert.ok(kinds.size > 70);
+  const label = {reads: 'Baca', writes: 'Ubah', destroys: 'Ubah\u00a0⚠', photo: 'Ubah'};
+  // Opening the photo box changes nothing, but it is offered only with write access.
+  kinds.set('open_photo_box', 'photo');
+  const listed = new Map();
+  for (const row of page('mcp/alat').matchAll(/^\| (`.*?) +\| .* \| ([^|]+?) +\|$/gm))
+    for (const [, tool] of row[1].matchAll(/`([a-z_]+)`/g)) listed.set(tool, row[2]);
+  assert.deepEqual([...listed].sort(), [...kinds].map(([tool, kind]) => [tool, label[kind]]).sort());
+});
+
+test('an address that was ever public still opens', () => {
+  const redirects = new Map(
+    readFileSync(new URL('../static/_redirects', import.meta.url), 'utf8')
+      .trim()
+      .split('\n')
+      .map((l) => l.split(' ')),
+  );
+  const opens = (path) =>
+    ['.md', '/index.md'].some((end) => existsSync(new URL(`../docs${path}${end}`, import.meta.url)));
+  const old = ['access', 'quickstart', 'checkout', 'payments', 'errors', 'limits', 'versions', 'mcp'];
+  for (const path of ['/index', '/changelog', ...old.map((p) => `/guide/${p}`)])
+    assert.ok(opens(redirects.get(path) ?? path), path);
+  for (const [from, to] of redirects) {
+    assert.ok(!opens(from), `${from} is a page; the redirect hides it`);
+    assert.equal(redirects.get(`${from}.md`.replace('.md.md', '.md')), `${to}.md`.replace('.md.md', '.md'));
+  }
+});
 
 test('kesalahan lists every code a line can be refused with', () => {
   const doc = JSON.stringify(readMerchantSpec()).match(/`invalid_lines`: ([^"]*?)More may be added/)[1];
@@ -448,6 +464,7 @@ test('the samples are whole programs and call the live address', () => {
       'harga.sh',
       'hitung.sh',
       'jurnal.py',
+      'kemarin.py',
       'kirim.sh',
       'kode-varian.sh',
       'laporan.sh',
@@ -544,7 +561,7 @@ const LIMITS = [
   [
     'merchant/batas',
     /Mula +\| +120 \|\n\| Tumbuh +\| +240 \|\n\| Skala +\| +600 \|/,
-    'migrations/00189_integration_keys.sql',
+    'migrations/*_integration_keys.sql',
     /WHEN 'mula' THEN 120 WHEN 'tumbuh' THEN 240 ELSE 600/,
   ],
   [
@@ -594,76 +611,94 @@ const LIMITS = [
   ],
   [
     'guide/limits',
-    /`POST \/checkout\/draft` +\| 120 an hour per shop/,
+    /`POST \/checkout\/draft` +\| 120 per jam di tiap toko/,
     http + 'checkout.go',
     /draftsPerIPPerHour = 120\n/,
   ],
-  ['guide/limits', /Unknown voucher codes +\| 30 an hour/, http + 'checkout.go', /voucherMissesPerIP = 30\n/],
-  ['guide/limits', /at most 200 different lines/, http + 'checkout.go', /maxCartLines += 200\n/],
   [
     'guide/limits',
-    /lives five minutes and allows five tries/,
+    /Kode voucher yang salah +\| 30 per jam/,
+    http + 'checkout.go',
+    /voucherMissesPerIP = 30\n/,
+  ],
+  ['guide/limits', /paling banyak 200 baris berbeda/, http + 'checkout.go', /maxCartLines += 200\n/],
+  [
+    'guide/limits',
+    /berlaku lima menit dan bisa dicoba lima kali/,
     'internal/otp/otp.go',
     /TTL: +5 \* time\.Minute,\n\s+MaxAttempts: 5,/,
   ],
   [
     'guide/limits',
-    /five codes an hour and ten a day/,
+    /lima kode per jam dan sepuluh per hari/,
     'internal/otp/otp.go',
     /PerContactHour: 5,\n\s+PerContactDay: +10,/,
   ],
   [
     'guide/limits',
-    /60 an hour over all shops, and 10 a day to one contact/,
+    /60 per jam di semua toko, dan 10 per hari ke satu kontak/,
     'internal/otp/otp.go',
     /PerIPHour: +60,/,
   ],
   // One address may take half of a shop's day.
   [
     'guide/limits',
-    /250 a day for checkout and 100 a day for lookup/,
+    /250 per hari untuk checkout dan 100 per hari untuk mencari pesanan/,
     'internal/otp/otp.go',
     /PerTenantDay: 500,[^}]*LookupPerTenantDay: 200,/,
   ],
   [
     'guide/limits',
-    /250 a day for checkout and 100 a day for lookup/,
+    /250 per hari untuk checkout dan 100 per hari untuk mencari pesanan/,
     'internal/otp/service.go',
     /Max: shop\.Max \/ 2/,
   ],
   [
     'guide/limits',
-    /`POST \/shipping\/destinations` +\| 600 an hour/,
+    /`POST \/shipping\/destinations` +\| 600 per jam/,
     http + 'shipping.go',
     /destinationSearchPerIPPerHour = 600\n/,
   ],
   [
     'guide/limits',
-    /`POST \/shipping\/destinations\/resolve` +\| 20 an hour/,
+    /`POST \/shipping\/destinations\/resolve` +\| 20 per jam/,
     http + 'shipping_resolve.go',
     /destinationResolvePerIPPerHour = 20\n/,
   ],
   [
     'guide/limits',
-    /`POST \/shipping\/rates` +\| 600 an hour\. New destinations or weights: 60 an hour, and per shop 30 a day or a tenth/,
+    /`POST \/shipping\/rates` +\| 600 per jam\. Tujuan atau berat baru: 60 per jam, dan di tiap toko 30 per hari atau sepersepuluh/,
     http + 'shipping.go',
     /rateCallsPerIPPerHour = 600\n[\s\S]*ratesPerIPPerHour = 60\n[\s\S]*shopRatesPerIPPerDay = 30\n[\s\S]*\*month\/10/,
   ],
-  ['guide/limits', /`GET \/map\/place` +\| 30 a minute/, http + 'router.go', /"mapplace", 30, time\.Minute/],
+  ['guide/limits', /`GET \/map\/place` +\| 30 per menit/, http + 'router.go', /"mapplace", 30, time\.Minute/],
   [
     'guide/limits',
-    /\| 150 an hour each, and 5 an hour per order/,
+    /\| Masing-masing 150 per jam, dan 5 per jam/,
     http + 'router.go',
     /"payretry", 150, time\.Hour[\s\S]*"payclaim", 150, time\.Hour/,
   ],
-  ['guide/limits', /a page of products at most 60/, http + 'catalog.go', /= 60\n/],
+  ['guide/limits', /satu halaman produk paling banyak 60/, http + 'catalog.go', /= 60\n/],
 ];
 
-test("the limits are the code's", {}, () => {
-  const backend = process.env.SEPETAK_BACKEND;
-  for (const [p, says, file, source] of LIMITS) {
+// A migration is named without its number, which changes when main moves.
+const source = (file) => {
+  const [dir, name] = file.split('/*');
+  if (!name) return readFileSync(join(backend, file), 'utf8');
+  return readFileSync(
+    join(
+      backend,
+      dir,
+      readdirSync(join(backend, dir)).find((f) => f.endsWith(name)),
+    ),
+    'utf8',
+  );
+};
+
+test("the limits are the code's", () => {
+  for (const [p, says, file, wanted] of LIMITS) {
     assert.match(page(p), says);
-    if (backend) assert.match(readFileSync(join(backend, file), 'utf8'), source, file);
+    if (backend) assert.match(source(file), wanted, file);
   }
   // The page sizes are in the spec itself.
   const max = (list) =>

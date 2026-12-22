@@ -48,6 +48,62 @@
   }
 }
 
+/* The three doors on the home page. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.pick {
+  padding: 1.25rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-top: 4px solid var(--ifm-color-primary);
+  border-radius: var(--ifm-global-radius);
+}
+.pick h2 {
+  font-size: 1.25rem;
+  margin: 0 0 0.5rem;
+}
+.pick > :last-child {
+  margin-bottom: 0;
+}
+
+.pageActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.pageActions > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  background: none;
+  color: var(--ifm-color-emphasis-800);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.pageActions > :hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+@media (max-width: 480px) {
+  .pageActions span {
+    display: none;
+  }
+}
+@media (pointer: coarse) {
+  .pageActions > * {
+    min-height: 2.75rem;
+  }
+}
+
 /* A wide table scrolls inside itself on a phone; a column of prose is not
    squeezed to one word a line first. */
 @media (max-width: 640px) {

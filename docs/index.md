@@ -1,33 +1,65 @@
 ---
-title: Sepetak storefront API
-description: Build your own storefront on a Sepetak shop. Same API as the hosted templates, no API key. Connecting an ERP or accounting system? That is the merchant API.
+title: Sepetak Docs
+description: Tiga cara menghubungkan program ke toko Sepetak. Mulai di sini untuk memilih yang tepat.
 slug: /
 sidebar_position: 1
+hide_table_of_contents: true
 ---
 
-import CopyPrompt from '@site/src/components/CopyPrompt';
+# Hubungkan program Anda ke Sepetak
 
-# Sepetak storefront API
+Ada tiga pintu. Pilih menurut yang ingin Anda buat.
 
-Build your own storefront on a Sepetak shop. Your site calls the same API the hosted templates use.
+<div className="cards">
+<div className="pick">
 
-**Copying sales or stock into an ERP or accounting system instead?** Use the [merchant API (API toko)](/merchant). It runs server to server with an API key. This API is for buyer-facing sites and takes no key.
+## [API toko](/merchant)
 
-- **Base URL:** `https://<shop>.sepetak.com/api/v1` (any host the shop answers on)
-- **Spec:** [`https://sepetak.com/openapi.json`](https://sepetak.com/openapi.json), OpenAPI 3.1. Add `?version=YYYY-MM-DD` for one version; without it you get the latest. An API call without `X-API-Version` gets the baseline ([Versions](/guide/versions))
-- **Plan needed:** none. Every plan can read and check out. A browser page must run on a domain attached to the shop; on Gratis that takes the Domain sendiri add-on ([Access](/guide/access))
-- **For machines:** [`/llms.txt`](pathname:///llms.txt); every guide page also exists as Markdown at its URL plus `.md` (the home page is `/index.md`, the reference is `/api/reference.md`)
+Menghubungkan ERP, akuntansi, gudang, atau bot pesanan ke toko.
 
-## Using AI? Hand it this
+- Dari server ke server
+- Kunci `sak_…` dari pemilik toko
+- Mulai paket Mula
 
-<CopyPrompt text="Read https://docs.sepetak.com/llms.txt and https://sepetak.com/openapi.json, then build a storefront for https://<shop>.sepetak.com/api/v1. Follow the checkout rules in the guide exactly." />
+[Panggilan pertama →](/merchant/mulai)
 
-## Where to start
+</div>
+<div className="pick">
 
-1. [Access](/guide/access): the storefront API takes no key; your site's domain decides.
-2. [Quickstart](/guide/quickstart): one `fetch`.
-3. [Checkout](/guide/checkout): the sequence and the rules the server enforces.
-4. [Payments](/guide/payments): what to render for each payment kind.
-5. [API reference](/api): every route and field, rendered from the spec.
+## [Storefront API](/storefront)
 
-Running a shop with an AI assistant instead? See [Connect AI (MCP)](/guide/mcp).
+Membuat situs belanja sendiri untuk pembeli, dari katalog sampai checkout.
+
+- Dari server atau halaman web
+- Tanpa kunci
+- Semua paket
+
+[Mulai cepat →](/guide/quickstart)
+
+</div>
+<div className="pick">
+
+## [Asisten AI (MCP)](/mcp)
+
+Bertanya atau memberi perintah ke toko lewat Claude, ChatGPT, atau asisten lain.
+
+- Masuk dengan akun Sepetak, atau kunci `spk_…`
+- Tidak perlu menulis program
+- Semua paket
+
+[Hubungkan asisten →](/mcp)
+
+</div>
+</div>
+
+Kunci satu pintu tidak berlaku di pintu lain. Memakai lebih dari satu? Baca [Konvensi](/konvensi) dulu: jumlah barang ditulis berbeda di tiap pintu.
+
+## Membangun dengan AI?
+
+Beri asisten koding Anda alamat ini. Isinya daftar semua halaman, aturan yang wajib diikuti, dan spesifikasinya:
+
+```text
+https://docs.sepetak.com/llms.txt
+```
+
+Setiap halaman panduan juga ada sebagai Markdown: tambahkan `.md` di belakang alamatnya, atau ketuk **Salin halaman**. Prompt siap pakai ada di halaman pertama tiap API.

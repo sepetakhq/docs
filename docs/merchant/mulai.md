@@ -139,4 +139,6 @@ for p in ambil(f'/shops/{toko}/orders?limit=5')['data']:
 - Waktu dalam UTC. Field yang hanya tanggal, seperti `sale_date`, memakai jam outlet.
 - Field selalu ada. `null` berarti kosong, atau kunci tidak punya haknya.
 
+Memakai lebih dari satu API kami? Bedanya ada di [Konvensi](/konvensi).
+
 Berikutnya: [Salin penjualan](/merchant/penjualan).

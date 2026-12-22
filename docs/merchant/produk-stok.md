@@ -1,7 +1,7 @@
 ---
 title: Produk dan stok
 description: Cocokkan barang Anda dengan produk Sepetak lewat SKU, simpan ID kami, lalu ikuti perubahan harga dan stok tiap outlet.
-sidebar_position: 11
+sidebar_position: 12
 ---
 
 # Produk dan stok
@@ -24,11 +24,7 @@ Produk dan stok ada di dua daftar. Keduanya memakai [cursor yang sama caranya de
 
 Banyak toko belum mengisi SKU. Untuk yang kosong, cocokkan nama dan minta orang toko memeriksanya sekali.
 
-<!-- part:products -->
-
 Kodenya lalu bisa Anda isi lewat API, [juga untuk varian](/merchant/harga-produk#ubah-produk).
-
-<!-- /part -->
 
 ## Membaca produk
 
@@ -43,7 +39,7 @@ Kodenya lalu bisa Anda isi lewat API, [juga untuk varian](/merchant/harga-produk
 - `levels` berisi satu baris per outlet, atau per outlet dan varian. Ganti seluruhnya tiap kali produknya datang.
 - Outlet yang tidak tercantum belum pernah menyimpan produk itu. Anggap 0.
 - `available` adalah yang masih bisa dijual. Pesanan online yang belum dikirim sudah dikurangkan, jadi barang di rak bisa lebih banyak.
-- `available` bisa minus kalau Kasir menjual melebihi hitungan, dan `null` kalau stoknya tidak dihitung. Lihat `stock_mode`.
+- `available` bisa minus kalau Kasir menjual melebihi hitungan, dan `null` kalau stoknya tidak dihitung. `stock_mode` menyebutnya: `counted` dan `daily` (dibuat ulang tiap hari) dihitung; `unlimited`, `preorder`, dan `recipe` tidak.
 - `sold_out_until` yang belum lewat berarti outlet menandai barang habis, berapa pun `available`.
 
 Program ini membaca hasil `sinkron.py` dan menulis stok per SKU ke `stok.csv`:

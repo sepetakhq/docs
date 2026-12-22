@@ -1,17 +1,19 @@
 # Sepetak docs
 
-The source of [docs.sepetak.com](https://docs.sepetak.com): how to connect a system to a shop (the merchant API, `/merchant`, in Indonesian) and how to build a storefront on one (the storefront API). Docusaurus for the guides, [Scalar](https://scalar.com) for the references at `/merchant/api` and `/api` (rendered in the browser from the committed specs, pinned CDN version), static, deployed by Cloudflare Pages on every push to `main`.
+The source of [docs.sepetak.com](https://docs.sepetak.com), in Indonesian: how to connect a system to a shop (the merchant API, `/merchant`), build a storefront on one (`/storefront`), and run one from an AI assistant (MCP, `/mcp`). Docusaurus for the guides, [Scalar](https://scalar.com) for the references at `/merchant/api` and `/api` (rendered in the browser from the committed specs, pinned CDN version), static, deployed by Cloudflare Pages on every push to `main`.
 
 ## What is where
 
-| Path                                                                               | What                                                                                                                                                                                       | Edited by           |
-| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------- |
-| `docs/index.md`, `docs/guide/*.md`                                                 | The guide                                                                                                                                                                                  | hand                |
-| `specs/<version>.json`                                                             | The OpenAPI document per API version, copied from `https://sepetak.com/openapi.json`                                                                                                       | `npm run spec:sync` |
-| `docs/merchant/*.md`                                                               | The merchant API guide, Indonesian                                                                                                                                                         | hand                |
-| `specs/merchant-v1.json`                                                           | The merchant API's OpenAPI document, copied from `https://api.sepetak.com/api/merchant/v1/openapi.json`; until that is live, from `backend/internal/httpapi/openapi/` in the platform repo | `npm run spec:sync` |
-| `docs/changelog.md`                                                                | What each version changed (`info.x-changes`)                                                                                                                                               | `npm run generate`  |
-| `build/**/*.md`, `build/llms.txt`, `build/llms-full.txt`, `build/api/reference.md` | The site for machines: every page as Markdown at its route plus `.md`, plus the index agents read                                                                                          | `npm run build`     |
+| Path                                                                                  | What                                                                                                                                                                                       | Edited by           |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------- |
+| `docs/index.md`, `docs/konvensi.md`                                                   | The home page, and what the three APIs share                                                                                                                                               | hand                |
+| `specs/<version>.json`                                                                | The OpenAPI document per API version, copied from `https://sepetak.com/openapi.json`                                                                                                       | `npm run spec:sync` |
+| `docs/merchant/*.md`                                                                  | The merchant API guide                                                                                                                                                                     | hand                |
+| `docs/guide/*.md`                                                                     | The storefront API guide                                                                                                                                                                   | hand                |
+| `docs/mcp/*.md`                                                                       | The MCP guide                                                                                                                                                                              | hand                |
+| `specs/merchant-v1.json`                                                              | The merchant API's OpenAPI document, copied from `https://api.sepetak.com/api/merchant/v1/openapi.json`; until that is live, from `backend/internal/httpapi/openapi/` in the platform repo | `npm run spec:sync` |
+| `docs/changelog.md`                                                                   | What each version changed (`info.x-changes`)                                                                                                                                               | `npm run generate`  |
+| `build/**/*.md`, `build/llms.txt`, `build/**/llms-full.txt`, `build/api/reference.md` | The site for machines: every page as Markdown at its route plus `.md`, plus the index agents read                                                                                          | `npm run build`     |
 
 Nothing about the API's shape is written here by hand. The platform generates the spec from its own types; this repo renders it. If the reference is wrong, the fix is in the platform.
 
@@ -33,12 +35,12 @@ npm run generate     # regenerates the changelog
 git add specs docs && git commit
 ```
 
-CI fails when the changelog is stale, or when the merchant guide names a path, field, error code or sample the spec does not have. It never asks the live API: a PR here must not depend on what the platform shipped.
+CI fails when the changelog is stale, when a guide names a path, field, error code or sample the spec does not have, or when an operation has no description or example. It never asks the live API: a PR here must not depend on what the platform shipped.
 
 Two checks need the platform and run by hand before a release:
 
 ```sh
-SEPETAK_BACKEND=../sepetak-platform/backend npm test     # the limits pages against the code
+SEPETAK_BACKEND=../sepetak-platform/backend npm test     # the limits and the MCP tools against the code
 SEPETAK_API=http://localhost:8090/api/merchant/v1 SEPETAK_KEY=sak_... npm run samples   # every program in the guide
 ```
 
@@ -48,7 +50,7 @@ SEPETAK_API=http://localhost:8090/api/merchant/v1 SEPETAK_KEY=sak_... npm run sa
 
 ## For AI agents
 
-`https://docs.sepetak.com/llms.txt` is the index; every guide page exists as Markdown at its URL plus `.md` (the home page is `/index.md`); `/api/reference.md` is the whole current API as plain Markdown; the OpenAPI document itself is served by the platform at `https://sepetak.com/openapi.json`.
+`https://docs.sepetak.com/llms.txt` is the index, with the rules to follow for each API; `/merchant/llms-full.txt`, `/storefront/llms-full.txt` and `/mcp/llms-full.txt` are one API in one file; every guide page exists as Markdown at its URL plus `.md` (the home page is `/index.md`); `/api/reference.md` is the whole current API as plain Markdown; the OpenAPI document itself is served by the platform at `https://sepetak.com/openapi.json`.
 
 ## License
 

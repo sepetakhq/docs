@@ -1,12 +1,12 @@
 ---
-title: Errors
-description: One envelope for every error. Branch on status and code; show message to the buyer.
-sidebar_position: 5
+title: Kesalahan
+description: Semua kode kesalahan Storefront API dan yang harus dilakukan untuk tiap kode.
+sidebar_position: 9
 ---
 
-# Errors
+# Kesalahan
 
-Every error is `{ "error": { "code", "message", "details" } }`. Branch on the status and `code`, never on `message`.
+Bentuknya selalu sama. Program Anda memeriksa status dan `code`, jangan `message`.
 
 ```json
 {
@@ -22,65 +22,65 @@ Every error is `{ "error": { "code", "message", "details" } }`. Branch on the st
 }
 ```
 
-`message` is Indonesian buyer copy and safe to show. The one exception is `413`, for a body over 1 MB: its message is English, so show your own.
+`message` ditulis untuk pembeli dan aman ditampilkan. Satu-satunya yang berbahasa Inggris adalah `413`, saat isinya lebih dari 1 MB.
 
-`unavailable` is two different things: `409 unavailable` is stock, `503 unavailable` is an outage. Check the status as well as the code.
+`unavailable` punya dua arti: `409` soal stok, `503` soal gangguan. Periksa juga statusnya.
 
-## Checkout and orders
+## Checkout dan pesanan
 
-| Status · code                            | Where                                               | Do                                                                                                         |
-| ---------------------------------------- | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `400 bad_request`                        | any `POST`                                          | The body is missing or wrong; show `message` next to the form.                                             |
-| `400 bad_request`                        | `/checkout/otp/verify`, `/orders/lookup/otp/verify` | The code is wrong, expired or tried too often. One answer for all three; show it as refused.               |
-| `400 otp_required`                       | `/checkout/otp/verify`                              | Verify needs a code; call `/checkout/otp/send` first.                                                      |
-| `409 draft_expired`                      | send, verify                                        | The draft is older than 30 minutes. Build it again.                                                        |
-| `409 draft_consumed`, `409 order_exists` | send, verify                                        | The order already exists. Do not submit again.                                                             |
-| `409 insufficient_stock`                 | draft                                               | A product made from ingredients cannot be made that many times. Show `message`; it says how many are left. |
-| `409 unavailable`                        | draft, verify                                       | Stock changed. Send the buyer back to the cart.                                                            |
-| `422 qty_step`                           | draft                                               | A line is under `qty_min`, off `qty_step` or over 99 sale units. Fix the stepper; show `message`.          |
-| `422 unit_needs_update`                  | draft                                               | A site on a version before `2026-10-20` ordered a product sold by weight. Pin `2026-10-20`.                |
-| `409 voucher_limit`                      | send, verify                                        | The voucher is used up, overall or for this buyer. Rebuild the draft without it.                           |
-| `409 store_closed`                       | draft, send, verify                                 | The shop is on holiday. Show `message`; it names the reopening day when there is one.                      |
-| `409 conflict` + `Retry-After`           | verify                                              | The same `Idempotency-Key` is still running. Retry after that many seconds.                                |
-| `422 unprocessable`                      | verify                                              | The `Idempotency-Key` was reused with a different body. Use a new key.                                     |
-| `429 rate_limited` + `Retry-After`       | draft, code sends                                   | Too many drafts or codes. Drive the resend countdown from `Retry-After` ([Limits](/guide/limits)).         |
-| `503 unavailable`                        | `/checkout/otp/send`                                | The code could not be delivered. Offer a retry.                                                            |
+| Status dan kode                          | Saat                          | Yang harus dilakukan                                                                                                     |
+| ---------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `400 bad_request`                        | Semua `POST`                  | Isinya kurang atau salah. Tampilkan `message` di dekat formulirnya.                                                      |
+| `400 bad_request`                        | Verifikasi kode               | Kodenya salah, sudah lewat, atau terlalu sering dicoba. Jawabannya sama untuk ketiganya: tampilkan ditolak.              |
+| `400 otp_required`                       | Verifikasi                    | Perlu kode. Panggil `/checkout/otp/send` dulu.                                                                           |
+| `409 draft_expired`                      | Kirim kode, verifikasi        | Draft lebih dari 30 menit. Buat lagi.                                                                                    |
+| `409 draft_consumed`, `409 order_exists` | Kirim kode, verifikasi        | Pesanannya sudah ada. Jangan kirim lagi.                                                                                 |
+| `409 insufficient_stock`                 | Draft                         | Bahan produk ini tidak cukup untuk sebanyak itu. Tampilkan `message`; sisanya disebut di sana.                           |
+| `409 unavailable`                        | Draft, verifikasi             | Stok berubah. Kembalikan pembeli ke keranjang.                                                                           |
+| `422 qty_step`                           | Draft                         | Jumlahnya di bawah `qty_min`, bukan kelipatan `qty_step`, atau lebih dari 99 kg, liter, atau meter. Tampilkan `message`. |
+| `422 unit_needs_update`                  | Draft                         | Situs memakai versi sebelum `2026-10-20` untuk barang per kg. Pakai `2026-10-20`.                                        |
+| `409 voucher_limit`                      | Kirim kode, verifikasi        | Voucher habis, untuk semua atau untuk pembeli ini. Buat draft lagi tanpa voucher.                                        |
+| `409 store_closed`                       | Draft, kirim kode, verifikasi | Toko libur. Tampilkan `message`; hari bukanya disebut kalau ada.                                                         |
+| `409 conflict` dengan `Retry-After`      | Verifikasi                    | `Idempotency-Key` yang sama masih diproses. Ulangi setelah waktunya.                                                     |
+| `422 unprocessable`                      | Verifikasi                    | `Idempotency-Key` itu sudah dipakai untuk isi lain. Pakai yang baru.                                                     |
+| `429 rate_limited` dengan `Retry-After`  | Draft, kirim kode             | Terlalu sering. Ambil hitungan mundur dari `Retry-After` ([Batas](/guide/limits)).                                       |
+| `503 unavailable`                        | Kirim kode                    | Kodenya gagal terkirim. Tawarkan mencoba lagi.                                                                           |
 
-## Shipping
+## Pengiriman
 
-| Status · code                              | Where                                               | Do                                                                                                               |
-| ------------------------------------------ | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `404 not_found`                            | `/shipping/*`                                       | The shop uses `flat` shipping. Send `courier_code` instead ([Checkout](/guide/checkout)).                        |
-| `409 destination_unserved`                 | `/shipping/destinations/resolve`                    | No courier reaches this place. Offer `details.alternatives`.                                                     |
-| `409 location_needed`                      | `/shipping/rates`                                   | Only GoSend or Grab serves this shop and they need the buyer's point. Ask for it, then send `destination_point`. |
-| `409 no_routes`                            | `/shipping/destinations/resolve`, `/shipping/rates` | No courier serves the destination. Show `message`.                                                               |
-| `409 shipping_unavailable`                 | `/shipping/rates`                                   | Rates cannot be computed for this cart. Show `message`; do not retry.                                            |
-| `409 rate_checks_exhausted`                | `/shipping/rates`                                   | The shop has used its monthly rate checks. Show `message`; do not retry.                                         |
-| `409 quote_expired`                        | draft                                               | The quote is older than six hours or the cart weight changed. Fetch rates again.                                 |
-| `503 rates_unavailable`, `503 unavailable` | `/shipping/rates`, `/shipping/destinations/resolve` | Temporary, or this address asked for too many rates ([Limits](/guide/limits)). Offer a retry.                    |
+| Status dan kode                            | Saat                                 | Yang harus dilakukan                                                                      |
+| ------------------------------------------ | ------------------------------------ | ----------------------------------------------------------------------------------------- |
+| `404 not_found`                            | Semua `/shipping/*`                  | Toko memakai ongkir tetap. Kirim `courier_code` ([Pengiriman](/guide/shipping)).          |
+| `409 destination_unserved`                 | Memastikan tempat                    | Tidak ada kurir ke sana. Tawarkan `details.alternatives`.                                 |
+| `409 location_needed`                      | Menghitung ongkir                    | Toko hanya memakai GoSend/Grab. Minta titik peta pembeli, lalu kirim `destination_point`. |
+| `409 no_routes`                            | Memastikan tempat, menghitung ongkir | Tidak ada kurir untuk tujuan itu. Tampilkan `message`.                                    |
+| `409 shipping_unavailable`                 | Menghitung ongkir                    | Ongkir keranjang ini tidak bisa dihitung. Tampilkan `message`, jangan mengulang.          |
+| `409 rate_checks_exhausted`                | Menghitung ongkir                    | Kuota bulanan toko habis. Tampilkan `message`, jangan mengulang.                          |
+| `409 quote_expired`                        | Draft                                | Ongkirnya lebih dari enam jam, atau berat keranjang berubah. Hitung lagi.                 |
+| `503 rates_unavailable`, `503 unavailable` | Memastikan tempat, menghitung ongkir | Gangguan sebentar, atau terlalu sering ([Batas](/guide/limits)). Tawarkan mencoba lagi.   |
 
-## Payments
+## Pembayaran
 
-| Status · code                                                                    | Where                                 | Do                                                                       |
-| -------------------------------------------------------------------------------- | ------------------------------------- | ------------------------------------------------------------------------ |
-| `409 payment_already_made`, `409 order_not_payable`, `409 payment_window_closed` | `/orders/track/{token}/payment`       | The order already moved. Reload `/orders/track/{token}`.                 |
-| `409 payment_in_progress`                                                        | `/orders/track/{token}/payment`       | Instructions are still being created. Wait, then reload.                 |
-| `409 method_unavailable`, `409 payment_window_closing`                           | `/orders/track/{token}/payment`       | A new charge cannot open. Show `message`; the buyer contacts the seller. |
-| `422 unprocessable`                                                              | `/orders/track/{token}/payment`       | The total is outside what the method accepts. Show `message`.            |
-| `422 payment_refused`                                                            | `/orders/track/{token}/payment`       | The provider refused this charge. Show `message`; do not retry.          |
-| `503 unavailable`                                                                | `/orders/track/{token}/payment`       | The payment provider is down. Offer a retry.                             |
-| `409 conflict`                                                                   | `/orders/track/{token}/payment/claim` | The order is not manual or no longer awaits payment. Reload it.          |
+| Status dan kode                                                                  | Saat               | Yang harus dilakukan                                                               |
+| -------------------------------------------------------------------------------- | ------------------ | ---------------------------------------------------------------------------------- |
+| `409 payment_already_made`, `409 order_not_payable`, `409 payment_window_closed` | Membuka pembayaran | Pesanannya sudah berubah. Ambil lagi `/orders/track/{token}`.                      |
+| `409 payment_in_progress`                                                        | Membuka pembayaran | Masih disiapkan. Tunggu, lalu ambil lagi.                                          |
+| `409 method_unavailable`, `409 payment_window_closing`                           | Membuka pembayaran | Tidak bisa dibuka lagi. Tampilkan `message`; pembeli menghubungi toko.             |
+| `422 unprocessable`                                                              | Membuka pembayaran | Totalnya di luar batas cara bayar itu. Tampilkan `message`.                        |
+| `422 payment_refused`                                                            | Membuka pembayaran | Ditolak penyedia pembayaran. Tampilkan `message`, jangan mengulang.                |
+| `503 unavailable`                                                                | Membuka pembayaran | Penyedia pembayaran sedang gangguan. Tawarkan mencoba lagi.                        |
+| `409 conflict`                                                                   | "Saya sudah bayar" | Bukan transfer manual, atau tidak lagi menunggu pembayaran. Ambil lagi pesanannya. |
 
-## Access and everything else
+## Akses dan lainnya
 
-| Status · code                 | Do                                                                                            |
-| ----------------------------- | --------------------------------------------------------------------------------------------- |
-| `403 forbidden`               | Your origin is attached to another shop ([Access](/guide/access)).                            |
-| `403 plan_limit`              | An operator narrowed this shop's API access; `details.need` is `read` or `write`.             |
-| `400 unsupported_api_version` | Unknown date; `details.supported` lists the served ones.                                      |
-| `404 not_found`               | Unknown shop host, product, page or order token.                                              |
-| `404 storefront_off`          | The shop sells through its counter only; every storefront route answers this. Show `message`. |
-| `413 error`                   | The body is over 1 MB; `message` is English.                                                  |
-| `429 rate_limited`            | A per-IP budget ran out. Wait `Retry-After` seconds ([Limits](/guide/limits)).                |
-| `500 internal`                | Our fault. Show `message` and retry later.                                                    |
-| `503 unavailable`             | The shop is paused, or a dependency is down.                                                  |
+| Status dan kode               | Yang harus dilakukan                                                        |
+| ----------------------------- | --------------------------------------------------------------------------- |
+| `403 forbidden`               | Domain Anda terpasang di toko lain ([Akses](/guide/access)).                |
+| `403 plan_limit`              | Akses API toko ini dibatasi. Pemilik toko menghubungi kami.                 |
+| `400 unsupported_api_version` | Tanggal versinya tidak ada. `details.supported` menyebut yang bisa dipakai. |
+| `404 not_found`               | Toko, produk, halaman, atau pesanan itu tidak ada.                          |
+| `404 storefront_off`          | Toko ini belum membuka toko online. Tampilkan `message`.                    |
+| `413 error`                   | Isinya lebih dari 1 MB. `message` berbahasa Inggris.                        |
+| `429 rate_limited`            | Terlalu sering. Tunggu `Retry-After` detik ([Batas](/guide/limits)).        |
+| `500 internal`                | Kesalahan kami. Tampilkan `message`, ulangi nanti.                          |
+| `503 unavailable`             | Toko sedang dijeda, atau ada gangguan.                                      |

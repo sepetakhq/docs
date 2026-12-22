@@ -19,3 +19,9 @@ Versi ada di alamatnya: `/api/merchant/v1`. Versi ini hanya bertambah.
 Kalau suatu saat ada v2, v1 tetap jalan paling sedikit 12 bulan setelah pengumumannya, dan pemilik kunci diberi tahu lewat email.
 
 Simpan cursor sebagai teks apa adanya. Isi dan panjangnya bisa berubah.
+
+## Riwayat
+
+| Waktu         | Perubahan                                                           |
+| ------------- | ------------------------------------------------------------------- |
+| Desember 2026 | v1 pertama kali dibuka: membaca, mengubah, membuat pesanan, webhook |

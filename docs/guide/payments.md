@@ -1,31 +1,54 @@
 ---
-title: Payments
-description: What to render for each payment kind, how to reopen a charge, and how a buyer reports a manual transfer.
-sidebar_position: 4
+title: Pembayaran
+description: Yang ditampilkan untuk tiap cara bayar, biaya yang dibayar pembeli, dan yang dilakukan saat pembayaran gagal dibuka.
+sidebar_position: 7
 ---
 
-# Payments
+# Pembayaran
 
-The buyer picks a method from `commerce.payment_methods` in `GET /storefront/config`: send its `code` as `payment_method` in the draft and show its `name` as given. A merchant's own bank slots arrive already named, for example `Transfer SeaBank`. A method the platform has a badge for carries `logo_url`, an SVG you can draw with `name` as its alt text. Bank slots never have one, so fall back to `name` when it is missing. Use the URL as given: it carries a version, and the file behind it never changes.
+## Memilih cara bayar
 
-The verify answer and `GET /orders/track/{token}` carry a `payment`. Branch on `payment.kind` and show `payment.amount` exactly: for manual methods other than WhatsApp it includes `order.unique_code`, which is how the merchant tells one transfer from another.
+Tampilkan `commerce.payment_methods` dari `GET /storefront/config`, dan kirim `code` pilihannya sebagai `payment_method` di draft.
 
-| `kind`            | Render                                                                                               |
-| ----------------- | ---------------------------------------------------------------------------------------------------- |
-| `qr`              | Encode `qr_payload` as a QR code                                                                     |
-| `qr_image`        | Show the image at `qr_image_url`; do not encode the URL                                              |
-| `va`              | `va_bank` and `va_number`                                                                            |
-| `redirect`        | Send the buyer to `redirect_url`                                                                     |
-| `manual_transfer` | `manual_bank`, `manual_account_number`, `manual_account_holder`                                      |
-| `manual_qris`     | Show the image at `manual_qr_image_url`; ask for the exact `amount`                                  |
-| `manual_whatsapp` | Build a `wa.me` link to `manual_whatsapp_phone` (bare `62…` digits) and compose the message yourself |
+- Tampilkan `name` apa adanya; nama rekening toko sudah lengkap, misalnya "Transfer SeaBank".
+- `logo_url` ada untuk cara bayar yang kami kenal. Tidak ada? Tampilkan namanya.
+- `min_order_total` dan `max_order_total` adalah batas untuk barang ditambah ongkir, setelah semua potongan. `0` berarti tidak dibatasi. Matikan pilihan yang di luar batas, dan sebutkan sebabnya.
 
-`expires_at` is the payment deadline when there is one. Treat an unknown kind as a new value and fall back to your order page.
+### Biaya yang dibayar pembeli
 
-## No payment, or an empty kind
+Kalau toko membebankan biaya ke pembeli, `fee_flat` atau `fee_basis_pt` lebih dari 0. Tampilkan perkiraannya saat pembeli memilih, supaya totalnya tidak tiba-tiba naik:
 
-The order exists even when its charge did not open: `payment` is missing, or its `kind` is empty. Call `POST /orders/track/{token}/payment` with no body to open it again. It answers `{payment}`, returns the open charge when one is still payable, and allows five calls per order per hour. Its refusals (`payment_in_progress`, `payment_window_closing` and others) are in [Errors](/guide/errors).
+```js
+const perkiraan = (jumlah, m) => m.fee_flat + Math.ceil((jumlah * m.fee_basis_pt) / 10000);
+```
 
-## Manual methods
+`jumlah` adalah barang ditambah ongkir, setelah semua potongan. Angka pastinya `payment_fee` di draft, dan sudah termasuk di `total`.
 
-The `manual_*` kinds have no gateway: the merchant confirms the money against their own account. When the buyer says they paid, call `POST /orders/track/{token}/payment/claim` with no body. It answers `{order, payment}` like tracking, sets `buyer_claimed_at`, and extends the payment deadline once by 24 hours. The status changes when the merchant confirms. Repeating the claim changes nothing; a non-manual order, or one no longer awaiting payment, answers `409 conflict`.
+## Menampilkan pembayaran
+
+Jawaban verifikasi dan `GET /orders/track/{token}` membawa `payment`. **Lihat `payment.kind`, bukan `payment.method`**: cara bayar yang sama bisa datang dengan bentuk lain.
+
+| `kind`            | Tampilkan                                                                                                     |
+| ----------------- | ------------------------------------------------------------------------------------------------------------- |
+| `qr`              | `qr_payload` sebagai kode QR                                                                                  |
+| `qr_image`        | Gambar di `qr_image_url`. Jangan jadikan alamatnya QR                                                         |
+| `va`              | `va_bank` dan `va_number`                                                                                     |
+| `redirect`        | Bawa pembeli ke `redirect_url`                                                                                |
+| `manual_transfer` | `manual_bank`, `manual_account_number`, dan `manual_account_holder`                                           |
+| `manual_qris`     | Gambar di `manual_qr_image_url`, dan minta pembeli mengetik `amount`                                          |
+| `manual_whatsapp` | Link `wa.me` ke `manual_whatsapp_phone`, dengan pesan yang Anda susun sendiri. Nomornya sudah berbentuk `62…` |
+| Yang lain         | Link ke halaman pesanan Anda                                                                                  |
+
+**Tampilkan `payment.amount` persis sampai rupiah terakhir.** Untuk `manual_transfer` dan `manual_qris`, angka itu memuat `order.unique_code`, dan toko mengenali transfernya dari sana.
+
+`expires_at` adalah batas waktu membayar, kalau ada.
+
+## Pembayaran belum terbuka
+
+Pesanan bisa ada tanpa `payment`, atau `kind`-nya kosong. Panggil `POST /orders/track/{token}/payment` tanpa isi untuk membukanya lagi. Kalau yang lama masih bisa dibayar, itu yang dikembalikan. Paling banyak lima kali per pesanan per jam.
+
+## Transfer manual
+
+Untuk `manual_*`, toko mencocokkan uangnya sendiri. Sediakan tombol "Saya sudah bayar" yang memanggil `POST /orders/track/{token}/payment/claim` tanpa isi. `buyer_claimed_at` terisi, dan batas waktunya diperpanjang sekali, 24 jam. Statusnya berubah setelah toko mengonfirmasi.
+
+Penolakan dan yang harus dilakukan ada di [Kesalahan](/guide/errors#pembayaran).

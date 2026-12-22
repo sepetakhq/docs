@@ -18,7 +18,7 @@ export default function CopyPrompt({text}: {text: string}) {
     <div className="copyPrompt">
       <pre>{text}</pre>
       <button type="button" className="button button--primary button--sm" onClick={copy}>
-        {done ? 'Copied ✓' : 'Copy'}
+        {done ? 'Tersalin ✓' : 'Salin'}
       </button>
     </div>
   );

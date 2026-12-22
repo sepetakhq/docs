@@ -8,16 +8,16 @@ sidebar_position: 22
 
 Untuk bot WhatsApp atau aplikasi sendiri: pembeli memesan di tempat Anda, lalu mengambilnya di toko. Perlu izin **Pesanan**.
 
-Toko harus menyalakan Kasir, Layar Pesanan, dan Ambil nanti, ditambah Link bayar untuk pembayaran lewat link.
+Toko harus menyalakan Kasir, Layar Pesanan, dan Ambil nanti di **Pengaturan › Fitur toko**, ditambah Link bayar untuk pembayaran lewat link. Ada yang mati? Menunya tetap terbaca, tetapi hitungan dan pesanan dijawab `409`, misalnya `409 pickup_off`. Ambil nanti juga bisa dimatikan untuk satu outlet, di Pengaturan › Outlet.
 
-1. **Menu**: `GET /shops/{shop}/menu` memberi yang bisa dipesan sekarang di satu outlet, dengan harga setelah promosi. **Pajak dan biaya layanan belum termasuk**: `taxes` dengan `inclusive` `false` dan `service_charge` ditambahkan di atasnya. Beri tahu pembeli sejak awal.
+1. **Menu**: `GET /shops/{shop}/menu` memberi yang bisa dipesan sekarang di satu outlet, dengan harga setelah promosi di `unit_price`. **Pajak dan biaya layanan belum termasuk**: `taxes` dengan `inclusive` `false` dan `service_charge` ditambahkan di atasnya. Beri tahu pembeli sejak awal.
 2. **Hitung**: `POST /shops/{shop}/orders/quote` memberi totalnya, dengan layanan dan pajak. Tidak menyimpan apa pun.
 3. **Buat**: setelah pembeli setuju, `POST /shops/{shop}/orders` dengan `expected_total` dari langkah 2.
 4. **Ikuti**: [lihat di bawah](#mengikuti-pesanan).
 
 ```python title="pesan.py"
 import sys
-from sinkron import API, ambil, sesi, toko
+from sinkron import API, ambil, sesi, toko     # menyalin dulu
 
 shop = f'/shops/{toko[0]}'
 def kirim(path, isi):
@@ -46,6 +46,18 @@ r = kirim('/orders', pesanan)
 print(r.status_code, r.json()['number'], r.json()['track_url'])   # kirim link ini ke pembeli
 r = kirim('/orders', pesanan)                  # jawaban hilang? kirim lagi, isinya sama
 print(r.status_code, r.json()['number'], 'dibuat lagi:', r.headers['X-Changed'])
+```
+
+## Pilihan tambahan
+
+Produk dengan `modifier_groups` di menu bertanya dulu, misalnya jenis susu. Kirim ID jawabannya di barisnya. `required` `true` berarti wajib dijawab, dan `max` adalah jumlah jawaban paling banyak:
+
+```json
+{
+  "outlet_id": "…",
+  "pay_by": "at_pickup",
+  "lines": [{"product_id": "…", "qty": 1, "modifiers": [{"id": "…"}]}]
+}
 ```
 
 ## Cara bayar
@@ -78,7 +90,7 @@ Baca [daftar pesanan](/merchant/penjualan) dengan cursor. Satu panggilan tiap be
 - **`external_id` adalah nomor Anda**, dan disimpan selamanya. Jangan isi nama atau nomor HP pembeli; nomor HP di pesanan itu ditolak. Pesanan yang sudah batal atau hangus perlu nomor baru.
 - Total berubah sejak dihitung? `409 price_changed` menyebut `details.total` yang baru. Tanyakan lagi ke pembeli.
 - Barang habis? `409 items_unavailable` menyebut barisnya dan sisanya. Baris yang salah tulis dijawab `400 invalid_lines`.
-- Topping dan pilihan lain: `"modifiers": [{"id": "..."}]`, dengan ID dari `modifier_groups` di menu. Salah pilih dijawab `400 invalid_lines`, dan `group_name` menyebut pertanyaannya. Pilihan yang baru saja habis dijawab `409 items_unavailable`.
+- Pilihan tambahan yang wajib tetapi belum dipilih, atau salah pilih, dijawab `400 invalid_lines`, dan `group_name` menyebut pertanyaannya. Pilihan yang baru saja habis dijawab `409 items_unavailable`.
 - `track_url` selalu sama setiap kali permintaan yang sama dikirim ulang.
 - Sepetak hanya mengirim satu email, saat barang siap diambil. Konfirmasi pesanan adalah tugas Anda.
 - Satu pesanan memuat paling banyak 50 baris dan 99 per barang. Lebih dari itu, pecah menjadi beberapa pesanan.

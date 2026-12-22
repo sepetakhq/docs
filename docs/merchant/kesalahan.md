@@ -37,17 +37,11 @@ Bentuknya selalu sama. Program Anda memeriksa status dan `code`. `message` untuk
 | `500 internal`         | Gangguan di sisi kami.                                                                     | Ulangi dengan jeda.                                                                     |
 | `503 unavailable`      | Server sibuk, atau permintaan lebih dari 20 detik.                                         | Ulangi dengan jeda.                                                                     |
 
-<!-- part:write -->
-
 ## Saat mengubah data
 
 | Status dan kode | Artinya                         | Yang harus dilakukan              |
 | --------------- | ------------------------------- | --------------------------------- |
 | `413 too_large` | Isi permintaan lebih dari 1 MB. | Bagi menjadi beberapa permintaan. |
-
-<!-- /part -->
-
-<!-- part:stock|products|create -->
 
 ### Baris yang ditolak
 
@@ -74,10 +68,6 @@ Tiap baris di `details.lines` punya `index` (dari 0) dan `code`:
 | `modifiers_invalid`                 | Pilihan tambahannya salah. `reason`: `required` (belum dipilih), `too_many`, atau `unknown`. `group_name` menyebut pertanyaannya |
 | `bad_modifier_quantity`             | Satu pilihan tambahan baru bisa satu kali per barang                                                                             |
 
-<!-- /part -->
-
-<!-- part:stock -->
-
 ### Stok
 
 | Status dan kode                | Artinya                                        | Yang harus dilakukan                                                     |
@@ -85,10 +75,6 @@ Tiap baris di `details.lines` punya `index` (dari 0) dan `code`:
 | `400 idempotency_key_required` | Header `Idempotency-Key` tidak ada.            | Isi dengan nomor dokumen Anda.                                           |
 | `422 idempotency_key_reused`   | Nomor itu sudah dipakai untuk isi yang lain.   | Pakai nomor baru untuk perubahan baru.                                   |
 | `409 cursor_not_ready`         | `movements_cursor` masih di pembacaan pertama. | Baca sampai `has_more` `false`, tunggu beberapa detik, baca sekali lagi. |
-
-<!-- /part -->
-
-<!-- part:products -->
 
 ### Produk
 
@@ -103,10 +89,6 @@ Tiap baris di `details.lines` punya `index` (dari 0) dan `code`:
 | `409 ingredient_in_use` | Produk ini bahan sebuah resep. `details.products` menyebut produk jadinya.                                  | Ubah resepnya di backoffice dulu.                                                 |
 | `400 recipe_invalid`    | Resep produk menghalangi perubahan ini.                                                                     | Ubah di backoffice.                                                               |
 | `400 invalid_field`     | Field itu tidak bisa diisi untuk produk ini. `details.field` menyebutnya, `details.code` menyebut sebabnya. | Hilangkan field itu.                                                              |
-
-<!-- /part -->
-
-<!-- part:orders -->
 
 ### Ubah pesanan
 
@@ -125,10 +107,6 @@ Tiap baris di `details.lines` punya `index` (dari 0) dan `code`:
 | `409 void_required`   | Pesanan meja.                                                         | Dibatalkan di Kasir.                                                   |
 | `409 has_bills`       | Barangnya ada di tagihan meja yang sedang atau sudah dibayar.         | Dibatalkan di Kasir.                                                   |
 
-<!-- /part -->
-
-<!-- part:create -->
-
 ### Buat pesanan
 
 | Status dan kode            | Artinya                                                                                                 | Yang harus dilakukan                                       |
@@ -140,7 +118,7 @@ Tiap baris di `details.lines` punya `index` (dari 0) dan `code`:
 | `409 orders_paused`        | Komputer Kasir outlet mati atau tanpa internet.                                                         | Kirim permintaan yang sama nanti.                          |
 | `409 kasir_off`            | Kasir dimatikan.                                                                                        | Pemilik toko menyalakannya.                                |
 | `409 kitchen_off`          | Layar Pesanan dimatikan.                                                                                | Pemilik toko menyalakannya.                                |
-| `409 pickup_off`           | Ambil nanti dimatikan.                                                                                  | Pemilik toko menyalakannya.                                |
+| `409 pickup_off`           | Ambil nanti dimatikan, di Fitur toko atau di outlet itu.                                                | Pemilik toko menyalakannya.                                |
 | `409 pay_link_off`         | Link bayar dimatikan.                                                                                   | Pemilik toko menyalakannya, atau pakai `at_pickup`.        |
 | `409 no_online_method`     | Toko belum punya pembayaran online.                                                                     | Pakai `at_pickup`.                                         |
 | `422 customer_required`    | Nama kosong, atau HP kosong pada `at_pickup`.                                                           | Lengkapi `customer`.                                       |
@@ -152,8 +130,6 @@ Tiap baris di `details.lines` punya `index` (dari 0) dan `code`:
 | `409 too_many_open_orders` | Sudah ada 200 pesanan buatan API yang belum dibayar. Menunggu tidak menolong.                           | Batalkan yang tidak jadi.                                  |
 | `409 pay_link_unavailable` | Link bayar bermasalah di sisi kami. Mengulang tidak menolong.                                           | [Hubungi kami](/merchant/bantuan), atau pakai `at_pickup`. |
 
-<!-- /part -->
-
 ## Mengulang
 
 Ulangi hanya untuk `429`, `5xx`, dan koneksi yang putus. Kesalahan 4xx lain akan dijawab sama lagi.
@@ -162,17 +138,7 @@ Ulangi hanya untuk `429`, `5xx`, dan koneksi yang putus. Kesalahan 4xx lain akan
 2. Tidak ada? Tunggu 2, 4, 8, 16, lalu 32 detik.
 3. Masih gagal? Berhenti dan biarkan jadwal berikutnya mencoba. Cursor Anda belum maju, jadi tidak ada data yang hilang.
 
-<!-- part:!write -->
-
-Semua panggilan di API ini hanya membaca, jadi mengulang selalu aman.
-
-<!-- /part -->
-
-<!-- part:write -->
-
 Mengulang selalu aman kalau isinya sama persis: stok dijaga `Idempotency-Key`, pesanan baru dijaga `external_id`, produk baru dijaga `sku`. Sisanya tidak mengubah apa pun untuk kedua kalinya.
-
-<!-- /part -->
 
 `sinkron.py` dan `sinkron.php` di [Salin penjualan](/merchant/penjualan) sudah melakukannya.
 

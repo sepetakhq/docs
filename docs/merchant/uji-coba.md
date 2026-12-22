@@ -28,8 +28,6 @@ Integrasi biasanya salah di kejadian yang jarang. Buat sendiri semuanya di Kasir
 
 QRIS tidak bisa dibayar pura-pura. Untuk pesanan online, nyalakan transfer manual dan konfirmasi sendiri.
 
-<!-- part:create -->
-
 ## Menguji bot pesanan
 
 Kunci API tidak bisa menandai pesanan dibayar, siap, atau diambil. Lakukan sendiri di toko Anda:
@@ -42,22 +40,10 @@ Kunci API tidak bisa menandai pesanan dibayar, siap, atau diambil. Lakukan sendi
 
 Pembayaran lewat `link`, juga DP, hanya bisa dicoba dengan uang sungguhan. Pakai barang yang murah.
 
-<!-- /part -->
-
 ## Pindah ke toko klien
 
 Minta pemilik toko membuat kunci.
 
-<!-- part:!write -->
-
-API ini hanya membaca, jadi tidak ada data toko yang bisa berubah.
-
-<!-- /part -->
-
-<!-- part:write -->
-
 Mulai dengan kunci tanpa **Bisa mengubah**. Semua yang Anda kirim ke toko sungguhan langsung berlaku, jadi tambahkan izinnya terakhir dan mulai dari satu barang.
-
-<!-- /part -->
 
 Bandingkan satu minggu dengan [halaman Laporan](/merchant/penjualan#mencocokkan-dengan-laporan) sebelum dipakai untuk pembukuan.

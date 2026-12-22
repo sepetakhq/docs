@@ -44,8 +44,6 @@ Mengecek satu daftar tiap menit hanya memakai satu permintaan. Menyalin 10.000 p
 | Toko per kunci                        |                    100 |
 | Kunci salah dari satu alamat IP       |  300 berbeda per menit |
 
-<!-- part:stock|products -->
-
 ### Stok, harga, dan produk
 
 | Apa                                 |                  Angka |
@@ -61,10 +59,6 @@ Mengecek satu daftar tiap menit hanya memakai satu permintaan. Menyalin 10.000 p
 | Nama kategori                       |            60 karakter |
 | Keterangan foto (`alt`)             |           300 karakter |
 
-<!-- /part -->
-
-<!-- part:orders|create -->
-
 ### Pesanan
 
 | Apa                                   |                Angka |
@@ -75,10 +69,6 @@ Mengecek satu daftar tiap menit hanya memakai satu permintaan. Menyalin 10.000 p
 | Pesanan baru                          | 300 per jam per toko |
 | Email koreksi resi                    |        3 per pesanan |
 
-<!-- /part -->
-
-<!-- part:webhook -->
-
 ### Webhook
 
 | Apa                             |                  Angka |
@@ -87,8 +77,6 @@ Mengecek satu daftar tiap menit hanya memakai satu permintaan. Menyalin 10.000 p
 | Waktu menjawab                  |               10 detik |
 | ID per kabar                    |                    100 |
 | Jeda antar-kabar ke satu alamat | paling sedikit 5 detik |
-
-<!-- /part -->
 
 ### Batas yang tercapai
 
@@ -101,11 +89,7 @@ Saat `429`, `details.scope` menyebut batas yang tercapai:
 | `busy`  | Terlalu banyak permintaan bersamaan. Panggil satu per satu                         |
 | `ip`    | Terlalu banyak kunci salah dari alamat itu                                         |
 
-<!-- part:create -->
-
 Membuat pesanan punya satu lagi: `orders_hour`, 300 pesanan baru per jam.
-
-<!-- /part -->
 
 ## Riwayat
 

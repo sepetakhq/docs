@@ -31,6 +31,8 @@ curl -s "https://api.sepetak.com/api/merchant/v1/shops/$SEPETAK_SHOP/orders/$SEP
 | `complete` | `shipped`                                                             | Menjadi `completed`. Tidak wajib: selesai sendiri setelah 14 hari.                                  |
 | `cancel`   | Belum dibayar sama sekali                                             | Menjadi `cancelled`, stok kembali. Tidak bisa diurungkan.                                           |
 
+Tidak menyimpan ID pesanan buatan Anda? Kirim lagi permintaan pembuatannya, isinya sama: jawabannya pesanan itu, lengkap dengan `id`.
+
 ## Mengulang dan mengoreksi
 
 Mengirim panggilan yang sama dua kali aman. Header `X-Changed` berisi `true` kalau panggilan itu yang mengubahnya, `false` kalau keadaannya sudah begitu.

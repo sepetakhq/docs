@@ -2,13 +2,18 @@
 
 ## Adding or changing a guide page
 
-1. Add `docs/guide/<name>.md` with front matter: `title`, `description` (one sentence; it lands in `llms.txt` and search), `sidebar_position`.
-2. Add its id to `sidebars.ts` under `guide`, in reading order.
+1. Add `docs/<guide|merchant|mcp>/<name>.md` with front matter: `title`, `description` (one sentence; it lands in `llms.txt` and search), `sidebar_position`.
+2. Add its id to that API's sidebar in `sidebars.ts`, in reading order.
 3. Link with site-absolute paths (`/guide/errors`), not relative files; the build fails on a broken link.
-4. Keep the page short. State rules the server enforces; put explanations in the reference, where the shape is.
-5. `npm run lint && npm run build`.
+4. Write in Indonesian and say Anda, with the words of the backoffice. Field names, error codes and the reference stay English.
+5. One job per page, the example first. What is true for more than one API goes on `/konvensi` once; link to it.
+6. `npm run lint && npm test && npm run build`.
 
-The merchant guide (`docs/merchant/`) is Indonesian, says Anda, and shows only what the committed spec has: pages and `<!-- part:... -->` blocks of a later release stay hidden until the spec sync brings their routes (`scripts/parts.mjs`; webhooks have a switch there). The tests check every release. A code block with a `title` is a whole program that `npm run samples` runs; add its name to the test. A new limit gets a row in `LIMITS` in `scripts/scripts.test.mjs` with the file it comes from.
+An address that was public stays: a moved page gets a line in `static/_redirects` for the page and one for its `.md`, and the old address goes in the test.
+
+A code block with a `title` in `docs/merchant/` is a whole program that `npm run samples` runs; add its name to the test. A new limit gets a row in `LIMITS` in `scripts/scripts.test.mjs` with the file it comes from. A new MCP tool gets a row in `docs/mcp/alat.md`.
+
+The rules an AI must follow, per API, are in `scripts/postbuild.mjs` (`APIS`), in English. Keep them short: only what a model gets wrong without being told.
 
 ## When the API changes
 
@@ -26,5 +31,5 @@ Wording of an operation (its title, sentence, group) comes from the platform's g
 
 - Never edit `docs/changelog.md`: regenerated on every build. The reference has no source here at all; it is `specs/` rendered by Scalar, pinned by version in `docusaurus.config.ts`.
 - Never hand-write a schema. If the reference is wrong, the spec is wrong.
-- Components stay on the index page. Every other page is plain Markdown so its `.md` mirror reads cleanly for agents.
+- Components stay on the first page of each API. Every other page is plain Markdown so its `.md` mirror reads cleanly for agents.
 - `main` deploys. Open a PR; CI is the gate.
