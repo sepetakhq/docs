@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Runs the code in docs/merchant: every fenced block with a title is a whole
+// Runs the code in docs/pos/integration: every fenced block with a title is a whole
 // program. Needs a server with a key, so it is not part of CI:
 //
 //   SEPETAK_API=http://localhost:8090/merchant/v1 SEPETAK_KEY=sak_... npm run samples
@@ -32,7 +32,7 @@ const RUN = {sh: 'sh', php: 'php', mjs: 'node', py: 'python3'};
 const position = (md) => Number(md.match(/^sidebar_position: (\d+)$/m)[1]);
 
 export function samples(locale = 'id') {
-  const dir = join(DOCS[locale], 'merchant');
+  const dir = join(DOCS[locale], 'pos/integration');
   return (
     readdirSync(dir)
       .filter((f) => f.endsWith('.md'))

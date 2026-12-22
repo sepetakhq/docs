@@ -23,7 +23,11 @@ export function readSpec(version, dir = SPEC_DIR) {
   return JSON.parse(readFileSync(join(dir, `${version}.json`), 'utf8'));
 }
 
-export const readMerchantSpec = (dir = SPEC_DIR) => readSpec(MERCHANT_SPEC, dir);
+// Under the name the guides give it: "merchant" is its address, not what it is for.
+export const readMerchantSpec = (dir = SPEC_DIR) => {
+  const spec = readSpec(MERCHANT_SPEC, dir);
+  return {...spec, info: {...spec.info, title: 'Sepetak Integration API'}};
+};
 
 // The merchant document as committed. Its fields are in reading order, which
 // the reference shows, so unlike canonical() this keeps the server's order.

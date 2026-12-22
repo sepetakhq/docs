@@ -39,13 +39,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RESULT: ${{ steps.check.outcome }}
         run: |
-          if [ -z "$(git status --porcelain -- specs docs/changelog.md i18n)" ]; then
+          if [ -z "$(git status --porcelain -- specs docs/pos/storefront/changelog.md i18n)" ]; then
             echo "in sync"; exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git switch -C spec-sync
-          git add specs docs/changelog.md i18n
+          git add specs docs/pos/storefront/changelog.md i18n
           git commit -m 'Sync specs with the platform'
           git push --force origin spec-sync
           body="Copied from the live platform by the spec-sync workflow. Tests and build: $RESULT. Read the diff in specs/: that is the change."

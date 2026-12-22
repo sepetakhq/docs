@@ -1,7 +1,7 @@
 build
 .docusaurus
 node_modules
-docs/changelog.md
-i18n/en/docusaurus-plugin-content-docs/current/changelog.md
+docs/pos/storefront/changelog.md
+i18n/en/docusaurus-plugin-content-docs/current/pos/storefront/changelog.md
 specs
 package-lock.json

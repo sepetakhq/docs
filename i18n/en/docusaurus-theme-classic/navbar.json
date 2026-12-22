@@ -1,30 +1,17 @@
 {
-  "item.label.API toko": {
-    "message": "Merchant API",
-    "description": "Navbar item with label API toko"
-  },
-  "item.label.Asisten AI": {
-    "message": "AI assistant",
-    "description": "Navbar item with label Asisten AI"
-  },
-  "item.label.Konvensi": {
-    "message": "Conventions",
-    "description": "Navbar item with label Konvensi"
-  },
   "title": {
-    "message": "sepetak docs",
-    "description": "The title in the navbar"
+    "message": "sepetak docs"
   },
-  "item.label.Storefront": {
-    "message": "Storefront",
-    "description": "Navbar item with label Storefront"
+  "item.label.Produk": {
+    "message": "Products"
+  },
+  "item.label.POS": {
+    "message": "POS"
   },
   "item.label.sepetak.com": {
-    "message": "sepetak.com",
-    "description": "Navbar item with label sepetak.com"
+    "message": "sepetak.com"
   },
   "item.label.GitHub": {
-    "message": "GitHub",
-    "description": "Navbar item with label GitHub"
+    "message": "GitHub"
   }
 }

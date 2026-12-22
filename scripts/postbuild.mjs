@@ -3,14 +3,14 @@
 //
 //   build/<route>.md       the Markdown source of every hand-written page,
 //                          at its route plus .md (the home page is index.md)
-//   build/api/reference.md the current API as plain Markdown, derived from
-//                          the spec (Scalar renders /api in the browser, so
+//   build/pos/storefront/api/reference.md the current API as plain Markdown, derived from
+//                          the spec (Scalar renders it in the browser, so
 //                          there is no page source to mirror)
-//   build/merchant/api/reference.md  the same for the merchant API
-//   build/api.md, build/merchant/api.md  pointers to them, for the guessed URL
+//   build/pos/integration/api/reference.md  the same for the Integration API
+//   build/pos/{storefront,integration}/api.md  pointers to them, for the guessed URL
 //   build/llms.txt         the index (llmstxt.org)
 //   build/llms-full.txt    everything above in one file
-//   build/{merchant,storefront,mcp}/llms-full.txt  one API at a time
+//   build/pos/{integration,storefront,ai}/llms-full.txt  one API at a time
 //
 // The English site gets the same under build/en/. The references are English
 // already, so both languages point at the one copy.
@@ -88,7 +88,7 @@ export function toPlainMarkdown(src, prefix = '') {
       .join('\n')
       .replace(/\(pathname:\/\/\//g, `(${SITE}/`)
       .replace(/\]\(\/([^)#\s]*)(#[^)\s]*)?\)/g, (_, path, hash = '') =>
-        /^(merchant\/)?api$/.test(path)
+        /^pos\/(integration|storefront)\/api$/.test(path)
           ? `](${SITE}/${path}/reference.md${hash})`
           : `](${SITE}${mirror(`/${path}`, prefix)}${hash})`,
       )
@@ -204,9 +204,8 @@ export function fieldLines(schema, prefix = '', required = true) {
 // by machines, next to either guide.
 const APIS = [
   {
-    key: 'merchant',
-    title: 'Merchant API (server to server, API key)',
-    dir: 'merchant',
+    path: '/pos/integration',
+    title: 'Integration API (server to server, API key)',
     rules: [
       'Base URL `https://api.sepetak.com/merchant/v1`. Send `Authorization: Bearer <key>`. Shops on the Mula plan and up.',
       'Read the key (`sak_...`) from a server environment variable. Never ask for it in chat, print it, log it, commit it, or put it in a browser or mobile app: a request with an `Origin` header is refused.',
@@ -223,9 +222,8 @@ const APIS = [
     ],
   },
   {
-    key: 'storefront',
+    path: '/pos/storefront',
     title: 'Storefront API (no key)',
-    dir: 'guide',
     rules: [
       "Base URL `https://<shop>.sepetak.com/api/v1`, or the shop's own domain. There is no API key; do not invent one.",
       'Send `X-API-Version: CURRENT` on every request, and `credentials: "omit"` from a browser. A browser may call only from a domain attached to the shop.',
@@ -239,9 +237,8 @@ const APIS = [
     ],
   },
   {
-    key: 'mcp',
+    path: '/pos/ai',
     title: 'MCP (an AI assistant runs a shop)',
-    dir: 'mcp',
     rules: [
       'Endpoint `https://mcp.sepetak.com/mcp`, Streamable HTTP. Sign in with OAuth, or send a key that starts with `spk_`.',
       'With more than one shop, call `list_shops` first and send `shop` on every call except `list_shops` and `get_business_summary`.',
@@ -253,21 +250,20 @@ const APIS = [
 ];
 
 const line = (r) => `- [${r.title}](${SITE}${r.md})${r.description ? `: ${r.description}` : ''}`;
-const home = {merchant: '/merchant', storefront: '/storefront', mcp: '/mcp'};
 const pagesOf = (routes, api) =>
-  routes.filter((r) => r.path === home[api.key] || r.path.startsWith(`/${api.dir}/`));
+  routes.filter((r) => r.path === api.path || r.path.startsWith(`${api.path}/`));
 const rulesOf = (api, current) => api.rules.map((t) => `- ${t.replace('CURRENT', current)}`);
 
 const references = (current) => ({
-  merchant: [
-    `- [Every operation and field](${SITE}/merchant/api/reference.md)`,
+  '/pos/integration': [
+    `- [Every operation and field](${SITE}/pos/integration/api/reference.md)`,
     `- [OpenAPI 3.1 document](${MERCHANT_SPEC_URL}): no key needed to read it`,
   ],
-  storefront: [
-    `- [Every operation and field, current version ${current}](${SITE}/api/reference.md)`,
+  '/pos/storefront': [
+    `- [Every operation and field, current version ${current}](${SITE}/pos/storefront/api/reference.md)`,
     `- [OpenAPI 3.1 document](${LIVE_SPEC_URL}): \`?version=YYYY-MM-DD\` for an older shape; \`info.x-versions\` lists them`,
   ],
-  mcp: [],
+  '/pos/ai': [],
 });
 
 // The index an agent reads first: which API, the rules it must follow, then
@@ -279,7 +275,7 @@ export function llmsIndex(routes, current, locale = 'id') {
   return [
     '# Sepetak',
     '',
-    "> Sepetak runs online stores and tills for Indonesian small shops. It has three doors for programs; pick one, because their keys and quantities differ. (1) Merchant API: connects an ERP, accounting, warehouse or bot to a shop, server to server, with an API key of its owner. (2) Storefront API: build a shop's own buyer-facing site, catalogue to checkout, without a key. (3) MCP: an AI assistant runs a shop.",
+    "> Sepetak runs online stores and tills for Indonesian small shops. The product is POS (addresses under /pos). It has three doors for programs; pick one, because their keys and quantities differ. (1) Integration API: connects an ERP, accounting, warehouse or bot to a shop, server to server, with an API key of its owner. (2) Storefront API: build a shop's own buyer-facing site, catalogue to checkout, without a key. (3) MCP: an AI assistant runs a shop.",
     '',
     locale === 'en'
       ? `These guides are in English. The same in Indonesian: ${SITE}/llms.txt`
@@ -294,9 +290,9 @@ export function llmsIndex(routes, current, locale = 'id') {
       '',
       'Pages:',
       '',
-      `- [All of it in one file](${SITE}${prefix}/${api.key}/llms-full.txt)`,
+      `- [All of it in one file](${SITE}${prefix}${api.path}/llms-full.txt)`,
       ...pagesOf(routes, api).map(line),
-      ...references(current)[api.key],
+      ...references(current)[api.path],
       '',
     ]),
     '## Other',
@@ -317,7 +313,7 @@ export function llmsFull(api, pages, reference, current) {
     '',
     ...rulesOf(api, current),
     '',
-    ...pages.filter((p) => p.path === '/konvensi').map(section),
+    ...pages.filter((p) => p.path === '/pos/conventions').map(section),
     ...pagesOf(pages, api).map(section),
     ...(reference ? ['\n---\n\n' + reference] : []),
   ].join('\n');
@@ -332,8 +328,8 @@ export function run(root = ROOT) {
   const [current] = specVersions();
   const merchant = readMerchantSpec();
   const refs = {
-    merchant: ['merchant/api', referenceMarkdown(merchant, merchant.servers[0].url)],
-    storefront: ['api', referenceMarkdown(readSpec(current))],
+    '/pos/integration': ['pos/integration/api', referenceMarkdown(merchant, merchant.servers[0].url)],
+    '/pos/storefront': ['pos/storefront/api', referenceMarkdown(readSpec(current))],
   };
   for (const [route, md] of Object.values(refs)) put(`${route}/reference.md`, md);
   const counts = {};
@@ -351,7 +347,7 @@ export function run(root = ROOT) {
         `${md.split('\n')[0]}\n\nThe reference as Markdown is at ${SITE}/${route}/reference.md.\n`,
       );
     for (const api of APIS)
-      put(`${prefix}/${api.key}/llms-full.txt`, llmsFull(api, pages, refs[api.key]?.[1], current));
+      put(`${prefix}${api.path}/llms-full.txt`, llmsFull(api, pages, refs[api.path]?.[1], current));
     const index = llmsIndex(routes, current, locale);
     put(`${prefix}/llms.txt`, index);
     put(
@@ -367,6 +363,6 @@ export function run(root = ROOT) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const {pages, current} = run();
   console.log(
-    `postbuild: ${pages} markdown mirrors per language, api/reference.md (${current}), merchant/api/reference.md, llms.txt, llms-full.txt (whole and per API), also under en/`,
+    `postbuild: ${pages} markdown mirrors per language, both references (storefront ${current}), llms.txt, llms-full.txt (whole and per API), also under en/`,
   );
 }

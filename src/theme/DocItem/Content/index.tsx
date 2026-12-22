@@ -10,7 +10,10 @@ const SITE = 'https://docs.sepetak.com';
 // Every page has a Markdown copy at its route plus .md (scripts/postbuild.mjs).
 // These hand it to a person's AI assistant, and the head links tell a crawler.
 export default function DocItemContent(props: ComponentProps<typeof Content>) {
-  const {permalink} = useDoc().metadata;
+  const {metadata, frontMatter} = useDoc();
+  const {permalink} = metadata;
+  // Home and a product's first page only point the way: nothing there to copy.
+  const landing = frontMatter.hide_table_of_contents;
   // The home page is / or /en/.
   const home = useBaseUrl('/');
   const md = permalink === home || `${permalink}/` === home ? `${home}index.md` : `${permalink}.md`;
@@ -40,24 +43,28 @@ export default function DocItemContent(props: ComponentProps<typeof Content>) {
       <Head>
         <link rel="alternate" type="text/markdown" href={`${SITE}${md}`} />
       </Head>
-      <div className="pageActions">
-        <button type="button" onClick={copy} aria-live="polite">
-          {label}
-        </button>
-        <a href={`https://chatgpt.com/?q=${ask}`} target="_blank" rel="noopener noreferrer">
-          <span>
-            <Translate id="docs.openIn">Buka di</Translate>&nbsp;
-          </span>
-          ChatGPT
-        </a>
-        <a href={`https://claude.ai/new?q=${ask}`} target="_blank" rel="noopener noreferrer">
-          <span>
-            <Translate id="docs.openIn">Buka di</Translate>&nbsp;
-          </span>
-          Claude
-        </a>
+      {!landing && (
+        <div className="pageActions">
+          <button type="button" onClick={copy} aria-live="polite">
+            {label}
+          </button>
+          <a href={`https://chatgpt.com/?q=${ask}`} target="_blank" rel="noopener noreferrer">
+            <span>
+              <Translate id="docs.openIn">Buka di</Translate>&nbsp;
+            </span>
+            ChatGPT
+          </a>
+          <a href={`https://claude.ai/new?q=${ask}`} target="_blank" rel="noopener noreferrer">
+            <span>
+              <Translate id="docs.openIn">Buka di</Translate>&nbsp;
+            </span>
+            Claude
+          </a>
+        </div>
+      )}
+      <div className={landing ? 'landing' : undefined}>
+        <Content {...props} />
       </div>
-      <Content {...props} />
     </>
   );
 }

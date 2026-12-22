@@ -16,5 +16,17 @@
   },
   "docs.ask": {
     "message": "Read {url} and help me use it."
+  },
+  "docs.tab.overview": {
+    "message": "Overview"
+  },
+  "docs.tab.integration": {
+    "message": "Integration API"
+  },
+  "docs.tab.storefront": {
+    "message": "Storefront API"
+  },
+  "docs.tab.ai": {
+    "message": "AI assistant"
   }
 }

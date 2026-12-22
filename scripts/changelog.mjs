@@ -10,26 +10,26 @@ import {readSpec, specVersions} from './specs.mjs';
 
 export const PAGES = {
   id: {
-    path: 'docs/changelog.md',
+    path: 'docs/pos/storefront/changelog.md',
     title: 'Riwayat perubahan',
-    description: 'Yang berubah di tiap versi Storefront API.',
+    description: 'Yang berubah di tiap versi API Toko Online.',
     intro:
-      'Versi Storefront API adalah tanggal, dan versi lama tetap dilayani ([Versi](/guide/versions)). Isinya dalam bahasa Inggris, langsung dari spesifikasinya. API toko punya [versinya sendiri](/merchant/versi).',
+      'Versi API Toko Online adalah tanggal, dan versi lama tetap dilayani ([Versi](/pos/storefront/versions)). Isinya dalam bahasa Inggris, langsung dari spesifikasinya. API Integrasi punya [versinya sendiri](/pos/integration/versions).',
     latest: 'terbaru',
     first: 'Versi pertama: bentuk yang diterima permintaan tanpa `X-API-Version`.',
     same: 'Tidak ada perubahan bentuk.',
-    reference: (v) => `Referensi: [${v}](/api) (pilih versinya di sana)`,
+    reference: (v) => `Referensi: [${v}](/pos/storefront/api) (pilih versinya di sana)`,
   },
   en: {
-    path: 'i18n/en/docusaurus-plugin-content-docs/current/changelog.md',
+    path: 'i18n/en/docusaurus-plugin-content-docs/current/pos/storefront/changelog.md',
     title: 'Changelog',
     description: 'What each version of the Storefront API changed.',
     intro:
-      'A Storefront API version is a date, and older versions keep working ([Versions](/guide/versions)). The list comes straight from the specification. The Merchant API has [its own versions](/merchant/versi).',
+      'A Storefront API version is a date, and older versions keep working ([Versions](/pos/storefront/versions)). The list comes straight from the specification. The Integration API has [its own versions](/pos/integration/versions).',
     latest: 'latest',
     first: 'First version: the shape a request without `X-API-Version` gets.',
     same: 'The shape did not change.',
-    reference: (v) => `Reference: [${v}](/api) (pick the version there)`,
+    reference: (v) => `Reference: [${v}](/pos/storefront/api) (pick the version there)`,
   },
 };
 

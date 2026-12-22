@@ -70,7 +70,7 @@ const scalar = {
 
 const config: Config = {
   title: 'Sepetak Docs',
-  tagline: 'Hubungkan sistem dan toko online Anda sendiri ke Sepetak.',
+  tagline: 'Hubungkan program Anda ke Sepetak.',
   favicon: 'img/favicon.svg',
   future: {v4: true},
   // One name for both languages, or a reader who picks light gets dark again in
@@ -123,7 +123,7 @@ const config: Config = {
   ],
 
   plugins: [
-    // The API reference: every version's spec rendered by Scalar at /api,
+    // The API reference: every version's spec rendered by Scalar,
     // newest selected, the others in its document switcher. The documents
     // are the committed copies, inlined at build -- what was reviewed is
     // what is shown.
@@ -131,7 +131,7 @@ const config: Config = {
       '@scalar/docusaurus',
       {
         label: 'Storefront API reference',
-        route: '/api',
+        route: '/pos/storefront/api',
         showNavLink: false,
         cdn: SCALAR_CDN,
         configuration: {
@@ -155,21 +155,21 @@ const config: Config = {
         },
       },
     ],
-    // The merchant API: its own page, because the shop's host above is not
+    // The Integration API: its own page, because the shop's host above is not
     // where it lives. Nobody types a key into a page: the API refuses
     // browsers, and the test button is off.
     [
       '@scalar/docusaurus',
       {
-        id: 'merchant',
-        label: 'Merchant API reference',
-        route: '/merchant/api',
+        id: 'integration',
+        label: 'Integration API reference',
+        route: '/pos/integration/api',
         showNavLink: false,
         cdn: SCALAR_CDN,
         configuration: {
           ...scalar,
           content: readMerchantSpec(),
-          metaData: {title: 'Merchant API reference — Sepetak Docs'},
+          metaData: {title: 'Integration API reference — Sepetak Docs'},
         },
       },
     ],
@@ -185,13 +185,14 @@ const config: Config = {
 
   themeConfig: {
     colorMode: {defaultMode: 'dark'},
+    // Only the group being read stays open: the menu fits on one screen.
+    docs: {sidebar: {autoCollapseCategories: true}},
     navbar: {
       title: 'sepetak docs',
+      logo: {src: 'img/logo.svg', srcDark: 'img/logo-dark.svg', alt: '', width: 24, height: 24},
       items: [
-        {type: 'docSidebar', sidebarId: 'merchant', position: 'left', label: 'API toko'},
-        {type: 'docSidebar', sidebarId: 'storefront', position: 'left', label: 'Storefront'},
-        {type: 'docSidebar', sidebarId: 'mcp', position: 'left', label: 'Asisten AI'},
-        {to: '/konvensi', label: 'Konvensi', position: 'left'},
+        // One line per product. Its tabs are in src/theme/Navbar/Content.
+        {type: 'dropdown', label: 'Produk', position: 'left', items: [{to: '/pos', label: 'POS'}]},
         {type: 'localeDropdown', position: 'right'},
         {href: 'https://sepetak.com', label: 'sepetak.com', position: 'right'},
         {href: 'https://github.com/sepetakhq/docs', label: 'GitHub', position: 'right'},
@@ -205,8 +206,8 @@ const config: Config = {
           items: [
             {label: 'llms.txt', href: 'pathname:///llms.txt'},
             {label: 'llms-full.txt', href: 'pathname:///llms-full.txt'},
-            {label: 'openapi.json (storefront)', href: LIVE_SPEC_URL},
-            {label: 'openapi.json (API toko)', href: MERCHANT_SPEC_URL},
+            {label: 'openapi.json (API Toko Online)', href: LIVE_SPEC_URL},
+            {label: 'openapi.json (API Integrasi)', href: MERCHANT_SPEC_URL},
           ],
         },
         {
@@ -228,7 +229,10 @@ const config: Config = {
     },
     prism: {
       theme: prismThemes.github,
-      darkTheme: prismThemes.dracula,
+      darkTheme: {
+        ...prismThemes.dracula,
+        plain: {...prismThemes.dracula.plain, backgroundColor: '#12263a'},
+      },
       additionalLanguages: ['bash', 'json', 'php', 'python', 'csv'],
     },
   } satisfies Preset.ThemeConfig,

@@ -1,26 +1,148 @@
-/* Infima tokens. Primary is Sepetak's brick; everything else is the default
-   theme so the site reads as documentation first. */
-:root {
-  --ifm-color-primary: #c2451f;
-  --ifm-color-primary-dark: #af3e1c;
-  --ifm-color-primary-darker: #a53b1a;
-  --ifm-color-primary-darkest: #883016;
-  --ifm-color-primary-light: #d04d24;
-  --ifm-color-primary-lighter: #d3552e;
-  --ifm-color-primary-lightest: #db6d4c;
-  --ifm-code-font-size: 92%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('../fonts/jakarta-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/jetbrains-mono-latin.woff2') format('woff2');
 }
 
+/* Sepetak's own colours: brick for what can be tapped, navy for everything
+   else. Dark is that navy going down, not black. */
+:root {
+  --ifm-font-family-base: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ifm-font-family-monospace: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --ifm-heading-font-weight: 700;
+  --ifm-h1-font-size: 2.25rem;
+  --ifm-h2-font-size: 1.5rem;
+  --ifm-h3-font-size: 1.125rem;
+  --ifm-h4-font-size: 1rem;
+  --ifm-code-font-size: 88%;
+  --ifm-global-radius: 0.5rem;
+  --ifm-navbar-height: 3.75rem;
+  --ifm-navbar-shadow: none;
+
+  --ifm-color-primary: #b83f1a;
+  --ifm-color-primary-dark: #a63917;
+  --ifm-color-primary-darker: #9c3616;
+  --ifm-color-primary-darkest: #812c12;
+  --ifm-color-primary-light: #ca451d;
+  --ifm-color-primary-lighter: #d4491e;
+  --ifm-color-primary-lightest: #e1613a;
+  --ifm-font-color-base: #0d2236;
+  --ifm-heading-color: #0d2236;
+  --ifm-menu-color: #44586d;
+  --line: #dce5ee;
+  --panel: #f2f6fa;
+  --quiet: #526579;
+  --brick: #c2451f;
+  --ifm-toc-border-color: var(--line);
+  --ifm-table-border-color: var(--line);
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+}
 [data-theme='dark'] {
-  --ifm-color-primary: #e9b44c;
-  --ifm-color-primary-dark: #e6a92f;
-  --ifm-color-primary-darker: #e4a321;
-  --ifm-color-primary-darkest: #c58a19;
-  --ifm-color-primary-light: #ecbf69;
-  --ifm-color-primary-lighter: #eec477;
-  --ifm-color-primary-lightest: #f3d5a1;
+  --ifm-color-primary: #ff9a73;
+  --ifm-color-primary-dark: #ff8252;
+  --ifm-color-primary-darker: #ff7642;
+  --ifm-color-primary-darkest: #ff5110;
+  --ifm-color-primary-light: #ffb294;
+  --ifm-color-primary-lighter: #ffbea4;
+  --ifm-color-primary-lightest: #ffe2d7;
+  --ifm-background-color: #0b1a2a;
+  --ifm-background-surface-color: #0b1a2a;
+  --ifm-navbar-background-color: #0b1a2a;
+  --ifm-footer-background-color: #0b1a2a;
+  --ifm-dropdown-background-color: #12263a;
+  --ifm-font-color-base: #d5e1ec;
+  --ifm-heading-color: #ffffff;
+  --ifm-menu-color: #a9bccd;
+  --line: #21394f;
+  --panel: #12263a;
+  --quiet: #9db1c4;
+  --brick: #e4623a;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+.markdown h1,
+.markdown h2 {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* The bar: the site, then the product being read and its tabs. */
+:root:has(.productBar) {
+  --ifm-navbar-height: 6.5rem;
+}
+.navbar {
+  flex-wrap: wrap;
+  align-content: flex-start;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-bottom: 1px solid var(--line);
+}
+.navbar__inner,
+.navbar-sidebar__brand {
+  height: 3.75rem;
+}
+.navbar__title {
+  letter-spacing: -0.02em;
+}
+.productBar {
+  position: relative;
+  display: flex;
+  gap: 1.5rem;
+  width: calc(100% + 2 * var(--ifm-navbar-padding-horizontal));
+  height: calc(2.75rem - 1px);
+  margin: 0 calc(-1 * var(--ifm-navbar-padding-horizontal));
+  padding: 0 var(--ifm-navbar-padding-horizontal);
+  border-top: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+.productBar > * {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+.productBar b {
+  color: var(--ifm-heading-color);
+}
+.productBar a {
+  color: var(--ifm-menu-color);
+  border-bottom: 2px solid transparent;
+}
+.productBar a:hover {
+  color: var(--ifm-heading-color);
+  text-decoration: none;
+}
+.productBar a[aria-current] {
+  color: var(--ifm-heading-color);
+  font-weight: 600;
+  border-color: var(--brick);
+}
+
+/* The side menu: headings name the three kinds of page, and do not fold. */
+.menu {
+  font-size: 0.9rem;
+}
+.menuHeading {
+  margin-top: 1.25rem;
+}
+.menuHeading > .menu__list-item-collapsible > .menu__link {
+  color: var(--ifm-heading-color);
+  font-weight: 700;
+}
+.menuHeading > .menu__list-item-collapsible:hover,
+.menuHeading > .menu__list-item-collapsible > .menu__link:hover {
+  background: none;
+}
+.menuHeading > .menu__list {
+  padding-left: 0;
 }
 
 .copyPrompt {
@@ -48,25 +170,168 @@
   }
 }
 
-/* The three doors on the home page. */
+/* A card is a link with a sentence: the whole box can be tapped. */
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
   gap: 1rem;
-  margin-bottom: 1.5rem;
+  margin: 1.5rem 0 2rem;
+}
+.cards.small {
+  grid-template-columns: repeat(auto-fill, minmax(max(14.5rem, 30%), 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 2rem;
 }
 .pick {
-  padding: 1.25rem;
-  border: 1px solid var(--ifm-color-emphasis-300);
-  border-top: 4px solid var(--ifm-color-primary);
-  border-radius: var(--ifm-global-radius);
+  position: relative;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--panel);
 }
-.pick h2 {
+.small .pick {
+  padding: 0.875rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--quiet);
+}
+.pick:hover {
+  border-color: var(--ifm-color-primary);
+}
+.pick:focus-within {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+.pick :is(h3, h4) {
+  margin: 0 0 0.25rem;
+}
+.pick :is(h3, h4) a:not(.hash-link) {
+  color: var(--ifm-heading-color);
+  text-decoration: none;
+}
+.pick :is(h3, h4) a:not(.hash-link)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.pick .hash-link {
+  display: none;
+}
+.small .pick :is(h3, h4) {
+  font-size: 0.95rem;
+}
+.cards:not(.small) .pick h3 {
+  margin: 1rem 0 0.5rem;
   font-size: 1.25rem;
-  margin: 0 0 0.5rem;
+}
+.pick ul {
+  padding-left: 1.1rem;
+  color: var(--quiet);
+  font-size: 0.9rem;
 }
 .pick > :last-child {
   margin-bottom: 0;
+}
+
+/* A first page has nothing above it to go back to. */
+.theme-doc-breadcrumbs:not(:has(li:nth-child(3))) {
+  display: none;
+}
+
+/* The mark, lit differently for each product and API. */
+.petak {
+  display: block;
+  fill: var(--ifm-heading-color);
+}
+.petak .lit {
+  fill: var(--brick);
+}
+.pick .petak rect:not(.lit),
+.product .petak rect:not(.lit) {
+  opacity: 0.22;
+}
+
+/* The home page and a product's first page have no side menu to sit beside. */
+.landing {
+  padding-top: 1.5rem;
+}
+
+/* The home page: one wide row per product, its doors on the right. */
+.product {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  margin: 2rem 0 3rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--panel);
+}
+.productName {
+  padding: 2rem;
+}
+.productName h2 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 2rem;
+}
+.productName h2 a:not(.hash-link) {
+  color: var(--ifm-heading-color);
+}
+.productName p {
+  margin: 0;
+  color: var(--quiet);
+}
+.doors {
+  border-left: 1px solid var(--line);
+}
+.doors ul {
+  display: grid;
+  grid-auto-rows: 1fr;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.doors li {
+  position: relative;
+  align-content: center;
+  margin: 0;
+  padding: 1.1rem 1.5rem;
+  color: var(--quiet);
+}
+.doors li + li {
+  border-top: 1px solid var(--line);
+}
+.doors a {
+  font-weight: 700;
+}
+/* The line break is for the Markdown copy; here the name is a line of its own. */
+.doors a {
+  display: block;
+}
+.doors br {
+  display: none;
+}
+.doors a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.doors li:hover a {
+  text-decoration: underline;
+}
+@media (max-width: 996px) {
+  .product {
+    grid-template-columns: 1fr;
+  }
+  .productName {
+    padding: 1.5rem;
+  }
+  .doors {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .productBar {
+    gap: 1.25rem;
+  }
 }
 
 .pageActions {
@@ -142,4 +407,13 @@
   .navbar__items--right > .dropdown > .navbar__link::after {
     display: none;
   }
+}
+
+.footer--dark {
+  --ifm-footer-background-color: #0d2236;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+[data-theme='dark'] .footer--dark {
+  --ifm-footer-background-color: #0b1a2a;
 }

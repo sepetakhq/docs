@@ -1,65 +1,45 @@
 ---
 title: Sepetak Docs
-description: Three ways to connect a program to a Sepetak shop. Start here to choose the right one.
+description: Guides and APIs to connect your program to Sepetak. Choose the product, then the job.
 slug: /
 sidebar_position: 1
 hide_table_of_contents: true
 ---
 
+import Petak from '@site/src/components/Petak';
+
 # Connect your program to Sepetak
 
-There are three ways in. Choose by what you want to build.
+Choose the product first. Inside are its guides, sample programs and reference.
 
-<div className="cards">
-<div className="pick">
+<div className="product">
+<div className="productName">
 
-## [Merchant API](/merchant)
+<Petak lit="4" />
 
-Connect an ERP, accounting, a warehouse or an order bot to a shop.
+## [POS](/pos)
 
-- From server to server
-- A `sak_…` key from the shop owner
-- From the Mula plan
-
-[First call →](/merchant/mulai)
+Till, online store, stock and reports, for one shop or many outlets.
 
 </div>
-<div className="pick">
+<div className="doors">
 
-## [Storefront API](/storefront)
-
-Build your own shopping site for buyers, from the catalogue to checkout.
-
-- From a server or a web page
-- No key
-- All plans
-
-[Quickstart →](/guide/quickstart)
-
-</div>
-<div className="pick">
-
-## [AI assistant (MCP)](/mcp)
-
-Ask questions or give a shop instructions through Claude, ChatGPT or another assistant.
-
-- Sign in with a Sepetak account, or use an `spk_…` key
-- No program to write
-- All plans
-
-[Connect an assistant →](/mcp)
+- [Integration API](/pos/integration)\
+  Connect accounting, ERP, GoFood or a bot
+- [Storefront API](/pos/storefront)\
+  Build your own shopping site
+- [AI assistant](/pos/ai)\
+  Run the shop from Claude or ChatGPT
 
 </div>
 </div>
-
-A key for one does not work for another. Using more than one? Read [Conventions](/konvensi) first: each one writes quantities differently.
 
 ## Building with AI?
 
-Give your coding assistant this address. It lists all the pages, the rules it must follow, and the specs:
+Give your coding assistant this address. It has every page, the rules it must follow, and the specifications:
 
 ```text
 https://docs.sepetak.com/en/llms.txt
 ```
 
-Every guide page is also available as Markdown: add `.md` to the end of its address, or tap **Copy page**. Ready-made prompts are on the first page of each API.
+Every guide page also exists as Markdown: add `.md` to its address, or tap **Copy page** at its top.

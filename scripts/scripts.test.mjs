@@ -78,8 +78,8 @@ test('changelog renders newest first, marks current and baseline, links each ref
   const md = render(['2026-09-09', '2026-09-05'], read);
   assert.match(md, /## 2026-09-09 \(terbaru\)\n\n- checkout draft requires a buyer phone/);
   assert.match(md, /## 2026-09-05\n\n- Versi pertama/);
-  assert.match(md, /\[2026-09-09\]\(\/api\)/);
-  assert.match(md, /\[2026-09-05\]\(\/api\)/);
+  assert.match(md, /\[2026-09-09\]\(\/pos\/storefront\/api\)/);
+  assert.match(md, /\[2026-09-05\]\(\/pos\/storefront\/api\)/);
   assert.match(md, /GENERATED/);
 });
 
@@ -106,26 +106,29 @@ test('no line of code differs between a page and its mirror', () => {
     seen += blocks(src).length;
   }
   assert.ok(seen > 25);
-  assert.match(toPlainMarkdown(page('merchant/webhook')), /^import \{createServer\} from 'node:http';$/m);
+  assert.match(
+    toPlainMarkdown(page('pos/integration/webhooks')),
+    /^import \{createServer\} from 'node:http';$/m,
+  );
 });
 
 test('toPlainMarkdown points site links at the Markdown mirrors', () => {
   const md = toPlainMarkdown(
-    '[A](/guide/access) [R](/api) [H](/) [S](/guide/limits#codes) [L](pathname:///llms.txt) [X](https://x.test/a)\n',
+    '[A](/pos/storefront/access) [R](/pos/storefront/api) [H](/) [S](/pos/storefront/limits#codes) [L](pathname:///llms.txt) [X](https://x.test/a)\n',
   );
   assert.equal(
     md,
-    '[A](https://docs.sepetak.com/guide/access.md) [R](https://docs.sepetak.com/api/reference.md) ' +
-      '[H](https://docs.sepetak.com/index.md) [S](https://docs.sepetak.com/guide/limits.md#codes) ' +
+    '[A](https://docs.sepetak.com/pos/storefront/access.md) [R](https://docs.sepetak.com/pos/storefront/api/reference.md) ' +
+      '[H](https://docs.sepetak.com/index.md) [S](https://docs.sepetak.com/pos/storefront/limits.md#codes) ' +
       '[L](https://docs.sepetak.com/llms.txt) [X](https://x.test/a)\n',
   );
 });
 
 test('an English page links to English mirrors, and to the one reference', () => {
   assert.equal(
-    toPlainMarkdown('[A](/guide/access#x) [H](/) [R](/merchant/api)\n', '/en'),
-    '[A](https://docs.sepetak.com/en/guide/access.md#x) [H](https://docs.sepetak.com/en/index.md) ' +
-      '[R](https://docs.sepetak.com/merchant/api/reference.md)\n',
+    toPlainMarkdown('[A](/pos/storefront/access#x) [H](/) [R](/pos/integration/api)\n', '/en'),
+    '[A](https://docs.sepetak.com/en/pos/storefront/access.md#x) [H](https://docs.sepetak.com/en/index.md) ' +
+      '[R](https://docs.sepetak.com/pos/integration/api/reference.md)\n',
   );
 });
 
@@ -218,23 +221,23 @@ test('reference names refs, nulls, parameters, any 2xx and the error codes', () 
 test('llms index keeps the three APIs apart, each with its rules', () => {
   const routes = [
     {permalink: '/', title: 'Home', description: 'Start here.'},
-    {permalink: '/storefront', title: 'Storefront', description: ''},
-    {permalink: '/guide/access', title: 'Access', description: 'No key.'},
-    {permalink: '/merchant', title: 'API toko', description: ''},
-    {permalink: '/merchant/kunci', title: 'Buat kunci', description: ''},
-    {permalink: '/mcp', title: 'MCP', description: ''},
-    {permalink: '/mcp/alat', title: 'Alat', description: ''},
-    {permalink: '/konvensi', title: 'Konvensi', description: ''},
+    {permalink: '/pos/storefront', title: 'API Toko Online', description: ''},
+    {permalink: '/pos/storefront/access', title: 'Access', description: 'No key.'},
+    {permalink: '/pos/integration', title: 'API Integrasi', description: ''},
+    {permalink: '/pos/integration/create-key', title: 'Buat kunci', description: ''},
+    {permalink: '/pos/ai', title: 'MCP', description: ''},
+    {permalink: '/pos/ai/tools', title: 'Alat', description: ''},
+    {permalink: '/pos/conventions', title: 'Konvensi', description: ''},
   ].map(({permalink: path, ...r}) => ({...r, path, md: `${path === '/' ? '/index' : path}.md`}));
   assert.match(llmsIndex(routes, '2026-09-09'), /in English: https:\/\/docs\.sepetak\.com\/en\/llms\.txt/);
-  assert.match(llmsIndex(routes, '2026-09-09', 'en'), /sepetak\.com\/en\/merchant\/llms-full\.txt/);
+  assert.match(llmsIndex(routes, '2026-09-09', 'en'), /sepetak\.com\/en\/pos\/integration\/llms-full\.txt/);
   const [, merchant, storefront, mcp, other] = llmsIndex(routes, '2026-09-09').split('\n## ');
-  assert.match(merchant, /\(https:\/\/docs\.sepetak\.com\/merchant\.md\)\n- \[Buat kunci\]/);
+  assert.match(merchant, /\(https:\/\/docs\.sepetak\.com\/pos\/integration\.md\)\n- \[Buat kunci\]/);
   assert.match(merchant, /environment variable/);
   assert.match(merchant, /api\.sepetak\.com\/merchant\/v1\/openapi\.json/);
   assert.match(storefront, /X-API-Version: 2026-09-09/);
   assert.match(storefront, /storefront\.md\)\n- \[Access\][^\n]*: No key\./);
-  assert.match(mcp, /mcp\.md\)\n- \[Alat\]/);
+  assert.match(mcp, /pos\/ai\.md\)\n- \[Alat\]/);
   assert.match(other, /^Other\n\n- \[Home\][^\n]*: Start here\.\n- \[Konvensi\]/);
 });
 
@@ -250,7 +253,9 @@ test('the merchant spec is fetched when live, and the committed copy stands unti
 
 // --- the guides against the specs -------------------------------------------
 
-const merchantPages = readdirSync(new URL('../docs/merchant/', import.meta.url)).map((f) => f.slice(0, -3));
+const merchantPages = readdirSync(new URL('../docs/pos/integration/', import.meta.url)).map((f) =>
+  f.slice(0, -3),
+);
 
 const errorsOf = (spec) =>
   new Set(
@@ -265,7 +270,7 @@ const codesIn = (md) => new Set([...md.matchAll(/`([45]\d\d [a-z_]+)`/g)].map((m
 
 test('paths and fields of the merchant guide are in the spec', () => {
   const spec = readMerchantSpec();
-  const text = merchantPages.map((p) => page(`merchant/${p}`)).join('\n');
+  const text = merchantPages.map((p) => page(`pos/integration/${p}`)).join('\n');
   // Code writes the shop and IDs as variables; the pages write {shop}.
   const coded = text
     .replace(/\$\{?SEPETAK_SHOP\}?/g, '{shop}')
@@ -303,7 +308,7 @@ test('paths and fields of the merchant guide are in the spec', () => {
 });
 
 test('every operation is named in a guide', () => {
-  const text = merchantPages.map((p) => page(`merchant/${p}`)).join('\n');
+  const text = merchantPages.map((p) => page(`pos/integration/${p}`)).join('\n');
   const missing = Object.entries(readMerchantSpec().paths).flatMap(([path, item]) =>
     Object.keys(item)
       .map((method) => `\`${method.toUpperCase()} ${path}\``)
@@ -312,11 +317,11 @@ test('every operation is named in a guide', () => {
   assert.deepEqual(missing, []);
 });
 
-test('kesalahan lists exactly the codes of the merchant spec', () => {
+test('the errors page lists exactly the codes of the merchant spec', () => {
   const spec = readMerchantSpec();
-  assert.deepEqual([...codesIn(page('merchant/kesalahan'))].sort(), [...errorsOf(spec)].sort());
+  assert.deepEqual([...codesIn(page('pos/integration/errors'))].sort(), [...errorsOf(spec)].sort());
   for (const p of merchantPages)
-    for (const c of codesIn(page(`merchant/${p}`))) assert.ok(errorsOf(spec).has(c), `${p}: ${c}`);
+    for (const c of codesIn(page(`pos/integration/${p}`))) assert.ok(errorsOf(spec).has(c), `${p}: ${c}`);
 });
 
 test('every operation says what it does, its errors and an example', () => {
@@ -356,7 +361,7 @@ test('every MCP tool of the code is on the tools page, and no other', {skip: !ba
   // Opening the photo box changes nothing, but it is offered only with write access.
   kinds.set('open_photo_box', 'photo');
   const listed = new Map();
-  for (const row of page('mcp/alat').matchAll(/^\| (`.*?) +\| .* \| ([^|]+?) +\|$/gm))
+  for (const row of page('pos/ai/tools').matchAll(/^\| (`.*?) +\| .* \| ([^|]+?) +\|$/gm))
     for (const [, tool] of row[1].matchAll(/`([a-z_]+)`/g)) listed.set(tool, row[2]);
   assert.deepEqual([...listed].sort(), [...kinds].map(([tool, kind]) => [tool, label[kind]]).sort());
 });
@@ -368,22 +373,34 @@ test('an address that was ever public still opens', () => {
       .split('\n')
       .map((l) => l.split(' ')),
   );
-  const opens = (path) =>
-    ['.md', '/index.md'].some((end) => existsSync(new URL(`../docs${path}${end}`, import.meta.url)));
+  // Cloudflare's rule: the first line that matches, `*` for the rest.
+  const follow = (path) => {
+    for (const [from, to] of redirects)
+      if (from === path || (from.endsWith('*') && path.startsWith(from.slice(0, -1))))
+        return to.replace(':splat', path.slice(from.length - 1));
+    return path;
+  };
+  const opens = (path) => {
+    const route = path.replace(/\/reference\.md$|\.md$/, '');
+    return (
+      /^\/pos\/(integration|storefront)\/api$/.test(route) ||
+      ['.md', '/index.md'].some((end) => existsSync(new URL(`../docs${route}${end}`, import.meta.url)))
+    );
+  };
   const old = ['access', 'quickstart', 'checkout', 'payments', 'errors', 'limits', 'versions', 'mcp'];
-  for (const path of ['/index', '/changelog', ...old.map((p) => `/guide/${p}`)])
-    assert.ok(opens(redirects.get(path) ?? path), path);
-  for (const [from, to] of redirects) {
-    assert.ok(!opens(from), `${from} is a page; the redirect hides it`);
-    assert.equal(redirects.get(`${from}.md`.replace('.md.md', '.md')), `${to}.md`.replace('.md.md', '.md'));
+  for (const path of ['/index', '/changelog', '/api', '/merchant', ...old.map((p) => `/guide/${p}`)]) {
+    assert.ok(opens(follow(path)), path);
+    if (path !== '/index') assert.equal(follow(`${path}.md`), `${follow(path)}.md`);
   }
+  assert.ok(opens(follow('/api/reference.md')));
+  for (const [from] of redirects) assert.ok(!opens(from), `${from} is a page; the redirect hides it`);
 });
 
-test('kesalahan lists every code a line can be refused with', () => {
+test('the errors page lists every code a line can be refused with', () => {
   const doc = JSON.stringify(readMerchantSpec()).match(/`invalid_lines`: ([^"]*?)More may be added/)[1];
   const codes = [...doc.matchAll(/`([a-z]+_[a-z_]+)`(?= \(|,)/g)].map((m) => m[1]);
   assert.ok(codes.length >= 9);
-  for (const c of codes) assert.match(page('merchant/kesalahan'), new RegExp('`' + c + '`'));
+  for (const c of codes) assert.match(page('pos/integration/errors'), new RegExp('`' + c + '`'));
 });
 
 // --- the webhook receivers --------------------------------------------------
@@ -392,7 +409,7 @@ const VECTOR = {
   secret: 'whsec_AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=',
   id: 'msg_5b0c6c1e-8f0b-4f0e-a7b1-0a2f6a0f9a11',
   at: 1797754531,
-  body: page('merchant/webhook').match(/^\{"type":"orders\.changed".*$/m)[0],
+  body: page('pos/integration/webhooks').match(/^\{"type":"orders\.changed".*$/m)[0],
   signature: 'v1,NHgLpNzY9fO06eSwJu++jItq2Dl6i21yC00vpFVG0/M=',
 };
 const sign = (id, at, body, secret = VECTOR.secret) =>
@@ -404,7 +421,7 @@ const sign = (id, at, body, secret = VECTOR.secret) =>
 test('the published test vector is right, and on the page', () => {
   assert.equal(sign(VECTOR.id, VECTOR.at, VECTOR.body), VECTOR.signature);
   for (const v of [VECTOR.secret, VECTOR.id, String(VECTOR.at), VECTOR.signature])
-    assert.ok(page('merchant/webhook').includes(v));
+    assert.ok(page('pos/integration/webhooks').includes(v));
 });
 
 const hasPHP = spawnSync('php', ['-v']).status === 0;
@@ -570,7 +587,7 @@ for (const f of list(DOCS.en).filter((n) => existsSync(join(DOCS.id, n)))) {
 
 test('the storefront errors page lists every code of the current spec, and no other', () => {
   const spec = errorsOf(readSpec(specVersions()[0]));
-  const listed = codesIn(page('guide/errors'));
+  const listed = codesIn(page('pos/storefront/errors'));
   assert.deepEqual(
     [...spec].filter((c) => !listed.has(c)),
     [],
@@ -642,240 +659,265 @@ test('the samples are whole programs and call the live address', () => {
 const http = 'internal/httpapi/';
 const LIMITS = [
   [
-    'merchant/batas',
+    'pos/integration/limits',
     /Nilai di dalam satu permintaan +\| +5\.000 /,
     http + 'merchant.go',
     /merchantMaxValues = 5000\n/,
   ],
   [
-    'merchant/batas',
+    'pos/integration/limits',
     /Baris per panggilan stok atau harga +\| +100 /,
     http + 'merchant_stock_writes.go',
     /merchantStockLines = 100\n/,
   ],
   [
-    'merchant/batas',
+    'pos/integration/limits',
     /Baris per panggilan stok atau harga +\| +100 /,
     http + 'merchant_catalog_writes.go',
     /merchantMaxLines = 100\n/,
   ],
   [
-    'merchant/batas',
+    'pos/integration/limits',
     /Umur `counted_at` +\| +24 jam/,
     http + 'merchant_stock_writes.go',
     /countMaxAge += 24 \* time\.Hour/,
   ],
-  ['merchant/batas', /Ukuran foto +\| +10 MB/, 'internal/media/image.go', /MaxEncodedBytes = 10 << 20/],
   [
-    'merchant/batas',
+    'pos/integration/limits',
+    /Ukuran foto +\| +10 MB/,
+    'internal/media/image.go',
+    /MaxEncodedBytes = 10 << 20/,
+  ],
+  [
+    'pos/integration/limits',
     /Baris per pesanan +\| +50 /,
     http + 'merchant_order_create.go',
     /maxOutsideLines += 50\n/,
   ],
   [
-    'merchant/batas',
+    'pos/integration/limits',
     /belum dibayar +\| +200 per toko/,
     http + 'merchant_order_create.go',
     /maxOpenOutside += 200 /,
   ],
   [
-    'merchant/batas',
+    'pos/integration/limits',
     /Pesanan baru +\| +300 per jam per outlet/,
     http + 'merchant_order_create.go',
     /maxOutsidePerHour = 300\n/,
   ],
   [
-    'merchant/batas',
+    'pos/integration/limits',
     /Email koreksi resi +\| +3 per pesanan/,
     http + 'merchant_order_writes.go',
     /maxCorrectionMails = 3\n/,
   ],
-  ['merchant/batas', /Alamat per toko +\| +3 /, 'internal/webhook/webhook.go', /MaxPerShop = 3\n/],
+  ['pos/integration/limits', /Alamat per toko +\| +3 /, 'internal/webhook/webhook.go', /MaxPerShop = 3\n/],
   [
-    'merchant/batas',
+    'pos/integration/limits',
     /Waktu menjawab +\| +10 detik/,
     'internal/webhook/send.go',
     /sendTimeout = 10 \* time\.Second/,
   ],
-  ['merchant/batas', /ID per kabar +\| +100 /, 'internal/webhook/send.go', /batch = 100\n/],
-  ['merchant/batas', /paling sedikit 5 detik/, 'internal/webhook/send.go', /gap = 5 \* time\.Second/],
+  ['pos/integration/limits', /ID per kabar +\| +100 /, 'internal/webhook/send.go', /batch = 100\n/],
+  ['pos/integration/limits', /paling sedikit 5 detik/, 'internal/webhook/send.go', /gap = 5 \* time\.Second/],
   [
-    'merchant/webhook',
+    'pos/integration/webhooks',
     /Gagal 24 jam: [^.]+\. Gagal 72 jam/,
     'internal/webhook/send.go',
     /warnAfter += 24 \* time\.Hour\n\s+pauseAfter = 72 \* time\.Hour/,
   ],
   [
-    'merchant/batas',
+    'pos/integration/limits',
     /Mula +\| +120 \|\n\| Tumbuh +\| +240 \|\n\| Skala +\| +600 \|/,
     'migrations/*_integration_keys.sql',
     /WHEN 'mula' THEN 120 WHEN 'tumbuh' THEN 240 ELSE 600/,
   ],
   [
-    'merchant/batas',
+    'pos/integration/limits',
     /`GET \/key` punya batas sendiri, 30 per menit/,
     http + 'merchant_access.go',
     /merchantKeyPerMinute = 30\n/,
   ],
   [
-    'merchant/batas',
+    'pos/integration/limits',
     /Permintaan bersamaan per akun pemilik +\| +2 \|/,
     http + 'merchant_access.go',
     /merchantSlotsPerOwner = 2\n/,
   ],
   [
-    'merchant/batas',
+    'pos/integration/limits',
     /Waktu per permintaan +\| +20 detik/,
     http + 'merchant_access.go',
     /merchantTimeout = 20 \* time\.Second/,
   ],
   [
-    'merchant/batas',
+    'pos/integration/limits',
     /Kunci salah dari satu alamat IP +\| +300 berbeda/,
     http + 'merchant_access.go',
     /merchantBadKeys = 300\n/,
   ],
-  ['merchant/batas', /Ukuran permintaan +\| +1 MB/, http + 'router.go', /BodyLimit: +1 \* 1024 \* 1024/],
   [
-    'merchant/batas',
+    'pos/integration/limits',
+    /Ukuran permintaan +\| +1 MB/,
+    http + 'router.go',
+    /BodyLimit: +1 \* 1024 \* 1024/,
+  ],
+  [
+    'pos/integration/limits',
     /Rentang satu laporan +\| +366 hari/,
     http + 'admin_reports.go',
     /maxSummaryDays = 366\n/,
   ],
-  ['merchant/laporan', /paling banyak 366 hari/, http + 'admin_reports.go', /maxSummaryDays = 366\n/],
+  ['pos/integration/reports', /paling banyak 366 hari/, http + 'admin_reports.go', /maxSummaryDays = 366\n/],
   [
-    'merchant/batas',
+    'pos/integration/limits',
     /Kunci aktif per akun +\| +20 \|/,
     'internal/adminauth/token.go',
     /MaxTokensPerUser = 20\n/,
   ],
-  ['merchant/batas', /Toko per kunci +\| +100 \|/, 'internal/adminauth/token.go', /MaxShopsPerToken = 100\n/],
-  ['merchant/batas', /absensi dan jadwal +\| +31 hari/, http + 'merchant_staff.go', /maxCrewDays = 31\n/],
-  ['merchant/absensi', /paling banyak 31 hari/, http + 'merchant_staff.go', /maxCrewDays = 31\n/],
   [
-    'merchant/batas',
+    'pos/integration/limits',
+    /Toko per kunci +\| +100 \|/,
+    'internal/adminauth/token.go',
+    /MaxShopsPerToken = 100\n/,
+  ],
+  [
+    'pos/integration/limits',
+    /absensi dan jadwal +\| +31 hari/,
+    http + 'merchant_staff.go',
+    /maxCrewDays = 31\n/,
+  ],
+  ['pos/integration/attendance', /paling banyak 31 hari/, http + 'merchant_staff.go', /maxCrewDays = 31\n/],
+  [
+    'pos/integration/limits',
     /Baris absensi atau jadwal per panggilan +\| +10\.000 /,
     http + 'merchant_staff.go',
     /maxCrewRows = 10_000\n/,
   ],
   [
-    'merchant/batas',
+    'pos/integration/limits',
     /Baris laporan produk dan koreksi +\| +5\.000 /,
     http + 'merchant_reports.go',
     /merchantReportRows = 5000\n/,
   ],
   [
-    'merchant/batas',
+    'pos/integration/limits',
     /Promosi dan voucher yang belum diarsipkan +\| +200 per toko/,
     http + 'merchant_promotions.go',
     /maxAPIPromotions = 200\n/,
   ],
   [
-    'merchant/promo',
+    'pos/integration/promotions',
     /Paling banyak 200 promosi/,
     http + 'merchant_promotions.go',
     /maxAPIPromotions = 200\n/,
   ],
   [
-    'merchant/batas',
+    'pos/integration/limits',
     /`holiday` +\| 120 kali per jam/,
     http + 'merchant_settings.go',
     /merchantHolidaysPerHour = 120\n/,
   ],
   [
-    'merchant/batas',
+    'pos/integration/limits',
     /Kode voucher yang salah +\| +500 per jam/,
     http + 'checkout.go',
     /voucherTriesPerTenant = 500\n/,
   ],
   [
-    'merchant/batas',
+    'pos/integration/limits',
     /`reservations_hour` +\| 300 reservasi/,
     http + 'merchant_order_create.go',
     /maxOutsidePerHour += 300\n/,
   ],
   [
-    'merchant/batas',
+    'pos/integration/limits',
     /Foto dari link +\| +120 per jam/,
     http + 'merchant_photos.go',
     /merchantFetchesPerHour = 120\n/,
   ],
   [
-    'merchant/kunci',
+    'pos/integration/create-key',
     /7 hari sebelum berakhir/,
     'internal/dispatch/keys.go',
     /keyWarning = 7 \* 24 \* time\.Hour/,
   ],
   [
-    'guide/limits',
+    'pos/storefront/limits',
     /`POST \/checkout\/draft` +\| 120 per jam di tiap toko/,
     http + 'checkout.go',
     /draftsPerIPPerHour = 120\n/,
   ],
   [
-    'guide/limits',
+    'pos/storefront/limits',
     /Kode voucher yang salah +\| 30 per jam/,
     http + 'checkout.go',
     /voucherMissesPerIP = 30\n/,
   ],
-  ['guide/limits', /paling banyak 200 baris berbeda/, http + 'checkout.go', /maxCartLines += 200\n/],
+  ['pos/storefront/limits', /paling banyak 200 baris berbeda/, http + 'checkout.go', /maxCartLines += 200\n/],
   [
-    'guide/limits',
+    'pos/storefront/limits',
     /berlaku lima menit dan bisa dicoba lima kali/,
     'internal/otp/otp.go',
     /TTL: +5 \* time\.Minute,\n\s+MaxAttempts: 5,/,
   ],
   [
-    'guide/limits',
+    'pos/storefront/limits',
     /lima kode per jam dan sepuluh per hari/,
     'internal/otp/otp.go',
     /PerContactHour: 5,\n\s+PerContactDay: +10,/,
   ],
   [
-    'guide/limits',
+    'pos/storefront/limits',
     /60 per jam di semua toko, dan 10 per hari ke satu kontak/,
     'internal/otp/otp.go',
     /PerIPHour: +60,/,
   ],
   // One address may take half of a shop's day.
   [
-    'guide/limits',
+    'pos/storefront/limits',
     /250 per hari untuk checkout dan 100 per hari untuk mencari pesanan/,
     'internal/otp/otp.go',
     /PerTenantDay: 500,[^}]*LookupPerTenantDay: 200,/,
   ],
   [
-    'guide/limits',
+    'pos/storefront/limits',
     /250 per hari untuk checkout dan 100 per hari untuk mencari pesanan/,
     'internal/otp/service.go',
     /Max: shop\.Max \/ 2/,
   ],
   [
-    'guide/limits',
+    'pos/storefront/limits',
     /`POST \/shipping\/destinations` +\| 600 per jam/,
     http + 'shipping.go',
     /destinationSearchPerIPPerHour = 600\n/,
   ],
   [
-    'guide/limits',
+    'pos/storefront/limits',
     /`POST \/shipping\/destinations\/resolve` +\| 20 per jam/,
     http + 'shipping_resolve.go',
     /destinationResolvePerIPPerHour = 20\n/,
   ],
   [
-    'guide/limits',
+    'pos/storefront/limits',
     /`POST \/shipping\/rates` +\| 600 per jam\. Tujuan atau berat baru: 60 per jam, dan di tiap toko 30 per hari atau sepersepuluh/,
     http + 'shipping.go',
     /rateCallsPerIPPerHour = 600\n[\s\S]*ratesPerIPPerHour = 60\n[\s\S]*shopRatesPerIPPerDay = 30\n[\s\S]*\*month\/10/,
   ],
-  ['guide/limits', /`GET \/map\/place` +\| 30 per menit/, http + 'router.go', /"mapplace", 30, time\.Minute/],
   [
-    'guide/limits',
+    'pos/storefront/limits',
+    /`GET \/map\/place` +\| 30 per menit/,
+    http + 'router.go',
+    /"mapplace", 30, time\.Minute/,
+  ],
+  [
+    'pos/storefront/limits',
     /\| Masing-masing 150 per jam, dan 5 per jam/,
     http + 'router.go',
     /"payretry", 150, time\.Hour[\s\S]*"payclaim", 150, time\.Hour/,
   ],
-  ['guide/limits', /satu halaman produk paling banyak 60/, http + 'catalog.go', /= 60\n/],
+  ['pos/storefront/limits', /satu halaman produk paling banyak 60/, http + 'catalog.go', /= 60\n/],
 ];
 
 // A migration is named without its number, which changes when main moves.
@@ -900,7 +942,7 @@ test("the limits are the code's", () => {
   // The page sizes are in the spec itself.
   const max = (list) =>
     readMerchantSpec().paths[`/shops/{shop}/${list}`].get.parameters.find((q) => q.name === 'limit').schema;
-  assert.match(page('merchant/batas'), /halaman, pergerakan stok +\| +100, paling banyak 500 /);
+  assert.match(page('pos/integration/limits'), /halaman, pergerakan stok +\| +100, paling banyak 500 /);
   assert.equal(max('stock/movements').maximum, 500);
   const {ProductCreate: made, ImageAdd: image} = readMerchantSpec().components.schemas;
   for (const [label, most] of [
@@ -910,7 +952,7 @@ test("the limits are the code's", () => {
     ['Keterangan foto \\(`alt`\\)', image.properties.alt.maxLength],
   ]) {
     assert.match(
-      page('merchant/batas'),
+      page('pos/integration/limits'),
       new RegExp(`${label} +\\| +${most.toLocaleString('id-ID')} karakter`),
     );
   }
@@ -925,9 +967,9 @@ test("the limits are the code's", () => {
     'balance/entries',
   ])
     assert.equal(max(list).maximum, 200, list);
-  assert.match(page('merchant/batas'), /halaman, daftar lain +\| +100, paling banyak 200 /);
-  assert.match(page('merchant/batas'), /halaman, pesanan +\| +100, paling banyak 200 /);
-  assert.match(page('merchant/batas'), /halaman, produk dan stok +\| +100, paling banyak 100 /);
+  assert.match(page('pos/integration/limits'), /halaman, daftar lain +\| +100, paling banyak 200 /);
+  assert.match(page('pos/integration/limits'), /halaman, pesanan +\| +100, paling banyak 200 /);
+  assert.match(page('pos/integration/limits'), /halaman, produk dan stok +\| +100, paling banyak 100 /);
   assert.deepEqual(
     ['orders', 'products', 'stock'].map((l) => [max(l).default, max(l).maximum]),
     [
