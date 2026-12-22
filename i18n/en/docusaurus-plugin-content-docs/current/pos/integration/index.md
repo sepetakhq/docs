@@ -13,7 +13,7 @@ Connect accounting, an ERP, a warehouse, payroll software or an order bot to a s
 
 - **Address:** `https://api.sepetak.com/merchant/v1`
 - **Key:** `sak_…`, created by the [shop owner](/pos/integration/create-key)
-- **Plan:** from Mula. Want to try it first? There are [30 free days for developers](/pos/integration/testing)
+- **Plan:** paid, [from Mula](https://sepetak.com/harga)
 - **Specification:** [`openapi.json`](https://api.sepetak.com/merchant/v1/openapi.json) (OpenAPI 3.1), opens without a key
 
 ## Start

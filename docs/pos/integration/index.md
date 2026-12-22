@@ -13,7 +13,7 @@ Hubungkan akuntansi, ERP, gudang, software gaji, atau bot pesanan ke toko. Serve
 
 - **Alamat:** `https://api.sepetak.com/merchant/v1`
 - **Kunci:** `sak_…`, dibuat [pemilik toko](/pos/integration/create-key)
-- **Paket:** mulai Mula. Mau mencoba dulu? Ada [30 hari gratis untuk pengembang](/pos/integration/testing)
+- **Paket:** berbayar, [mulai Mula](https://sepetak.com/harga)
 - **Spesifikasi:** [`openapi.json`](https://api.sepetak.com/merchant/v1/openapi.json) (OpenAPI 3.1), bisa dibuka tanpa kunci
 
 ## Mulai

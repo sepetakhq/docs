@@ -1,6 +1,6 @@
 ---
 title: Uji coba
-description: Uji integrasi di toko Anda sendiri dengan 30 hari paket Mula, lalu pindah ke toko klien.
+description: Uji integrasi di toko Anda sendiri dulu, lalu pindah ke toko klien.
 sidebar_position: 4
 ---
 
@@ -9,7 +9,7 @@ sidebar_position: 4
 Tidak ada mode uji coba terpisah. Pakai toko Anda sendiri, dengan akun Anda sendiri.
 
 1. Daftar di [sepetak.com/daftar](https://sepetak.com/daftar).
-2. Kirim email ke [halo@sepetak.com](mailto:halo@sepetak.com) berisi nama toko itu dan sistem yang akan dihubungkan. Kami membuka paket Mula selama 30 hari, gratis, supaya API-nya bisa dipakai.
+2. Pilih paket [Mula ke atas](https://sepetak.com/harga). API tidak termasuk di Gratis.
 3. Tambahkan beberapa produk, lalu [buat kunci](/pos/integration/create-key).
 
 ## Yang perlu dicoba
