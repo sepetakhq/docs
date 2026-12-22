@@ -1,12 +1,14 @@
 ---
 title: Buat pesanan
 description: Dari menu ke pesanan yang diambil pembeli di toko, dibayar lewat link atau di Kasir. Untuk bot WhatsApp atau aplikasi sendiri.
-sidebar_position: 22
+sidebar_position: 30
 ---
 
 # Buat pesanan
 
 Untuk bot WhatsApp atau aplikasi sendiri: pembeli memesan di tempat Anda, lalu mengambilnya di toko. Perlu izin **Pesanan**.
+
+Uangnya sudah Anda terima di tempat lain? Baca [Pesanan dari GoFood atau website sendiri](/merchant/pesanan-luar). Pembeli duduk di meja? Baca [Meja dan reservasi](/merchant/meja).
 
 Toko harus menyalakan Kasir, Layar Pesanan, dan Ambil nanti di **Pengaturan › Fitur toko**, ditambah Link bayar untuk pembayaran lewat link. Ada yang mati? Menunya tetap terbaca, tetapi hitungan dan pesanan dijawab `409`, misalnya `409 pickup_off`. Ambil nanti juga bisa dimatikan untuk satu outlet, di Pengaturan › Outlet.
 
@@ -17,7 +19,7 @@ Toko harus menyalakan Kasir, Layar Pesanan, dan Ambil nanti di **Pengaturan › 
 
 ```python title="pesan.py"
 import sys
-from sinkron import API, ambil, sesi, toko     # menyalin dulu
+from sinkron import API, ambil, sesi, toko  # berkas dari /merchant/penjualan, menyalin dulu
 
 shop = f'/shops/{toko[0]}'
 def kirim(path, isi):
@@ -48,6 +50,8 @@ r = kirim('/orders', pesanan)                  # jawaban hilang? kirim lagi, isi
 print(r.status_code, r.json()['number'], 'dibuat lagi:', r.headers['X-Changed'])
 ```
 
+Barang di `lines` boleh juga disebut dengan `sku` saja, tanpa ID.
+
 ## Pilihan tambahan
 
 Produk dengan `modifier_groups` di menu bertanya dulu, misalnya jenis susu. Kirim ID jawabannya di barisnya. `required` `true` berarti wajib dijawab, dan `max` adalah jumlah jawaban paling banyak:
@@ -62,12 +66,14 @@ Produk dengan `modifier_groups` di menu bertanya dulu, misalnya jenis susu. Kiri
 
 ## Cara bayar
 
-| `pay_by`    | Pembeli                          | Toko mulai membuat | Kalau tidak jadi                                                |
-| ----------- | -------------------------------- | ------------------ | --------------------------------------------------------------- |
-| `link`      | Membayar di halaman `track_url`  | Setelah uang masuk | Hangus sendiri, 24 jam kalau `expires_hours` tidak diisi        |
-| `at_pickup` | Membayar di Kasir saat mengambil | Saat itu juga      | Tidak pernah hangus. [Batalkan](/merchant/ubah-pesanan) sendiri |
+| `pay_by`    | Pembeli                                                                                                    | Toko mulai membuat | Kalau tidak jadi                                                |
+| ----------- | ---------------------------------------------------------------------------------------------------------- | ------------------ | --------------------------------------------------------------- |
+| `link`      | Membayar di halaman `track_url`                                                                            | Setelah uang masuk | Hangus sendiri, 24 jam kalau `expires_hours` tidak diisi        |
+| `at_pickup` | Membayar di Kasir saat mengambil, atau transfer yang [Anda catat](/merchant/ubah-pesanan#catat-pembayaran) | Saat itu juga      | Tidak pernah hangus. [Batalkan](/merchant/ubah-pesanan) sendiri |
 
 `deposit` meminta DP dulu di link. `ready_by` tampil ke pembeli sebagai janji, jadi sepakati dulu dengan toko.
+
+Pembeli punya kode voucher? Kirim `voucher_code` saat menghitung dan saat membuat ([caranya](/merchant/promo#kode-voucher-di-pesanan)).
 
 ## Mengikuti pesanan
 
@@ -82,11 +88,15 @@ Baca [daftar pesanan](/merchant/penjualan) dengan cursor. Satu panggilan tiap be
 | Sudah diambil           | `collected_at`              | `completed`                |
 | Dibatalkan, atau hangus | `cancelled_at`              | `cancelled` atau `expired` |
 
-**`completed` berarti lunas, bukan sudah diambil.** Periksa dari yang paling akhir: batal, diambil, siap, lalu lunas. Dengan `at_pickup`, pesanan siap sebelum dibayar. Saat toko mulai membuatnya tidak dikabarkan.
+**`completed` berarti lunas, bukan sudah diambil.** Periksa dari yang paling akhir: batal, diambil, siap, lalu lunas. Dengan `at_pickup`, pesanan siap sebelum dibayar.
+
+`kitchen_status` menyebut pekerjaan di dapur: `new`, `preparing`, `ready`, lalu `done`. Isinya `null` selama pesanan `link` belum dibayar.
+
+Pembeli kehilangan link bayarnya? `GET /shops/{shop}/orders/{id}/pay-link` menjawab alamat yang sama dan sisa tagihannya. Perlu izin **Data pelanggan**.
 
 ## Yang perlu diketahui
 
-- Toko libur? `closed` di menu bernilai `true`, dan pesanan dijawab `409 store_closed`. `closed_until` menyebut sampai kapan, kalau toko mengisinya. Jam buka harian tidak ada di API.
+- Toko libur? `closed` di menu bernilai `true`, dan pesanan dijawab `409 store_closed`. `closed_until` menyebut sampai kapan, kalau toko mengisinya. Jam buka harian hanya teks untuk dibaca orang, `opening_hours` di daftar outlet; pesanan di luar jam itu tetap diterima.
 - **`external_id` adalah nomor Anda**, dan disimpan selamanya. Jangan isi nama atau nomor HP pembeli; nomor HP di pesanan itu ditolak. Pesanan yang sudah batal atau hangus perlu nomor baru.
 - Total berubah sejak dihitung? `409 price_changed` menyebut `details.total` yang baru. Tanyakan lagi ke pembeli.
 - Barang habis? `409 items_unavailable` menyebut barisnya dan sisanya. Baris yang salah tulis dijawab `400 invalid_lines`.

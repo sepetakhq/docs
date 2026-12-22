@@ -1,7 +1,7 @@
 ---
 title: Bantuan
 description: Ke mana bertanya soal API toko, dan apa yang perlu disertakan.
-sidebar_position: 34
+sidebar_position: 54
 ---
 
 # Bantuan

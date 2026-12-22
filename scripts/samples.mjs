@@ -5,9 +5,11 @@
 //   SEPETAK_API=http://localhost:8090/merchant/v1 SEPETAK_KEY=sak_... npm run samples
 //
 // Needs php, python3 (with requests), jq and sh. The key needs every right, and
-// the shop Kasir, Layar Pesanan, Ambil nanti and Link bayar: the samples make
-// the product KSG and an order, ship a paid one, and cancel their own. Use a
-// fresh local database. Add names to run only those. The webhook receivers
+// the shop Kasir, Layar Pesanan, Ambil nanti, Link bayar, Meja, Reservasi, Resep
+// and Absensi, plus Poin and a second outlet to see poin.py and transfer.py do
+// more than say so. The samples make products, orders, a booking and a holiday
+// a month ahead, ship a paid order, and cancel their own. Use a fresh local
+// database. Add names to run only those. The webhook receivers
 // need no shop: scripts.test.mjs runs them.
 import {spawnSync} from 'node:child_process';
 import {mkdtempSync, readdirSync, readFileSync, writeFileSync} from 'node:fs';
@@ -41,6 +43,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (!key) throw new Error('set SEPETAK_KEY');
   const get = async (path) => {
     const r = await fetch(api + path, {headers: {Authorization: `Bearer ${key}`}});
+    if (r.status === 429) {
+      // So many programs in a row reach the shop's limit per minute.
+      await new Promise((go) => setTimeout(go, 1000 * Number(r.headers.get('retry-after') ?? 5)));
+      return get(path);
+    }
     if (!r.ok) throw new Error(`GET ${path}: ${r.status} ${await r.text()}`);
     return r.json();
   };

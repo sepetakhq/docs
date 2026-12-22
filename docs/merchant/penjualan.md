@@ -233,12 +233,23 @@ Waktunya harus lengkap dengan zona, misalnya `2026-12-18T00:00:00Z`. Tanda `+` d
 | Laba-rugi, biaya pembayaran                | Jumlah `payments[].fee`                                              |
 | Laba-rugi, komisi ojol                     | Jumlah `ojol.fee`                                                    |
 
-Semuanya hanya dari pesanan dengan `is_sale` `true`, menurut `sale_date`. Baris dengan `unit_cost` `null` dijual sebelum harga modalnya diisi; Laba-rugi memperkirakannya dari harga modal sekarang dan menyebutnya di `cost_of_goods_estimated`. Biaya toko dan barang terbuang hanya ada di [laporan laba-rugi](/merchant/laporan).
+Semuanya hanya dari pesanan dengan `is_sale` `true`, menurut `sale_date`. Baris dengan `unit_cost` `null` dijual sebelum harga modalnya diisi; Laba-rugi memperkirakannya dari harga modal sekarang dan menyebutnya di `cost_of_goods_estimated`. Biaya toko ada di [Pengeluaran](/merchant/pengeluaran), barang terbuang di [laporan laba-rugi](/merchant/laporan).
 
 Satu angka memang berbeda: **Menurut metode**. Untuk pesanan dengan DP, Laporan menaruh seluruh nilainya di metode pelunasan. API menyebut tiap pembayaran di metodenya sendiri.
 
 Hanya perlu angkanya? Ambil langsung dari [Laporan](/merchant/laporan). Perlu jurnalnya? Lanjut ke [Bukukan ke jurnal](/merchant/jurnal).
 
-## Yang tidak ada di API
+## Daftar lain dengan cara yang sama
 
-Penarikan Saldo, pengeluaran per transaksi, kas masuk dan keluar, selisih shift, dan transfer antar-outlet. Catat penarikan dari layar Saldo.
+`sinkron.py` bisa menyalin semua daftar ini. Tambahkan namanya di baris `for nama in`:
+
+| Nama                                            | Isi                                                          |
+| ----------------------------------------------- | ------------------------------------------------------------ |
+| `customers`                                     | [Pelanggan](/merchant/pelanggan)                             |
+| `expenses`                                      | [Pengeluaran](/merchant/pengeluaran)                         |
+| `cash-shifts`, `balance/entries`, `withdrawals` | [Shift kasir, Saldo, dan penarikan](/merchant/cocokkan-uang) |
+| `transfers`                                     | [Transfer antar-outlet](/merchant/transfer)                  |
+| `reservations`                                  | [Reservasi](/merchant/meja)                                  |
+| `promotions`                                    | [Promosi dan voucher](/merchant/promo)                       |
+
+Tiap daftar punya cursor sendiri. Pembacaan pertama yang kosong tetap menjawab `has_more` `true`: tanya sekali lagi.

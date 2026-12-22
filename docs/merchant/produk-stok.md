@@ -1,7 +1,7 @@
 ---
 title: Produk dan stok
 description: Cocokkan barang Anda dengan produk Sepetak lewat SKU, simpan ID kami, lalu ikuti perubahan harga dan stok tiap outlet.
-sidebar_position: 12
+sidebar_position: 20
 ---
 
 # Produk dan stok
@@ -28,11 +28,14 @@ Kodenya lalu bisa Anda isi lewat API, [juga untuk varian](/merchant/harga-produk
 
 ## Membaca produk
 
+Satu produk saja? `GET /shops/{shop}/products/{id}`. Fotonya: `GET /shops/{shop}/products/{id}/images`.
+
 - `variants` kosong berarti produknya sendiri yang dijual. Kalau ada isinya, hanya varian yang dijual, dan `price` produk adalah harga varian termurah.
 - `price` adalah harga sebelum promosi.
-- `cost` perlu izin **Harga modal**.
+- `cost` perlu izin **Harga modal & resep**.
 - Daftar ini memuat semuanya: `status` `draft` belum dijual, `ingredient` adalah bahan baku, dan `archived_at` yang terisi berarti sudah diarsipkan.
-- Pilihan tambahan seperti topping ada di `modifier_groups`.
+- Pilihan tambahan seperti topping ada di `modifier_groups`, dan [resep](/merchant/resep-produksi) di `recipe`.
+- `sell_on`, `not_sold_at`, `on_sale_from`, dan `on_sale_until` menyebut [di mana dan kapan produk dijual](/merchant/varian-topping#di-mana-dan-kapan-dijual).
 
 ## Membaca stok
 

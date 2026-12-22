@@ -35,13 +35,15 @@ Yang sama dan yang berbeda di [API toko](/merchant), [Storefront API](/storefron
 
 Jawaban hilang di jalan? Kirim lagi isi yang sama persis dengan penanda yang sama. Yang dikerjakan hanya satu.
 
-| API        | Untuk           | Penandanya                                         |
-| ---------- | --------------- | -------------------------------------------------- |
-| API toko   | Perubahan stok  | Header `Idempotency-Key`                           |
-| API toko   | Pesanan baru    | `external_id`                                      |
-| API toko   | Produk baru     | `sku`                                              |
-| Storefront | Membuat pesanan | Header `Idempotency-Key` di `/checkout/otp/verify` |
-| MCP        | Stok dan uang   | `ref_id`                                           |
+| API        | Untuk                                                | Penandanya                                         |
+| ---------- | ---------------------------------------------------- | -------------------------------------------------- |
+| API toko   | Stok, transfer, produksi, pengeluaran, promosi, poin | Header `Idempotency-Key`                           |
+| API toko   | Pesanan dan reservasi baru                           | `external_id`                                      |
+| API toko   | Produk dan varian baru                               | `sku`                                              |
+| Storefront | Membuat pesanan                                      | Header `Idempotency-Key` di `/checkout/otp/verify` |
+| MCP        | Stok dan uang                                        | `ref_id`                                           |
+
+Di API toko, `201` berarti baru dibuat dan `200` berarti sudah ada: jawabannya hasil yang pertama, dan `X-Changed` bernilai `false`.
 
 Produk yang diulang dijawab `409 sku_taken`, dan `details.product_id` adalah produk yang sudah dibuat.
 
@@ -89,14 +91,17 @@ Di ketiganya, abaikan field yang tidak Anda kenal, dan perlakukan nilai baru seb
 
 ## Istilah
 
-| Di backoffice    | Di API     | Artinya                                                                       |
-| ---------------- | ---------- | ----------------------------------------------------------------------------- |
-| Toko             | `shop`     | Satu usaha. Bisa punya beberapa outlet.                                       |
-| Outlet           | `outlet`   | Satu lokasi, dengan stok dan jamnya sendiri.                                  |
-| Varian           | `variant`  | Ukuran atau warna, dengan harga dan stok sendiri.                             |
-| Pilihan tambahan | `modifier` | Topping atau tingkat gula. Tidak ada di Storefront. Di MCP bernama `choices`. |
-| Kode             | `sku`      | Kode barang atau barcode.                                                     |
-| Harga modal      | `cost`     | Biaya toko untuk satu barang.                                                 |
-| Resi             | `awb`      | Nomor pengiriman dari kurir.                                                  |
-| DP               | `deposit`  | Uang muka. Belum dihitung sebagai penjualan.                                  |
-| Link bayar       | `pay_link` | Tagihan yang dibayar pembeli lewat link.                                      |
+| Di backoffice    | Di API       | Artinya                                                                       |
+| ---------------- | ------------ | ----------------------------------------------------------------------------- |
+| Toko             | `shop`       | Satu usaha. Bisa punya beberapa outlet.                                       |
+| Outlet           | `outlet`     | Satu lokasi, dengan stok dan jamnya sendiri.                                  |
+| Varian           | `variant`    | Ukuran atau warna, dengan harga dan stok sendiri.                             |
+| Pilihan tambahan | `modifier`   | Topping atau tingkat gula. Tidak ada di Storefront. Di MCP bernama `choices`. |
+| Kode             | `sku`        | Kode barang atau barcode.                                                     |
+| Harga modal      | `cost`       | Biaya toko untuk satu barang.                                                 |
+| Resi             | `awb`        | Nomor pengiriman dari kurir.                                                  |
+| DP               | `deposit`    | Uang muka. Belum dihitung sebagai penjualan.                                  |
+| Link bayar       | `pay_link`   | Tagihan yang dibayar pembeli lewat link.                                      |
+| Ambil nanti      | `pickup`     | Dipesan dulu, diambil pembeli di toko.                                        |
+| Aplikasi ojol    | `app`        | GoFood, GrabFood, dan aplikasi lain yang ditambahkan toko.                    |
+| Shift kasir      | `cash_shift` | Satu laci dari dibuka sampai dihitung.                                        |

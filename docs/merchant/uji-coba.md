@@ -1,7 +1,7 @@
 ---
 title: Uji coba
 description: Uji integrasi di toko Anda sendiri dengan 30 hari paket Mula, lalu pindah ke toko klien.
-sidebar_position: 32
+sidebar_position: 52
 ---
 
 # Uji coba
@@ -16,21 +16,22 @@ Tidak ada mode uji coba terpisah. Pakai toko Anda sendiri, dengan akun Anda send
 
 Integrasi biasanya salah di kejadian yang jarang. Buat sendiri semuanya di Kasir:
 
-| Lakukan                                              | Pastikan di sistem Anda                               |
-| ---------------------------------------------------- | ----------------------------------------------------- |
-| Jual tunai                                           | Penjualan masuk sekali, dan jurnalnya seimbang        |
-| Batalkan penjualan itu                               | Jurnalnya dibalik, dan salinannya `cancelled`         |
-| Matikan internet, jual, lalu sambungkan lagi         | Masuk di hari penjualannya, bukan hari datanya sampai |
-| Buat link bayar dengan DP                            | Belum dihitung sebagai penjualan                      |
-| Jalankan program dua kali berturut-turut             | Tidak ada yang berganda                               |
-| Hentikan program di tengah jalan, lalu jalankan lagi | Lanjut tanpa ada yang hilang                          |
-| Cabut kuncinya                                       | Program berhenti dan memberi tahu orang               |
+| Lakukan                                                                   | Pastikan di sistem Anda                               |
+| ------------------------------------------------------------------------- | ----------------------------------------------------- |
+| Jual tunai                                                                | Penjualan masuk sekali, dan jurnalnya seimbang        |
+| Batalkan penjualan itu                                                    | Jurnalnya dibalik, dan salinannya `cancelled`         |
+| Matikan internet, jual, lalu sambungkan lagi                              | Masuk di hari penjualannya, bukan hari datanya sampai |
+| Buat link bayar dengan DP                                                 | Belum dihitung sebagai penjualan                      |
+| Jalankan program dua kali berturut-turut                                  | Tidak ada yang berganda                               |
+| Hentikan program di tengah jalan, lalu jalankan lagi                      | Lanjut tanpa ada yang hilang                          |
+| Kirim [pesanan yang sudah dibayar](/merchant/pesanan-luar), lalu batalkan | Masuk dan keluar dari Laporan. Laci kas tidak berubah |
+| Cabut kuncinya                                                            | Program berhenti dan memberi tahu orang               |
 
 QRIS tidak bisa dibayar pura-pura. Untuk pesanan online, nyalakan transfer manual dan konfirmasi sendiri.
 
 ## Menguji bot pesanan
 
-Kunci API tidak bisa menandai pesanan dibayar, siap, atau diambil. Lakukan sendiri di toko Anda:
+Program bisa [menandai pesanan dibayar, siap, dan diambil](/merchant/ubah-pesanan#siap-dan-diambil). Lakukan juga sekali dengan tangan, supaya Anda melihat yang dilihat kasir:
 
 1. Nyalakan **Kasir**, **Layar Pesanan**, dan **Ambil nanti** di Pengaturan › Fitur toko.
 2. Buat pesanan `at_pickup` dari bot Anda.

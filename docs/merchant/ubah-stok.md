@@ -1,7 +1,7 @@
 ---
 title: Ubah stok
 description: Tambah dan kurangi stok, atau kirim hasil hitungan, tanpa merusak penjualan yang sedang berjalan.
-sidebar_position: 21
+sidebar_position: 23
 ---
 
 # Ubah stok
@@ -14,6 +14,8 @@ Perlu izin **Stok**. Ada dua cara, dan bedanya penting karena toko tetap berjual
 | Berapa yang ada, setelah dihitung | `POST /shops/{shop}/stock/counts`      | Di rak ada 40    |
 
 Pakai yang pertama kalau bisa. Selisih selalu benar, berapa pun yang terjual di saat yang sama.
+
+Barangnya pindah ke outlet lain? Pakai [transfer](/merchant/transfer). Dibuat dari bahan? Pakai [produksi](/merchant/resep-produksi).
 
 Keduanya untuk satu outlet dan paling banyak 100 barang per panggilan. Semua baris tersimpan, atau tidak sama sekali.
 
@@ -34,7 +36,7 @@ curl -s "https://api.sepetak.com/merchant/v1/shops/$SEPETAK_SHOP/stock/adjustmen
 - `reason`: `receive` barang masuk, `waste` rusak atau hilang, `adjust` selain itu, misalnya terjual di sistem lain.
 - Barangnya boleh disebut dengan `sku`, atau `product_id`, ditambah `variant_id` untuk varian.
 - `delta` memakai satuan jual: `1.25` untuk 1,25 kg, `-2` untuk berkurang 2.
-- `unit_cost` pada `receive` ikut mengubah harga modal barang. Perlu izin **Harga modal**.
+- `unit_cost` pada `receive` ikut mengubah harga modal barang. Perlu izin **Harga modal & resep**.
 
 ## Idempotency-Key
 
@@ -74,6 +76,18 @@ curl -s "https://api.sepetak.com/merchant/v1/shops/$SEPETAK_SHOP/stock/counts" \
 ```
 
 Baris dengan `applied` `false` dan `reason` `newer_count` dibiarkan, karena ada orang yang menghitungnya setelah Anda. Kasir yang sedang tanpa internet belum mengirim penjualannya, jadi sambungkan dulu sebelum menghitung.
+
+## Habis hari ini
+
+`POST /shops/{shop}/stock/sold-out` menandai sampai 100 produk habis di satu outlet, sama dengan **Habis hari ini** di Kasir. Angka stoknya tidak berubah.
+
+```json
+{"outlet_id": "…", "sold_out": true, "lines": [{"sku": "RTW"}]}
+```
+
+- Tandanya hilang sendiri tengah malam, jam outlet. `false` menjualnya lagi sekarang.
+- Dikirim ulang lewat tengah malam, yang ditandai adalah hari yang baru.
+- Hanya untuk produk utuh. Untuk satu varian, buat stoknya 0.
 
 ## Pergerakan
 

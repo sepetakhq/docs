@@ -1,7 +1,7 @@
 ---
 title: Versi
 description: v1 hanya bertambah. Yang boleh berubah tanpa pemberitahuan, dan yang tidak.
-sidebar_position: 33
+sidebar_position: 53
 ---
 
 # Versi
@@ -22,6 +22,6 @@ Simpan cursor sebagai teks apa adanya. Isi dan panjangnya bisa berubah.
 
 ## Riwayat
 
-| Waktu         | Perubahan                                                           |
-| ------------- | ------------------------------------------------------------------- |
-| Desember 2026 | v1 pertama kali dibuka: membaca, mengubah, membuat pesanan, webhook |
+| Waktu         | Perubahan                                                                                                                 |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Desember 2026 | v1 pertama kali dibuka: membaca, mengubah, pesanan dan pembayaran dari luar, meja, promosi, pengeluaran, absensi, webhook |

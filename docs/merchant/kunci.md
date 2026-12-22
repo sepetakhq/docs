@@ -23,26 +23,32 @@ Akun yang masuk dengan Google perlu membuat kata sandi dulu.
 
 ## Izin
 
-Setiap kunci bisa membaca pesanan, produk, stok, outlet, dan laporan penjualan. Nama kasir ikut di pesanan. Selain itu data staf tidak pernah bisa dibuka, begitu juga Saldo dan rekening.
+Setiap kunci bisa membaca pesanan, produk, stok, transfer, promosi, reservasi, pengaturan toko, dan laporan penjualan. Nama kasir ikut di pesanan, dan nama pemberi diskon ikut di laporan koreksi. Nomor rekening, PIN, dan gaji per orang tidak pernah bisa dibuka.
 
 ### Boleh melihat juga
 
-| Centang            | Nama di API        | Yang terbuka                                                                               |
-| ------------------ | ------------------ | ------------------------------------------------------------------------------------------ |
-| **Data pelanggan** | `customer_contact` | Nama, HP, email, alamat, titik peta, dan catatan pembeli. Centang hanya jika memang perlu. |
-| **Harga modal**    | `cost`             | Harga modal produk dan laporan laba-rugi.                                                  |
+| Centang                 | Nama di API        | Yang terbuka                                                                                                                                                                                    |
+| ----------------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Data pelanggan**      | `customer_contact` | Nama, HP, email, alamat, titik peta, dan catatan pembeli. Centang hanya jika memang perlu.                                                                                                      |
+| **Harga modal & resep** | `cost`             | Harga modal dan resep produk, dan laporan laba-rugi.                                                                                                                                            |
+| **Keuangan**            | `finance`          | [Pengeluaran](/merchant/pengeluaran), [shift kasir, Saldo, dan penarikan](/merchant/cocokkan-uang). Gaji ikut terlihat sebagai satu jumlah di pengeluaran, tanpa nama. Tidak bisa menarik uang. |
+| **Data kru**            | `staff`            | [Nama, peran, absensi, jadwal, dan komisi](/merchant/absensi). Beri tahu kru kalau datanya dikirim ke sistem lain.                                                                              |
 
-Tanpa hak itu, field-nya tetap ada tetapi berisi `null`. `GET /key` menyebut hak mana yang menyala, jadi Anda tahu apakah `null` berarti kosong atau tidak diizinkan.
+Tanpa hak **Data pelanggan** atau **Harga modal & resep**, field-nya tetap ada tetapi berisi `null`. `code` promosi dan `voucher_code` pesanan berisi `null` tanpa **Promo & poin**. Daftar keuangan dan kru dijawab `403 right_required`. `GET /key` menyebut hak mana yang menyala, jadi Anda tahu apakah `null` berarti kosong atau tidak diizinkan.
 
 ### Bisa mengubah
 
-| Centang            | Nama di API      | Yang bisa                                                                     |
-| ------------------ | ---------------- | ----------------------------------------------------------------------------- |
-| **Stok**           | `write_stock`    | Menambah, mengurangi, dan menyamakan stok.                                    |
-| **Harga & produk** | `write_products` | Mengubah harga, serta membuat dan mengubah produk dan fotonya.                |
-| **Pesanan**        | `write_orders`   | Membuat pesanan, mengirim, menyelesaikan, dan membatalkan yang belum dibayar. |
+| Centang                  | Nama di API        | Yang bisa                                                                                                                          |
+| ------------------------ | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| **Stok**                 | `write_stock`      | Menambah, mengurangi, dan menyamakan stok, menandai habis, mengirim ke outlet lain, dan mencatat produksi.                         |
+| **Harga & produk**       | `write_products`   | Mengubah harga, serta membuat dan mengubah produk, varian, topping, kategori, dan foto.                                            |
+| **Pesanan**              | `write_orders`     | Membuat pesanan, pesanan meja, reservasi, dan pelanggan. Mengirim, menyelesaikan, dan membatalkan yang belum dibayar.              |
+| **Pembayaran dari luar** | `write_payments`   | [Mencatat uang yang diterima di luar Sepetak](/merchant/pesanan-luar), membatalkannya, dan mengonfirmasi transfer.                 |
+| **Promo & poin**         | `write_promotions` | [Membuat dan mengubah promosi dan voucher](/merchant/promo), melihat kodenya, serta [memberi dan mengurangi poin](/merchant/poin). |
+| **Pengeluaran**          | `write_expenses`   | [Mencatat dan mengubah pengeluaran](/merchant/pengeluaran). **Keuangan** ikut menyala.                                             |
+| **Libur & pengumuman**   | `write_shop`       | [Menutup dan membuka toko atau outlet](/merchant/libur), dan mengubah pengumuman.                                                  |
 
-Centang hanya yang dipakai sistem itu. Panggilan tanpa izinnya dijawab `403 right_required`. Harga yang diubah lewat kunci tercatat, harga lama dan barunya.
+Centang hanya yang dipakai sistem itu. Panggilan tanpa izinnya dijawab `403 right_required`. Beberapa panggilan perlu dua izin: mengirim resep perlu **Harga & produk** dan **Harga modal & resep**, menambah pelanggan atau mengganti HP di reservasi dan pesanan perlu **Pesanan** dan **Data pelanggan**. Harga yang diubah lewat kunci tercatat, harga lama dan barunya.
 
 ### Menambah izin nanti
 

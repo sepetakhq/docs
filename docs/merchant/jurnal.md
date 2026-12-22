@@ -1,7 +1,7 @@
 ---
 title: Bukukan ke jurnal
 description: Dari pesanan API toko ke jurnal yang seimbang, termasuk pajak, biaya pembayaran, DP, dan pembatalan, dengan program dan contoh satu minggu.
-sidebar_position: 11
+sidebar_position: 13
 ---
 
 # Bukukan ke jurnal
@@ -23,7 +23,13 @@ Satu penjualan menghasilkan paling banyak dua dokumen: penjualannya, lalu pembat
 | Biaya yang dibayar pembeli | `buyer_fee`                                                     | Kurangi dari penampungnya          |
 | Kode unik transfer         | `unique_code`                                                   | Kredit, pendapatan lain            |
 
-Yang sering salah:
+## Petakan akun dulu
+
+`GET /shops/{shop}` menyebut cara bayar dan aplikasi yang dipakai toko. Buat satu akun penampung untuk tiap `payment_methods[].code`. Pesanan dari aplikasi memakai `method` `OJOL`. Mau satu akun untuk tiap aplikasi? Pisahkan menurut `ojol.app`, dan petakan dari `apps[].id`.
+
+Pesanan lama bisa memakai metode yang sudah dimatikan. Sediakan satu akun untuk yang belum dipetakan, dan periksa isinya.
+
+## Yang sering salah
 
 - **`tax_amount` masuk akun pajak**, bukan `tax_added`. `tax_added` hanya bagian yang ditambahkan di atas harga. Untuk PPN yang sudah termasuk harga, `tax_added` bernilai 0 sementara pajaknya tetap ada.
 - **Pembayaran berjumlah `total`, bukan `sale_total`.** `total` = `sale_total` + `buyer_fee` + `unique_code`.
@@ -44,6 +50,30 @@ Yang sering salah:
 
 API tidak menyebut apakah DP pesanan yang batal dikembalikan atau ditahan. Tanyakan ke toko, lalu kosongkan sisa uang mukanya.
 
+## Dari penampung ke rekening
+
+Penjualan mengisi penampung. Uangnya sampai belakangan, dan sumbernya ada di [Cocokkan uang masuk dengan bank](/merchant/cocokkan-uang).
+
+| Kejadian                                                    | Dari                                   | Debit                                           | Kredit                                      |
+| ----------------------------------------------------------- | -------------------------------------- | ----------------------------------------------- | ------------------------------------------- |
+| Penarikan Saldo sampai (`status` `paid`, tanggal `paid_at`) | `withdrawals`                          | Bank `net_amount`, biaya penarikan `fee_amount` | Penampung metode yang masuk Saldo, `amount` |
+| Koreksi Saldo oleh Sepetak                                  | `balance/entries`, `kind` `adjustment` | Penampung itu                                   | Pendapatan lain. Minus: dibalik             |
+| Aplikasi ojol mentransfer                                   | Mutasi bank                            | Bank                                            | Penampung OJOL                              |
+| Laci dihitung                                               | `cash-shifts`                          | Selisih kas, kalau `difference` minus           | Penampung CASH. Lebih: dibalik              |
+
+Yang masuk Saldo adalah pembayaran yang punya baris `order_credit` di `balance/entries`; `order_id` menunjuk pesanannya, `bill_number` tagihan mejanya. `amount` di sana sudah dikurangi biaya, sama dengan `payments[].amount` − `payments[].fee`.
+
+## Pengeluaran
+
+Dari [daftar pengeluaran](/merchant/pengeluaran), di tanggal `spent_on`:
+
+| `kind`           | Debit                              | Kredit                |
+| ---------------- | ---------------------------------- | --------------------- |
+| `expense`        | Biaya menurut `category`, `amount` | Utang usaha, `amount` |
+| `stock_purchase` | Persediaan, `amount`               | Utang usaha, `amount` |
+
+Lalu tiap `payments[]` di tanggal `paid_on`: debit Utang usaha, kredit bank atau kas. Untuk `source` `drawer`, kreditnya penampung CASH. Uang itu juga muncul di `cash_moves` shiftnya, jadi bukukan sekali. Gaji (`payroll`) mungkin sudah dibukukan software gaji Anda.
+
 ## Program jurnal
 
 Program ini menjalankan `sinkron.py` dulu, lalu membukukan selisih antara yang seharusnya dan yang sudah tercatat. Pesanan baru, pembatalan, dan biaya yang menyusul memakai jalan yang sama, dan menjalankannya dua kali tidak menggandakan apa pun.
@@ -52,7 +82,7 @@ Program ini menjalankan `sinkron.py` dulu, lalu membukukan selisih antara yang s
 from collections import Counter
 from datetime import datetime
 from zoneinfo import ZoneInfo
-from sinkron import ambil, db, json, toko      # menyalin dulu
+from sinkron import ambil, db, json, toko  # berkas dari /merchant/penjualan, menyalin dulu
 
 BUKU_DIBUKA = '2026-12-01'                     # hari pertama yang belum ditutup
 

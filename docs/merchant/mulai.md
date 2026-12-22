@@ -28,9 +28,15 @@ Jawabannya menyebut kapan kunci berakhir, hak yang menyala, dan toko yang bisa d
   "rights": {
     "customer_contact": false,
     "cost": true,
+    "finance": false,
+    "staff": false,
     "write_stock": false,
     "write_products": false,
-    "write_orders": false
+    "write_orders": false,
+    "write_payments": false,
+    "write_promotions": false,
+    "write_expenses": false,
+    "write_shop": false
   },
   "shops": [
     {

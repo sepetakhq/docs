@@ -1,7 +1,7 @@
 ---
 title: Ubah harga dan produk
 description: Kirim harga untuk 100 barang sekaligus, buat dan ubah produk, dan pasang foto dari server Anda.
-sidebar_position: 20
+sidebar_position: 21
 ---
 
 # Ubah harga dan produk
@@ -9,6 +9,8 @@ sidebar_position: 20
 Perlu izin **Harga & produk**. Produk dengan varian: kode, harga, dan modalnya ada di varian.
 
 ## Produk baru
+
+`POST /shops/{shop}/products` membuat satu produk.
 
 ```sh title="produk-baru.sh"
 curl -s "https://api.sepetak.com/merchant/v1/shops/$SEPETAK_SHOP/products" \
@@ -38,7 +40,7 @@ Ribuan produk sekaligus? Impor Excel di backoffice lebih cepat.
 
 ## Harga
 
-Paling banyak 100 barang per panggilan, menurut `sku` atau ID kami. Semua tersimpan, atau tidak sama sekali.
+`POST /shops/{shop}/prices` menerima paling banyak 100 barang per panggilan, menurut `sku` atau ID kami. Semua tersimpan, atau tidak sama sekali.
 
 ```sh title="harga.sh"
 curl -s "https://api.sepetak.com/merchant/v1/shops/$SEPETAK_SHOP/prices" \
@@ -50,7 +52,7 @@ curl -s "https://api.sepetak.com/merchant/v1/shops/$SEPETAK_SHOP/prices" \
 ```
 
 - `price` adalah harga sebelum promosi, dan berlaku saat itu juga di toko online dan Kasir.
-- `cost` perlu izin **Harga modal**. Field yang tidak dikirim tidak berubah.
+- `cost` perlu izin **Harga modal & resep**. Field yang tidak dikirim tidak berubah.
 - Satu baris salah? Tidak ada yang tersimpan. `details.lines` menyebut baris dan sebabnya ([Kesalahan](/merchant/kesalahan)).
 - Mengirim ulang isi yang sama tidak mengubah apa pun.
 - Harga yang tampak salah ketik ditanyakan dulu, sama seperti di backoffice: jadi Rp 0, di bawah Rp 100, turun ke seperlima atau kurang, atau naik lima kali lipat atau lebih. Jawabannya `409 confirm_needed`, dan belum ada yang tersimpan. `details.items` berisi setiap pertanyaannya. Kalau harganya memang benar, kirim isi yang sama dengan `"confirm": true`. Ini juga berlaku untuk produk baru dan **Ubah produk**.
@@ -70,9 +72,9 @@ curl -s -X PATCH "https://api.sepetak.com/merchant/v1/shops/$SEPETAK_SHOP/produc
 - `null` hanya untuk mengosongkan field yang memang boleh kosong, seperti `description`. Di field lain ditolak, jadi hilangkan yang tidak berubah.
 - Jangan mengirim balik seluruh produk yang Anda baca: field seperti `images` dan `created_at` ditolak.
 - Tidak ada hapus produk. `{"archived": true}` menyimpannya, `false` mengembalikannya.
-- Varian tidak bisa ditambah atau dihapus di sini. Harga varian lewat `/prices`.
+- Varian ditambah dan dihapus [lewat alamatnya sendiri](/merchant/varian-topping). Harga varian lewat `POST /shops/{shop}/prices`.
 
-Varian yang belum punya kode diisi lewat alamatnya sendiri, satu per satu. `weight_grams` juga bisa:
+Varian yang belum punya kode diisi satu per satu lewat `PATCH /shops/{shop}/products/{id}/variants/{variant}`. `weight_grams` juga bisa:
 
 ```sh title="kode-varian.sh"
 curl -s -X PATCH "https://api.sepetak.com/merchant/v1/shops/$SEPETAK_SHOP/products/$SEPETAK_PRODUCT/variants/$SEPETAK_VARIANT" \
@@ -82,7 +84,17 @@ curl -s -X PATCH "https://api.sepetak.com/merchant/v1/shops/$SEPETAK_SHOP/produc
 
 ## Foto
 
-Tiga langkah: minta alamat unggah, kirim berkasnya, lalu pasang ke produk. Contoh ini memakai `jq` untuk membaca jawabannya.
+Fotonya sudah ada di internet? Kirim alamatnya ke `POST /shops/{shop}/products/{id}/images`. Kami mengambilnya sekali dan menyimpan salinannya:
+
+```json
+{"url": "https://toko-anda.example/foto/kopi.jpg", "alt": "Kopi susu gula aren dalam gelas"}
+```
+
+Alamatnya harus `https`, terbuka untuk umum, dan langsung ke berkasnya. Link berbagi Google Drive atau Dropbox membuka halaman web, jadi dijawab `400 image_url_refused`. Kirim satu per satu: tiap foto bisa memakan 12 detik, dan paling banyak 120 per jam. Server kami mengambil dua foto sekaligus untuk semua toko, jadi `429` bisa datang walau Anda baru mengirim satu. Tunggu selama `Retry-After`, lalu kirim lagi.
+
+### Mengunggah berkas
+
+Tiga langkah: minta alamat unggah (`POST /shops/{shop}/image-uploads`), kirim berkasnya, lalu pasang ke produk. Contoh ini memakai `jq` untuk membaca jawabannya.
 
 ```sh title="foto.sh"
 API="https://api.sepetak.com/merchant/v1/shops/$SEPETAK_SHOP"

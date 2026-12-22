@@ -277,12 +277,23 @@ test('paths and fields of the merchant guide are in the spec', () => {
     }
   };
   walk(spec);
-  const known = new Set([...names, 'shop_id']); // shop_id: the webhook's own body
+  // shop_id: the webhook's own body.
+  const known = new Set([...names, 'shop_id']);
   const words = [...text.matchAll(/`([^`\n]+)`/g)].flatMap(
     (m) => m[1].match(/\b[a-z]+(?:_[a-z]+)+\b/g) ?? [],
   );
   assert.ok(words.length > 60);
   for (const w of words) assert.ok(known.has(w), `\`${w}\` is not in the spec`);
+});
+
+test('every operation is named in a guide', () => {
+  const text = merchantPages.map((p) => page(`merchant/${p}`)).join('\n');
+  const missing = Object.entries(readMerchantSpec().paths).flatMap(([path, item]) =>
+    Object.keys(item)
+      .map((method) => `\`${method.toUpperCase()} ${path}\``)
+      .filter((name) => !text.includes(name)),
+  );
+  assert.deepEqual(missing, []);
 });
 
 test('kesalahan lists exactly the codes of the merchant spec', () => {
@@ -457,9 +468,13 @@ test('the samples are whole programs and call the live address', () => {
       .map((s) => s.name)
       .sort(),
     [
+      'absensi.py',
+      'ambil-nanti.py',
       'batal.sh',
       'cek-kunci.sh',
+      'cek-voucher.sh',
       'foto.sh',
+      'gofood.py',
       'gudang.py',
       'harga.sh',
       'hitung.sh',
@@ -468,20 +483,32 @@ test('the samples are whole programs and call the live address', () => {
       'kirim.sh',
       'kode-varian.sh',
       'laporan.sh',
+      'libur.py',
       'malam.mjs',
+      'meja.py',
       'pelanggan.py',
       'pesan.py',
       'pesanan.mjs',
       'pesanan.php',
       'pesanan.py',
       'pesanan.sh',
+      'poin.py',
       'produk-baru.sh',
+      'produksi.py',
+      'reservasi.py',
+      'saldo.py',
       'selesai.sh',
       'sinkron.php',
       'sinkron.py',
       'stok-masuk.sh',
       'stok.py',
+      'tagihan.py',
+      'topping.py',
+      'transfer-masuk.py',
+      'transfer.py',
       'ubah-produk.sh',
+      'varian-baru.sh',
+      'voucher-baru.sh',
       'webhook.mjs',
       'webhook.php',
     ],
@@ -533,7 +560,7 @@ const LIMITS = [
   ],
   [
     'merchant/batas',
-    /Pesanan baru +\| +300 per jam/,
+    /Pesanan baru +\| +300 per jam per outlet/,
     http + 'merchant_order_create.go',
     /maxOutsidePerHour = 300\n/,
   ],
@@ -603,6 +630,56 @@ const LIMITS = [
     /MaxTokensPerUser = 20\n/,
   ],
   ['merchant/batas', /Toko per kunci +\| +100 \|/, 'internal/adminauth/token.go', /MaxShopsPerToken = 100\n/],
+  ['merchant/batas', /absensi dan jadwal +\| +31 hari/, http + 'merchant_staff.go', /maxCrewDays = 31\n/],
+  ['merchant/absensi', /paling banyak 31 hari/, http + 'merchant_staff.go', /maxCrewDays = 31\n/],
+  [
+    'merchant/batas',
+    /Baris absensi atau jadwal per panggilan +\| +10\.000 /,
+    http + 'merchant_staff.go',
+    /maxCrewRows = 10_000\n/,
+  ],
+  [
+    'merchant/batas',
+    /Baris laporan produk dan koreksi +\| +5\.000 /,
+    http + 'merchant_reports.go',
+    /merchantReportRows = 5000\n/,
+  ],
+  [
+    'merchant/batas',
+    /Promosi dan voucher yang belum diarsipkan +\| +200 per toko/,
+    http + 'merchant_promotions.go',
+    /maxAPIPromotions = 200\n/,
+  ],
+  [
+    'merchant/promo',
+    /Paling banyak 200 promosi/,
+    http + 'merchant_promotions.go',
+    /maxAPIPromotions = 200\n/,
+  ],
+  [
+    'merchant/batas',
+    /`holiday` +\| 120 kali per jam/,
+    http + 'merchant_settings.go',
+    /merchantHolidaysPerHour = 120\n/,
+  ],
+  [
+    'merchant/batas',
+    /Kode voucher yang salah +\| +500 per jam/,
+    http + 'checkout.go',
+    /voucherTriesPerTenant = 500\n/,
+  ],
+  [
+    'merchant/batas',
+    /`reservations_hour` +\| 300 reservasi/,
+    http + 'merchant_order_create.go',
+    /maxOutsidePerHour += 300\n/,
+  ],
+  [
+    'merchant/batas',
+    /Foto dari link +\| +120 per jam/,
+    http + 'merchant_photos.go',
+    /merchantFetchesPerHour = 120\n/,
+  ],
   [
     'merchant/kunci',
     /7 hari sebelum berakhir/,
@@ -717,6 +794,18 @@ test("the limits are the code's", () => {
       new RegExp(`${label} +\\| +${most.toLocaleString('id-ID')} karakter`),
     );
   }
+  for (const list of [
+    'customers',
+    'expenses',
+    'transfers',
+    'reservations',
+    'promotions',
+    'withdrawals',
+    'cash-shifts',
+    'balance/entries',
+  ])
+    assert.equal(max(list).maximum, 200, list);
+  assert.match(page('merchant/batas'), /halaman, daftar lain +\| +100, paling banyak 200 /);
   assert.match(page('merchant/batas'), /halaman, pesanan +\| +100, paling banyak 200 /);
   assert.match(page('merchant/batas'), /halaman, produk dan stok +\| +100, paling banyak 100 /);
   assert.deepEqual(

@@ -1,7 +1,7 @@
 ---
 title: Webhook
 description: Sepetak memberi tahu sistem Anda begitu pesanan, produk, atau stok berubah. Isinya hanya ID, ditandatangani dengan Standard Webhooks.
-sidebar_position: 15
+sidebar_position: 11
 ---
 
 # Webhook
@@ -29,6 +29,10 @@ Alamatnya harus `https://` di port 443, dengan nama domain dan sertifikat yang s
 | `test`             | `shop_id`                             | Tidak perlu, cukup jawab 2xx |
 
 Satu kabar memuat paling banyak 100 ID. Beberapa perubahan pada satu pesanan digabung.
+
+Pesanan dikabarkan juga saat dapur mengerjakannya, dan produk juga saat resepnya berubah. Yang Anda ubah sendiri lewat API ikut dikabarkan.
+
+Pelanggan, reservasi, transfer, promosi, pengeluaran, shift, dan Saldo **tidak punya webhook**. Baca daftarnya dengan [cursor](/merchant/penjualan#daftar-lain-dengan-cara-yang-sama), misalnya tiap beberapa menit.
 
 ## Penerima
 
