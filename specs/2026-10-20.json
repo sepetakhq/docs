@@ -86,7 +86,9 @@
       "orders carry fulfilment",
       "products and lines carry a unit",
       "storefront config says whether to show the Sepetak badge",
-      "storefront config names the shop's time zone"
+      "storefront config names the shop's time zone",
+      "storefront config says whether GoSend/Grab can be quoted",
+      "rate options say their delivery type"
     ],
     "x-versions": [
       "2026-09-05",
@@ -2350,6 +2352,17 @@
                   "destination_label": {
                     "type": "string"
                   },
+                  "destination_point": {
+                    "properties": {
+                      "lat": {
+                        "type": "number"
+                      },
+                      "lng": {
+                        "type": "number"
+                      }
+                    },
+                    "type": "object"
+                  },
                   "destination_ref": {
                     "type": "string"
                   },
@@ -2408,6 +2421,9 @@
                             "type": "string"
                           },
                           "etd": {
+                            "type": "string"
+                          },
+                          "group": {
                             "type": "string"
                           },
                           "name": {
@@ -2819,6 +2835,9 @@
                         },
                         "shipping": {
                           "properties": {
+                            "instant": {
+                              "type": "boolean"
+                            },
                             "mode": {
                               "type": "string"
                             }
