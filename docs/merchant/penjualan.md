@@ -105,7 +105,7 @@ if berhenti:                                     # jangan diam: salinannya tidak
 
 ### Penjualan satu hari
 
-Menyalin dulu, lalu menulis penjualan kemarin ke `kemarin.csv`. Tanggal lain ditulis di belakang perintahnya: `python3 kemarin.py 2026-12-20`.
+Menyalin dulu, lalu menulis penjualan kemarin ke `kemarin.csv`. Tanggal lain ditulis di belakang perintahnya: `python3 kemarin.py 2026-12-20`. Satu baris per barang, jadi total pesanan di kolom terakhir berulang: jangan dijumlah.
 
 ```python title="kemarin.py"
 import csv

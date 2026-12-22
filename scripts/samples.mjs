@@ -4,6 +4,8 @@
 //
 //   SEPETAK_API=http://localhost:8090/merchant/v1 SEPETAK_KEY=sak_... npm run samples
 //
+// DOCS=en runs the English pages' programs instead, on a database of their own.
+//
 // Needs php, python3 (with requests), jq and sh. The key needs every right, and
 // the shop Kasir, Layar Pesanan, Ambil nanti, Link bayar, Meja, Reservasi, Resep
 // and Absensi, plus Poin and a second outlet to see poin.py and transfer.py do
@@ -18,7 +20,10 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 export const LIVE_API = 'https://api.sepetak.com/merchant/v1';
-const DOCS = new URL('../docs/merchant/', import.meta.url).pathname;
+export const DOCS = {
+  id: new URL('../docs/', import.meta.url).pathname,
+  en: new URL('../i18n/en/docusaurus-plugin-content-docs/current/', import.meta.url).pathname,
+};
 // The smallest photo there is.
 const JPEG =
   '/9j/4AAQSkZJRgABAQEAYABgAAD//gA7Q1JFQVRPUjogZ2QtanBlZyB2MS4wICh1c2luZyBJSkcgSlBFRyB2ODApLCBxdWFsaXR5ID0gNDAK/9sAQwAUDg8SDw0UEhASFxUUGB4yIR4cHB49LC4kMklATEtHQEZFUFpzYlBVbVZFRmSIZW13e4GCgU5gjZeMfZZzfoF8/9sAQwEVFxceGh47ISE7fFNGU3x8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8/8AAEQgAIAAgAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/aAAwDAQACEQMRAD8Az6KKK5TpCiiigAooooAKKKKAP//Z';
@@ -26,7 +31,8 @@ const RUN = {sh: 'sh', php: 'php', mjs: 'node', py: 'python3'};
 
 const position = (md) => Number(md.match(/^sidebar_position: (\d+)$/m)[1]);
 
-export function samples(dir = DOCS) {
+export function samples(locale = 'id') {
+  const dir = join(DOCS[locale], 'merchant');
   return (
     readdirSync(dir)
       .filter((f) => f.endsWith('.md'))
@@ -69,10 +75,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     };
   };
   const dir = process.env.SAMPLES_DIR ?? mkdtempSync(join(tmpdir(), 'samples-'));
-  const all = samples().filter((s) => !s.name.startsWith('webhook.'));
+  const all = samples(process.env.DOCS).filter((s) => !s.name.startsWith('webhook.'));
   for (const s of all) writeFileSync(join(dir, s.name), s.code.replaceAll(LIVE_API, api));
   const only = process.argv.slice(2);
-  writeFileSync(join(dir, 'kopi.jpg'), Buffer.from(JPEG, 'base64'));
+  for (const photo of ['kopi.jpg', 'coffee.jpg'])
+    writeFileSync(join(dir, photo), Buffer.from(JPEG, 'base64'));
   let failed = 0;
   for (const {name} of all.filter((s) => only.length === 0 || only.includes(s.name))) {
     const env = {...process.env, ...(await variables())};

@@ -8,7 +8,7 @@ import {createHmac} from 'node:crypto';
 
 import {render} from './changelog.mjs';
 import {codesOf, fieldLines, llmsIndex, referenceMarkdown, toPlainMarkdown} from './postbuild.mjs';
-import {samples} from './samples.mjs';
+import {DOCS, samples} from './samples.mjs';
 import {diff, fetchLive, fetchMerchant, write} from './spec-sync.mjs';
 import {canonical, merchantText, readMerchantSpec, readSpec, specVersions} from './specs.mjs';
 
@@ -83,6 +83,12 @@ test('changelog renders newest first, marks current and baseline, links each ref
   assert.match(md, /GENERATED/);
 });
 
+test('the English changelog has the same versions', () => {
+  const md = render(['2026-09-09', '2026-09-05'], (v) => doc(v), 'en');
+  assert.match(md, /## 2026-09-09 \(latest\)\n\n- The shape did not change/);
+  assert.match(md, /## 2026-09-05\n\n- First version/);
+});
+
 test('toPlainMarkdown drops front matter and MDX lines, keeps prose', () => {
   const src =
     '---\ntitle: X\n---\n\nimport C from "@site/c";\n\n# X\n\n<D />\n<C text="y" />\n\nBody `code`.\n';
@@ -112,6 +118,14 @@ test('toPlainMarkdown points site links at the Markdown mirrors', () => {
     '[A](https://docs.sepetak.com/guide/access.md) [R](https://docs.sepetak.com/api/reference.md) ' +
       '[H](https://docs.sepetak.com/index.md) [S](https://docs.sepetak.com/guide/limits.md#codes) ' +
       '[L](https://docs.sepetak.com/llms.txt) [X](https://x.test/a)\n',
+  );
+});
+
+test('an English page links to English mirrors, and to the one reference', () => {
+  assert.equal(
+    toPlainMarkdown('[A](/guide/access#x) [H](/) [R](/merchant/api)\n', '/en'),
+    '[A](https://docs.sepetak.com/en/guide/access.md#x) [H](https://docs.sepetak.com/en/index.md) ' +
+      '[R](https://docs.sepetak.com/merchant/api/reference.md)\n',
   );
 });
 
@@ -211,7 +225,9 @@ test('llms index keeps the three APIs apart, each with its rules', () => {
     {permalink: '/mcp', title: 'MCP', description: ''},
     {permalink: '/mcp/alat', title: 'Alat', description: ''},
     {permalink: '/konvensi', title: 'Konvensi', description: ''},
-  ];
+  ].map(({permalink: path, ...r}) => ({...r, path, md: `${path === '/' ? '/index' : path}.md`}));
+  assert.match(llmsIndex(routes, '2026-09-09'), /in English: https:\/\/docs\.sepetak\.com\/en\/llms\.txt/);
+  assert.match(llmsIndex(routes, '2026-09-09', 'en'), /sepetak\.com\/en\/merchant\/llms-full\.txt/);
   const [, merchant, storefront, mcp, other] = llmsIndex(routes, '2026-09-09').split('\n## ');
   assert.match(merchant, /\(https:\/\/docs\.sepetak\.com\/merchant\.md\)\n- \[Buat kunci\]/);
   assert.match(merchant, /environment variable/);
@@ -392,31 +408,36 @@ test('the published test vector is right, and on the page', () => {
 });
 
 const hasPHP = spawnSync('php', ['-v']).status === 0;
-for (const [file, run, skip] of [
+const receivers = [
   ['webhook.mjs', (port) => ['node', ['webhook.mjs'], {PORT: port}], false],
   ['webhook.php', (port) => ['php', ['-S', `127.0.0.1:${port}`, 'webhook.php'], {}], !hasPHP && 'no php'],
-]) {
-  test(`${file} takes the vector, and answers real requests`, {skip}, async () => {
+];
+const words = {id: {sah: 'sah', flag: 'perlu-sinkron'}, en: {sah: 'valid', flag: 'needs-sync'}};
+for (const [n, [file, run, skip, locale]] of ['id', 'en']
+  .flatMap((l) => receivers.map((r) => [...r, l]))
+  .entries()) {
+  const {sah, flag} = words[locale];
+  test(`${file} (${locale}) takes the vector, and answers real requests`, {skip}, async () => {
     const dir = mkdtempSync(join(tmpdir(), 'webhook-'));
-    writeFileSync(join(dir, file), samples().find((s) => s.name === file).code);
+    writeFileSync(join(dir, file), samples(locale).find((s) => s.name === file).code);
     const {secret, id, at, body, signature} = VECTOR;
     writeFileSync(join(dir, 'v.json'), JSON.stringify([secret, id, String(at), body, signature, at]));
     const vector = file.endsWith('php')
       ? [
           'php',
-          ['-r', 'require "webhook.php"; var_export(sah(...json_decode(file_get_contents("v.json"))));'],
+          ['-r', `require "webhook.php"; var_export(${sah}(...json_decode(file_get_contents("v.json"))));`],
         ]
       : [
           'node',
           [
             '--input-type=module',
             '-e',
-            'import {sah} from "./webhook.mjs"; import {readFileSync} from "node:fs"; console.log(sah(...JSON.parse(readFileSync("v.json"))))',
+            `import {${sah}} from "./webhook.mjs"; import {readFileSync} from "node:fs"; console.log(${sah}(...JSON.parse(readFileSync("v.json"))))`,
           ],
         ];
     assert.equal(spawnSync(...vector, {cwd: dir, encoding: 'utf8'}).stdout.trim(), 'true');
 
-    const port = String(20000 + (process.pid % 20000) + (file.endsWith('php') ? 1 : 0));
+    const port = String(20000 + (process.pid % 20000) + n);
     const [cmd, args, env] = run(port);
     const server = spawn(cmd, args, {
       cwd: dir,
@@ -441,10 +462,109 @@ for (const [file, run, skip] of [
       assert.equal(await send(at, signature), Math.abs(now - at) <= 300 ? 204 : 401, 'an old timestamp');
       assert.equal(await send(now, ''), 401, 'no signature');
       assert.equal(await send(now, `${other} ${sign(id, now, body)}`), 204, 'two signatures, one right');
-      assert.equal(readFileSync(join(dir, 'perlu-sinkron'), 'utf8'), 'orders.changed');
+      assert.equal(readFileSync(join(dir, flag), 'utf8'), 'orders.changed');
     } finally {
       server.kill();
     }
+  });
+}
+
+// --- the English pages against the Indonesian ones --------------------------
+
+const list = (dir) =>
+  readdirSync(dir, {recursive: true})
+    .filter((f) => f.endsWith('.md'))
+    .sort();
+const bag = (all) => [...all].sort();
+// `5.000` and `5,000`, `1,25` and `1.25`: the digits are what must agree.
+const numbers = (s) => bag([...s.matchAll(/\d[\d.,:/-]*/g)].map((m) => m[0].replace(/\D/g, '')));
+const split = (md) => {
+  const parts = md.split(/^( *```[^\n]*\n[\s\S]*?^ *```)$/m);
+  return {prose: parts.filter((_, i) => i % 2 === 0).join('\n'), code: parts.filter((_, i) => i % 2)};
+};
+const specWords = (() => {
+  const names = new Set();
+  const walk = (v) => {
+    if (Array.isArray(v)) return v.forEach(walk);
+    if (!v || typeof v !== 'object') return;
+    Object.keys(v.properties ?? {}).forEach((k) => names.add(k));
+    [v.enum ?? [], v['x-extensible-enum'] ?? []].flat().forEach((k) => names.add(String(k)));
+    if (v.in) names.add(v.name);
+    Object.values(v).forEach(walk);
+  };
+  [readMerchantSpec(), ...specVersions().map((v) => readSpec(v))].forEach(walk);
+  return names;
+})();
+// The shape of a page's prose: what each line is, not what it says.
+const outline = (prose) =>
+  prose
+    .split('\n')
+    .filter((l) => l.trim())
+    .map((l) =>
+      /^#+ /.test(l)
+        ? l.match(/^#+/)[0]
+        : /^\s*\|/.test(l)
+          ? `row of ${l.replace(/\\\|/g, '').split('|').length}`
+          : /^\s*(-|\d+\.) /.test(l)
+            ? 'item'
+            : /^<|^import /.test(l)
+              ? l.replace(/ text=".*"/, '')
+              : 'text',
+    );
+// A program with its names, words and comments taken out.
+const COMMENT = {py: /#.*/, sh: /(^|\s)#.*/, php: /(^|\s)\/\/.*/, js: /(^|\s)\/\/.*/};
+const program = (code) => {
+  const lang = code
+    .match(/^ *```(\w*)/)[1]
+    .replace('python', 'py')
+    .replace(/^(mjs|javascript|ts)$/, 'js');
+  const lines = code.split('\n').slice(1, -1);
+  return {
+    lang: code.match(/^ *```(\w*)/)[1],
+    lines: lines.length,
+    api: bag(
+      [...lines.join('\n').matchAll(/(["'])(\w+)\1|\b[a-z]+(?:_[a-z]+)+\b/g)]
+        .map((m) => m[2] ?? m[0])
+        .filter((w) => specWords.has(w)),
+    ),
+    signs: lines.map((l) =>
+      (COMMENT[lang] ? l.replace(COMMENT[lang], '') : l)
+        .replace(/'[^']*'|"[^"]*"/g, 'S')
+        .replaceAll('/en/llms.txt', '/llms.txt')
+        .replace(/[\p{L}\d_-]+/gu, 'w')
+        .replace(/\s+/g, '')
+        .replace(/w+/g, 'w'),
+    ),
+  };
+};
+
+test('every page has its twin in English', () => {
+  assert.deepEqual(list(DOCS.en), list(DOCS.id));
+});
+
+for (const f of list(DOCS.en).filter((n) => existsSync(join(DOCS.id, n)))) {
+  test(`English ${f} says what the Indonesian page says`, () => {
+    const [id, en] = [DOCS.id, DOCS.en].map((d) => split(readFileSync(join(d, f), 'utf8')));
+    assert.deepEqual(outline(en.prose), outline(id.prose), 'outline');
+    // Spans that are API language; a placeholder in words may be translated.
+    const spans = (s) =>
+      bag(
+        [...s.matchAll(/`([^`\n]+)`/g)]
+          .map((m) => m[1])
+          .filter((c) => specWords.has(c) || /^[45]\d\d |^[A-Z]+ \/|^\/|^[A-Z][\w]*-/.test(c)),
+      );
+    assert.deepEqual(spans(en.prose), spans(id.prose), 'code spans');
+    const links = (s) => bag([...s.matchAll(/\]\(([^)#\s]*)/g)].map((m) => m[1]));
+    assert.deepEqual(links(en.prose), links(id.prose), 'links');
+    assert.deepEqual(numbers(en.prose), numbers(id.prose), 'numbers');
+    assert.equal(en.code.length, id.code.length, 'code blocks');
+    en.code.forEach((c, i) => {
+      const [{api, ...twin}, {api: wanted, ...source}] = [program(c), program(id.code[i])];
+      assert.deepEqual(twin, source, c.split('\n')[0]);
+      // An English variable may be an API word too, so more is fine; fewer is a renamed field.
+      for (const w of api) if (wanted.includes(w)) wanted.splice(wanted.indexOf(w), 1);
+      assert.deepEqual(wanted, [], c.split('\n')[0]);
+    });
   });
 }
 

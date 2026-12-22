@@ -1,0 +1,20 @@
+{
+  "docs.copy": {
+    "message": "Copy"
+  },
+  "docs.copied": {
+    "message": "Copied ✓"
+  },
+  "docs.copyPage": {
+    "message": "Copy page"
+  },
+  "docs.copyFailed": {
+    "message": "Could not copy"
+  },
+  "docs.openIn": {
+    "message": "Open in"
+  },
+  "docs.ask": {
+    "message": "Read {url} and help me use it."
+  }
+}

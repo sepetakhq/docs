@@ -1,4 +1,5 @@
 import React, {useState} from 'react';
+import {translate} from '@docusaurus/Translate';
 
 // A prompt a reader hands to their coding agent, with a copy button. The
 // text is also visible and selectable, so a page without a clipboard
@@ -18,7 +19,9 @@ export default function CopyPrompt({text}: {text: string}) {
     <div className="copyPrompt">
       <pre>{text}</pre>
       <button type="button" className="button button--primary button--sm" onClick={copy}>
-        {done ? 'Tersalin ✓' : 'Salin'}
+        {done
+          ? translate({id: 'docs.copied', message: 'Tersalin ✓'})
+          : translate({id: 'docs.copy', message: 'Salin'})}
       </button>
     </div>
   );

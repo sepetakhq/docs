@@ -1,0 +1,50 @@
+{
+  "link.title.Untuk AI dan program": {
+    "message": "For AI and programs",
+    "description": "The title of the footer links column with title=Untuk AI dan program in the footer"
+  },
+  "link.title.Bantuan": {
+    "message": "Help",
+    "description": "The title of the footer links column with title=Bantuan in the footer"
+  },
+  "link.item.label.openapi.json (API toko)": {
+    "message": "openapi.json (Merchant API)",
+    "description": "The label of footer link with label=openapi.json (API toko) linking to https://api.sepetak.com/merchant/v1/openapi.json"
+  },
+  "link.item.label.Ketentuan API": {
+    "message": "API terms",
+    "description": "The label of footer link with label=Ketentuan API linking to https://sepetak.com/syarat/api"
+  },
+  "link.item.label.Masuk": {
+    "message": "Sign in",
+    "description": "The label of footer link with label=Masuk linking to https://sepetak.com/masuk"
+  },
+  "link.item.label.Daftar": {
+    "message": "Sign up",
+    "description": "The label of footer link with label=Daftar linking to https://sepetak.com/daftar"
+  },
+  "copyright": {
+    "message": "© 2026 Sepetak · Made in Indonesia",
+    "description": "The footer copyright"
+  },
+  "link.title.Sepetak": {
+    "message": "Sepetak",
+    "description": "The title of the footer links column with title=Sepetak in the footer"
+  },
+  "link.item.label.llms.txt": {
+    "message": "llms.txt",
+    "description": "The label of footer link with label=llms.txt linking to pathname:///llms.txt"
+  },
+  "link.item.label.llms-full.txt": {
+    "message": "llms-full.txt",
+    "description": "The label of footer link with label=llms-full.txt linking to pathname:///llms-full.txt"
+  },
+  "link.item.label.openapi.json (storefront)": {
+    "message": "openapi.json (storefront)",
+    "description": "The label of footer link with label=openapi.json (storefront) linking to https://sepetak.com/openapi.json"
+  },
+  "link.item.label.halo@sepetak.com": {
+    "message": "halo@sepetak.com",
+    "description": "The label of footer link with label=halo@sepetak.com linking to mailto:halo@sepetak.com"
+  }
+}

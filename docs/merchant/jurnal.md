@@ -142,18 +142,19 @@ for tanggal, akun, n in db.execute(
 
 Manis Bakes, 14 sampai 20 Desember 2026, dua outlet: Pusat dan Stasiun.
 
-| Yang terjadi                                                       | Yang dikirim API                                                                             |
-| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Senin, tunai 47.300, kas menerima 47.000                           | `total` 47300, `cash_rounding` −300                                                          |
-| Senin, kue 550.000. DP QRIS 200.000, sisanya tunai Kamis           | Senin `is_sale` `false`, `deposit_paid` 200000. Kamis `sale_total` 550000, `sale_date` Kamis |
-| Selasa, QRIS 110.000, PPN 11% sudah termasuk                       | `tax_amount` 10901, `tax_added` 0                                                            |
-| Selasa, tunai 24.200, dibatalkan Rabu                              | Selasa `sale_total` 24200. Rabu datang lagi: `is_sale` `false`, `sale_total` 0               |
-| Selasa, tunai 33.000 tanpa internet, sampai Kamis                  | `sale_date` Selasa, `synced_at` Kamis                                                        |
-| Selasa, DP QRIS 100.000, pesanannya dibatalkan Jumat, DP ditahan   | `is_sale` `false`, `deposit_paid` 100000, DP tetap di `payments`                             |
-| Rabu, GoFood 120.000, komisi 24.000                                | `method` `OJOL`, `ojol.fee` 24000                                                            |
-| Rabu, dua pesanan meja dibayar dengan satu QRIS 110.000            | Masing-masing 44000 dan 66000, `bill_number` sama, `fee` sudah dibagi                        |
-| Jumat, online 150.000 + kurir 18.000, pembeli membayar biaya 4.000 | `total` 172000, `sale_total` 168000, `buyer_fee` 4000                                        |
-| Jumat, 1,25 kg à 160.000 + PB1                                     | `qty` 1.25, `unit` `kg`, `line_total` 200000, `sale_total` 220000                            |
+| Yang terjadi                                                                   | Yang dikirim API                                                                             |
+| ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| Senin, tunai 47.300, kas menerima 47.000                                       | `total` 47300, `cash_rounding` −300                                                          |
+| Senin, kopi 50.000 + layanan 2.500 + PB1, dibayar tunai 30.000 dan QRIS 27.750 | `sale_total` 57750, `service_charge` 2500, `tax_amount` 5250, dua baris di `payments`        |
+| Senin, kue 550.000. DP QRIS 200.000, sisanya tunai Kamis                       | Senin `is_sale` `false`, `deposit_paid` 200000. Kamis `sale_total` 550000, `sale_date` Kamis |
+| Selasa, QRIS 110.000, PPN 11% sudah termasuk                                   | `tax_amount` 10901, `tax_added` 0                                                            |
+| Selasa, tunai 24.200, dibatalkan Rabu                                          | Selasa `sale_total` 24200. Rabu datang lagi: `is_sale` `false`, `sale_total` 0               |
+| Selasa, tunai 33.000 tanpa internet, sampai Kamis                              | `sale_date` Selasa, `synced_at` Kamis                                                        |
+| Selasa, DP QRIS 100.000, pesanannya dibatalkan Jumat, DP ditahan               | `is_sale` `false`, `deposit_paid` 100000, DP tetap di `payments`                             |
+| Rabu, GoFood 120.000, komisi 24.000                                            | `method` `OJOL`, `ojol.fee` 24000                                                            |
+| Rabu, dua pesanan meja dibayar dengan satu QRIS 110.000                        | Masing-masing 44000 dan 66000, `bill_number` sama, `fee` sudah dibagi                        |
+| Jumat, online 150.000 + kurir 18.000, pembeli membayar biaya 4.000             | `total` 172000, `sale_total` 168000, `buyer_fee` 4000                                        |
+| Jumat, 1,25 kg à 160.000 + PB1                                                 | `qty` 1.25, `unit` `kg`, `line_total` 200000, `sale_total` 220000                            |
 
 Dijumlah menurut `sale_date` dan `outlet_id`, hanya yang `is_sale` bernilai `true`:
 

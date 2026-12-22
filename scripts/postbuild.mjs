@@ -12,6 +12,9 @@
 //   build/llms-full.txt    everything above in one file
 //   build/{merchant,storefront,mcp}/llms-full.txt  one API at a time
 //
+// The English site gets the same under build/en/. The references are English
+// already, so both languages point at the one copy.
+//
 // Routes and sources come from what Docusaurus itself resolved, not from a
 // second walk of docs/, so a slug in front matter cannot desync the two.
 import {existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs';
@@ -23,29 +26,41 @@ import {LIVE_SPEC_URL, MERCHANT_SPEC_URL, readMerchantSpec, readSpec, specVersio
 const ROOT = new URL('..', import.meta.url).pathname;
 const SITE = 'https://docs.sepetak.com';
 
+// Where a language's pages live, and what its addresses start with.
+const LOCALES = {
+  id: {prefix: '', source: '@site/docs/'},
+  en: {prefix: '/en', source: '@site/i18n/en/docusaurus-plugin-content-docs/current/'},
+};
+
 // Docusaurus leaves one JSON per doc under .docusaurus/.../default/, each
-// naming its permalink, source file and sidebar position.
-export function docRoutes(root = ROOT) {
+// naming its permalink, source file and sidebar position. `path` is the
+// permalink without its language, the same for a page and its twin.
+export function docRoutes(root = ROOT, locale = 'id') {
+  const {prefix, source} = LOCALES[locale];
   const dir = join(root, '.docusaurus/docusaurus-plugin-content-docs/default');
   if (!existsSync(dir)) throw new Error('run `docusaurus build` first');
   return (
     readdirSync(dir)
-      .filter((f) => f.startsWith('site-docs-') && f.endsWith('.json'))
+      .filter((f) => f.startsWith('site-') && f.endsWith('.json'))
       .map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8')))
-      .filter((m) => m.permalink && m.source)
+      .filter((m) => m.permalink && m.source?.startsWith(source))
       // A metadata file can outlive its doc (the cache is not cleared on delete).
       .filter((m) => existsSync(join(root, m.source.replace(/^@site\//, ''))))
       .map((m) => ({
-        permalink: m.permalink,
+        path: m.permalink.slice(prefix.length) || '/',
+        md: mirror(m.permalink.slice(prefix.length) || '/', prefix),
         title: m.title,
         description: m.description ?? '',
         file: m.source.replace(/^@site\//, ''),
         position: m.sidebarPosition ?? Infinity,
       }))
-      // Reading order, as the sidebar shows it; permalink breaks ties.
-      .sort((a, b) => a.position - b.position || a.permalink.localeCompare(b.permalink))
+      // Reading order, as the sidebar shows it; path breaks ties.
+      .sort((a, b) => a.position - b.position || a.path.localeCompare(b.path))
   );
 }
+
+// The Markdown copy of a page: its address plus .md, the home page index.md.
+const mirror = (path, prefix = '') => `${prefix}${path === '/' ? '/index' : path}.md`;
 
 // Applies fn to the prose of a page and leaves its code blocks as they are.
 const outsideCode = (md, fn) =>
@@ -58,7 +73,7 @@ const outsideCode = (md, fn) =>
 // component that carries its words in `text` (CopyPrompt) keeps them as a
 // fenced block, and site links point at the Markdown mirrors, so an agent
 // reading one .md file can follow every link without landing on HTML.
-export function toPlainMarkdown(src) {
+export function toPlainMarkdown(src, prefix = '') {
   const md = outsideCode(src.replace(/^---\n[\s\S]*?\n---\n/, ''), (prose) =>
     prose
       .split('\n')
@@ -75,7 +90,7 @@ export function toPlainMarkdown(src) {
       .replace(/\]\(\/([^)#\s]*)(#[^)\s]*)?\)/g, (_, path, hash = '') =>
         /^(merchant\/)?api$/.test(path)
           ? `](${SITE}/${path}/reference.md${hash})`
-          : `](${SITE}/${path || 'index'}.md${hash})`,
+          : `](${SITE}${mirror(`/${path}`, prefix)}${hash})`,
       )
       .replace(/\n{3,}/g, '\n\n'),
   );
@@ -186,7 +201,7 @@ export function fieldLines(schema, prefix = '', required = true) {
 }
 
 // What a model gets wrong without being told, per API. In English: it is read
-// by machines, next to an Indonesian guide.
+// by machines, next to either guide.
 const APIS = [
   {
     key: 'merchant',
@@ -237,11 +252,10 @@ const APIS = [
   },
 ];
 
-const link = (r) => `${SITE}${r.permalink === '/' ? '/index' : r.permalink}.md`;
-const line = (r) => `- [${r.title}](${link(r)})${r.description ? `: ${r.description}` : ''}`;
+const line = (r) => `- [${r.title}](${SITE}${r.md})${r.description ? `: ${r.description}` : ''}`;
 const home = {merchant: '/merchant', storefront: '/storefront', mcp: '/mcp'};
 const pagesOf = (routes, api) =>
-  routes.filter((r) => r.permalink === home[api.key] || r.permalink.startsWith(`/${api.dir}/`));
+  routes.filter((r) => r.path === home[api.key] || r.path.startsWith(`/${api.dir}/`));
 const rulesOf = (api, current) => api.rules.map((t) => `- ${t.replace('CURRENT', current)}`);
 
 const references = (current) => ({
@@ -259,14 +273,17 @@ const references = (current) => ({
 // The index an agent reads first: which API, the rules it must follow, then
 // its guide, reference and spec. The APIs never mix, so a model is not offered
 // a key where none is taken.
-export function llmsIndex(routes, current) {
+export function llmsIndex(routes, current, locale = 'id') {
+  const {prefix} = LOCALES[locale];
   const used = APIS.flatMap((api) => pagesOf(routes, api));
   return [
     '# Sepetak',
     '',
     "> Sepetak runs online stores and tills for Indonesian small shops. It has three doors for programs; pick one, because their keys and quantities differ. (1) Merchant API: connects an ERP, accounting, warehouse or bot to a shop, server to server, with an API key of its owner. (2) Storefront API: build a shop's own buyer-facing site, catalogue to checkout, without a key. (3) MCP: an AI assistant runs a shop.",
     '',
-    'The guides are in Indonesian; field names, error codes and the references are in English.',
+    locale === 'en'
+      ? `These guides are in English. The same in Indonesian: ${SITE}/llms.txt`
+      : `These guides are in Indonesian; field names, error codes and the references are in English. The same guides in English: ${SITE}/en/llms.txt`,
     '',
     ...APIS.flatMap((api) => [
       `## ${api.title}`,
@@ -277,7 +294,7 @@ export function llmsIndex(routes, current) {
       '',
       'Pages:',
       '',
-      `- [All of it in one file](${SITE}/${api.key}/llms-full.txt)`,
+      `- [All of it in one file](${SITE}${prefix}/${api.key}/llms-full.txt)`,
       ...pagesOf(routes, api).map(line),
       ...references(current)[api.key],
       '',
@@ -289,7 +306,7 @@ export function llmsIndex(routes, current) {
   ].join('\n');
 }
 
-const section = (p) => `\n---\n\n<!-- ${SITE}${p.permalink} -->\n\n${p.md}`;
+const section = (p) => `\n---\n\n<!-- ${SITE}${p.md} -->\n\n${p.text}`;
 
 // One API in one file: its rules, the conventions page, its guide, its reference.
 export function llmsFull(api, pages, reference, current) {
@@ -300,7 +317,7 @@ export function llmsFull(api, pages, reference, current) {
     '',
     ...rulesOf(api, current),
     '',
-    ...pages.filter((p) => p.permalink === '/konvensi').map(section),
+    ...pages.filter((p) => p.path === '/konvensi').map(section),
     ...pagesOf(pages, api).map(section),
     ...(reference ? ['\n---\n\n' + reference] : []),
   ].join('\n');
@@ -312,42 +329,44 @@ export function run(root = ROOT) {
     mkdirSync(dirname(join(build, path)), {recursive: true});
     writeFileSync(join(build, path), text);
   };
-  const routes = docRoutes(root);
-  const pages = routes.map((r) => ({...r, md: toPlainMarkdown(readFileSync(join(root, r.file), 'utf8'))}));
-  for (const p of pages)
-    put(
-      p.permalink === '/' ? 'index.md' : `${p.permalink}.md`,
-      `${p.md}\n---\n\nAll pages, and the rules to follow: ${SITE}/llms.txt\n`,
-    );
   const [current] = specVersions();
   const merchant = readMerchantSpec();
   const refs = {
     merchant: ['merchant/api', referenceMarkdown(merchant, merchant.servers[0].url)],
     storefront: ['api', referenceMarkdown(readSpec(current))],
   };
-  for (const [route, md] of Object.values(refs)) {
-    put(`${route}/reference.md`, md);
+  for (const [route, md] of Object.values(refs)) put(`${route}/reference.md`, md);
+  const counts = {};
+  for (const [locale, {prefix}] of Object.entries(LOCALES)) {
+    const routes = docRoutes(root, locale);
+    const pages = routes.map((r) => ({
+      ...r,
+      text: toPlainMarkdown(readFileSync(join(root, r.file), 'utf8'), prefix),
+    }));
+    for (const p of pages)
+      put(p.md, `${p.text}\n---\n\nAll pages, and the rules to follow: ${SITE}${prefix}/llms.txt\n`);
+    for (const [route, md] of Object.values(refs))
+      put(
+        `${prefix}/${route}.md`,
+        `${md.split('\n')[0]}\n\nThe reference as Markdown is at ${SITE}/${route}/reference.md.\n`,
+      );
+    for (const api of APIS)
+      put(`${prefix}/${api.key}/llms-full.txt`, llmsFull(api, pages, refs[api.key]?.[1], current));
+    const index = llmsIndex(routes, current, locale);
+    put(`${prefix}/llms.txt`, index);
     put(
-      `${route}.md`,
-      `${md.split('\n')[0]}\n\nThe reference as Markdown is at ${SITE}/${route}/reference.md.\n`,
+      `${prefix}/llms-full.txt`,
+      [index, ...pages.map(section), ...Object.values(refs).map(([, md]) => '\n---\n\n' + md)].join('\n'),
     );
+    counts[locale] = pages.length;
   }
-  for (const api of APIS) put(`${api.key}/llms-full.txt`, llmsFull(api, pages, refs[api.key]?.[1], current));
-  put('llms.txt', llmsIndex(routes, current));
-  put(
-    'llms-full.txt',
-    [
-      llmsIndex(routes, current),
-      ...pages.map(section),
-      ...Object.values(refs).map(([, md]) => '\n---\n\n' + md),
-    ].join('\n'),
-  );
-  return {pages: pages.length, current};
+  if (counts.en !== counts.id) throw new Error(`pages differ per language: ${JSON.stringify(counts)}`);
+  return {pages: counts.id, current};
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const {pages, current} = run();
   console.log(
-    `postbuild: ${pages} markdown mirrors, api/reference.md (${current}), merchant/api/reference.md, llms.txt, llms-full.txt (whole and per API)`,
+    `postbuild: ${pages} markdown mirrors per language, api/reference.md (${current}), merchant/api/reference.md, llms.txt, llms-full.txt (whole and per API), also under en/`,
   );
 }

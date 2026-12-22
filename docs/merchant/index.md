@@ -77,7 +77,3 @@ Semuanya tetap di backoffice atau Kasir.
 Baru mulai? [Buat kunci](/merchant/kunci), lalu lakukan [panggilan pertama](/merchant/mulai). Sekitar lima menit.
 
 Sebelum dipakai sungguhan, baca [Kesalahan](/merchant/kesalahan), [Batas](/merchant/batas), dan [Uji coba](/merchant/uji-coba). Pemakaiannya diatur [Ketentuan API](https://sepetak.com/syarat/api).
-
-## In English
-
-The merchant API connects your own server to a Sepetak shop. Base URL `https://api.sepetak.com/merchant/v1`, header `Authorization: Bearer sak_…`, shops on the Mula plan and up. The owner makes the key in the backoffice under Pengaturan › Domain & API › Kunci API and ticks what it may change. Start with `GET /key`. Lists are read with a cursor. Products, stock, orders (also ones paid elsewhere), bookings, promotions, points and expenses can be written; money itself never moves through this API. The [reference](/merchant/api) is in English.

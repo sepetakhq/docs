@@ -12,7 +12,7 @@
     "serve": "docusaurus serve",
     "clear": "docusaurus clear",
     "test": "node --test scripts/scripts.test.mjs",
-    "lint": "prettier --check . && markdownlint-cli2 \"docs/**/*.md\"",
+    "lint": "prettier --check . && markdownlint-cli2 \"docs/**/*.md\" \"i18n/**/*.md\"",
     "format": "prettier --write .",
     "typecheck": "tsc",
     "docusaurus": "docusaurus"

@@ -73,6 +73,9 @@ const config: Config = {
   tagline: 'Hubungkan sistem dan toko online Anda sendiri ke Sepetak.',
   favicon: 'img/favicon.svg',
   future: {v4: true},
+  // One name for both languages, or a reader who picks light gets dark again in
+  // the other: the default name is made from the address.
+  storage: {namespace: 'docs'},
 
   url: 'https://docs.sepetak.com',
   baseUrl: '/',
@@ -86,7 +89,13 @@ const config: Config = {
   onBrokenAnchors: 'throw',
   markdown: {hooks: {onBrokenMarkdownLinks: 'throw'}},
 
-  i18n: {defaultLocale: 'id', locales: ['id']},
+  // Indonesian is the source; English is a twin of every page under
+  // i18n/en/, at /en/<same path>. scripts.test.mjs keeps the two alike.
+  i18n: {
+    defaultLocale: 'id',
+    locales: ['id', 'en'],
+    localeConfigs: {id: {label: 'Bahasa Indonesia'}, en: {label: 'English'}},
+  },
 
   // Each page's own Markdown copy is linked from src/theme/DocItem/Content.
   headTags: [
@@ -105,6 +114,7 @@ const config: Config = {
           sidebarPath: './sidebars.ts',
           exclude: ['**/_*.{js,jsx,ts,tsx,md,mdx}', '**/_*/**'],
           editUrl: 'https://github.com/sepetakhq/docs/edit/main/',
+          editLocalizedFiles: true,
         },
         blog: false,
         theme: {customCss: './src/css/custom.css'},
@@ -174,7 +184,7 @@ const config: Config = {
   ],
 
   themeConfig: {
-    colorMode: {respectPrefersColorScheme: true},
+    colorMode: {defaultMode: 'dark'},
     navbar: {
       title: 'sepetak docs',
       items: [
@@ -182,15 +192,7 @@ const config: Config = {
         {type: 'docSidebar', sidebarId: 'storefront', position: 'left', label: 'Storefront'},
         {type: 'docSidebar', sidebarId: 'mcp', position: 'left', label: 'Asisten AI'},
         {to: '/konvensi', label: 'Konvensi', position: 'left'},
-        {
-          type: 'dropdown',
-          label: 'Referensi',
-          position: 'left',
-          items: [
-            {to: '/merchant/api', label: 'API toko'},
-            {to: '/api', label: 'Storefront'},
-          ],
-        },
+        {type: 'localeDropdown', position: 'right'},
         {href: 'https://sepetak.com', label: 'sepetak.com', position: 'right'},
         {href: 'https://github.com/sepetakhq/docs', label: 'GitHub', position: 'right'},
       ],

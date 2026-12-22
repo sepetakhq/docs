@@ -1,6 +1,6 @@
 {
   // Hand-written pages only; generated ones are checked by their generator.
-  "ignores": ["docs/changelog.md", "node_modules/**", "build/**"],
+  "ignores": ["docs/changelog.md", "i18n/**/changelog.md", "node_modules/**", "build/**"],
   "config": {
     "default": true,
     "MD013": false, // line length: tables and URLs

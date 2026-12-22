@@ -1,0 +1,54 @@
+{
+  "sidebar.merchant.category.Penjualan dan uang": {
+    "message": "Sales and money",
+    "description": "The label for category 'Penjualan dan uang' in sidebar 'merchant'"
+  },
+  "sidebar.merchant.category.Produk dan stok": {
+    "message": "Products and stock",
+    "description": "The label for category 'Produk dan stok' in sidebar 'merchant'"
+  },
+  "sidebar.merchant.category.Pesanan": {
+    "message": "Orders",
+    "description": "The label for category 'Pesanan' in sidebar 'merchant'"
+  },
+  "sidebar.merchant.category.Pelanggan, kru, dan toko": {
+    "message": "Customers, staff and shop",
+    "description": "The label for category 'Pelanggan, kru, dan toko' in sidebar 'merchant'"
+  },
+  "sidebar.merchant.category.Sebelum dipakai": {
+    "message": "Before you go live",
+    "description": "The label for category 'Sebelum dipakai' in sidebar 'merchant'"
+  },
+  "sidebar.merchant.link.Daftar semua panggilan (English)": {
+    "message": "All calls and fields",
+    "description": "The label for link 'Daftar semua panggilan (English)' in sidebar 'merchant', linking to '/merchant/api'"
+  },
+  "sidebar.merchant.link.Konvensi": {
+    "message": "Conventions",
+    "description": "The label for link 'Konvensi' in sidebar 'merchant', linking to '/konvensi'"
+  },
+  "sidebar.storefront.category.Membuat toko": {
+    "message": "Build a storefront",
+    "description": "The label for category 'Membuat toko' in sidebar 'storefront'"
+  },
+  "sidebar.storefront.category.Sebelum dipakai": {
+    "message": "Before you go live",
+    "description": "The label for category 'Sebelum dipakai' in sidebar 'storefront'"
+  },
+  "sidebar.storefront.link.Daftar semua panggilan (English)": {
+    "message": "All calls and fields",
+    "description": "The label for link 'Daftar semua panggilan (English)' in sidebar 'storefront', linking to '/api'"
+  },
+  "sidebar.storefront.link.Konvensi": {
+    "message": "Conventions",
+    "description": "The label for link 'Konvensi' in sidebar 'storefront', linking to '/konvensi'"
+  },
+  "sidebar.mcp.link.Konvensi": {
+    "message": "Conventions",
+    "description": "The label for link 'Konvensi' in sidebar 'mcp', linking to '/konvensi'"
+  },
+  "version.label": {
+    "message": "Next",
+    "description": "The label for version current"
+  }
+}

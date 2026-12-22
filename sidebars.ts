@@ -10,6 +10,7 @@ const sidebars: SidebarsConfig = {
     'merchant/index',
     'merchant/kunci',
     'merchant/mulai',
+    {type: 'link', label: 'Daftar semua panggilan (English)', href: '/merchant/api'},
     {
       type: 'category',
       label: 'Penjualan dan uang',
@@ -61,12 +62,12 @@ const sidebars: SidebarsConfig = {
       ],
     },
     conventions,
-    {type: 'link', label: 'Referensi (English)', href: '/merchant/api'},
   ],
   storefront: [
     'guide/index',
     'guide/access',
     'guide/quickstart',
+    {type: 'link', label: 'Daftar semua panggilan (English)', href: '/api'},
     {
       type: 'category',
       label: 'Membuat toko',
@@ -80,7 +81,6 @@ const sidebars: SidebarsConfig = {
       items: ['guide/testing', 'guide/errors', 'guide/limits', 'guide/versions', 'changelog'],
     },
     conventions,
-    {type: 'link', label: 'Referensi (English)', href: '/api'},
   ],
   mcp: ['mcp/index', 'mcp/produk', 'mcp/alat', 'mcp/aturan', conventions],
 };

@@ -1,6 +1,8 @@
 import React, {useState, type ComponentProps} from 'react';
 import Head from '@docusaurus/Head';
+import Translate, {translate} from '@docusaurus/Translate';
 import {useDoc} from '@docusaurus/plugin-content-docs/client';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import Content from '@theme-original/DocItem/Content';
 
 const SITE = 'https://docs.sepetak.com';
@@ -9,9 +11,14 @@ const SITE = 'https://docs.sepetak.com';
 // These hand it to a person's AI assistant, and the head links tell a crawler.
 export default function DocItemContent(props: ComponentProps<typeof Content>) {
   const {permalink} = useDoc().metadata;
-  const md = `${permalink === '/' ? '/index' : permalink}.md`;
-  const [label, setLabel] = useState('Salin halaman');
-  const ask = encodeURIComponent(`Baca ${SITE}${md} lalu bantu saya memakainya.`);
+  // The home page is / or /en/.
+  const home = useBaseUrl('/');
+  const md = permalink === home || `${permalink}/` === home ? `${home}index.md` : `${permalink}.md`;
+  const idle = translate({id: 'docs.copyPage', message: 'Salin halaman'});
+  const [label, setLabel] = useState(idle);
+  const ask = encodeURIComponent(
+    translate({id: 'docs.ask', message: 'Baca {url} lalu bantu saya memakainya.'}, {url: SITE + md}),
+  );
 
   async function copy() {
     try {
@@ -21,11 +28,11 @@ export default function DocItemContent(props: ComponentProps<typeof Content>) {
         return new Blob([await r.text()], {type: 'text/plain'});
       });
       await navigator.clipboard.write([new ClipboardItem({'text/plain': text})]);
-      setLabel('Tersalin ✓');
+      setLabel(translate({id: 'docs.copied', message: 'Tersalin ✓'}));
     } catch {
-      setLabel('Gagal menyalin');
+      setLabel(translate({id: 'docs.copyFailed', message: 'Gagal menyalin'}));
     }
-    setTimeout(() => setLabel('Salin halaman'), 2000);
+    setTimeout(() => setLabel(idle), 2000);
   }
 
   return (
@@ -38,11 +45,15 @@ export default function DocItemContent(props: ComponentProps<typeof Content>) {
           {label}
         </button>
         <a href={`https://chatgpt.com/?q=${ask}`} target="_blank" rel="noopener noreferrer">
-          <span>Buka di&nbsp;</span>
+          <span>
+            <Translate id="docs.openIn">Buka di</Translate>&nbsp;
+          </span>
           ChatGPT
         </a>
         <a href={`https://claude.ai/new?q=${ask}`} target="_blank" rel="noopener noreferrer">
-          <span>Buka di&nbsp;</span>
+          <span>
+            <Translate id="docs.openIn">Buka di</Translate>&nbsp;
+          </span>
           Claude
         </a>
       </div>

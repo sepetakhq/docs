@@ -1,6 +1,6 @@
 # Sepetak docs
 
-The source of [docs.sepetak.com](https://docs.sepetak.com), in Indonesian: how to connect a system to a shop (the merchant API, `/merchant`), build a storefront on one (`/storefront`), and run one from an AI assistant (MCP, `/mcp`). Docusaurus for the guides, [Scalar](https://scalar.com) for the references at `/merchant/api` and `/api` (rendered in the browser from the committed specs, pinned CDN version), static, deployed by Cloudflare Pages on every push to `main`.
+The source of [docs.sepetak.com](https://docs.sepetak.com), in Indonesian and, under `/en`, in English: how to connect a system to a shop (the merchant API, `/merchant`), build a storefront on one (`/storefront`), and run one from an AI assistant (MCP, `/mcp`). Docusaurus for the guides, [Scalar](https://scalar.com) for the references at `/merchant/api` and `/api` (rendered in the browser from the committed specs, pinned CDN version), static, deployed by Cloudflare Pages on every push to `main`.
 
 ## What is where
 
@@ -8,6 +8,7 @@ The source of [docs.sepetak.com](https://docs.sepetak.com), in Indonesian: how t
 | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
 | `docs/index.md`, `docs/konvensi.md`                                                   | The home page, and what the three APIs share                                                                                                                                           | hand                |
 | `specs/<version>.json`                                                                | The OpenAPI document per API version, copied from `https://sepetak.com/openapi.json`                                                                                                   | `npm run spec:sync` |
+| `i18n/en/`                                                                            | The same pages in English, one twin per page, kept alike by a test, and the menu words                                                                                                 | hand                |
 | `docs/merchant/*.md`                                                                  | The merchant API guide                                                                                                                                                                 | hand                |
 | `docs/guide/*.md`                                                                     | The storefront API guide                                                                                                                                                               | hand                |
 | `docs/mcp/*.md`                                                                       | The MCP guide                                                                                                                                                                          | hand                |
@@ -50,7 +51,7 @@ SEPETAK_API=http://localhost:8090/merchant/v1 SEPETAK_KEY=sak_... npm run sample
 
 ## For AI agents
 
-`https://docs.sepetak.com/llms.txt` is the index, with the rules to follow for each API; `/merchant/llms-full.txt`, `/storefront/llms-full.txt` and `/mcp/llms-full.txt` are one API in one file; every guide page exists as Markdown at its URL plus `.md` (the home page is `/index.md`); `/api/reference.md` is the whole current API as plain Markdown; the OpenAPI document itself is served by the platform at `https://sepetak.com/openapi.json`.
+`https://docs.sepetak.com/llms.txt` is the index, with the rules to follow for each API; `/merchant/llms-full.txt`, `/storefront/llms-full.txt` and `/mcp/llms-full.txt` are one API in one file; every guide page exists as Markdown at its URL plus `.md` (the home page is `/index.md`); `/api/reference.md` is the whole current API as plain Markdown; the same in English starts at `https://docs.sepetak.com/en/llms.txt`; the OpenAPI document itself is served by the platform at `https://sepetak.com/openapi.json`.
 
 ## License
 

@@ -47,7 +47,7 @@ Di API toko, `201` berarti baru dibuat dan `200` berarti sudah ada: jawabannya h
 
 Produk yang diulang dijawab `409 sku_taken`, dan `details.product_id` adalah produk yang sudah dibuat.
 
-Ulangi hanya untuk `429`, `5xx`, koneksi yang putus, dan `409` yang membawa `Retry-After`. Ada `Retry-After`? Tunggu selama itu. Tidak ada? Tunggu 2, 4, 8, lalu 16 detik.
+Ulangi hanya untuk `429`, `5xx`, koneksi yang putus, dan `409` yang membawa `Retry-After`. Ada `Retry-After`? Tunggu selama itu. Tidak ada? Tunggu 2, 4, 8, 16, lalu 32 detik.
 
 ## Kesalahan
 
