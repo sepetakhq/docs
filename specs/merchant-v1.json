@@ -2824,6 +2824,10 @@
               "$ref": "#/components/schemas/PriceLine"
             },
             "description": "1 to 100 items, each once."
+          },
+          "confirm": {
+            "type": "boolean",
+            "description": "true saves prices that would otherwise be answered with confirm_needed."
           }
         },
         "required": [
@@ -3195,6 +3199,10 @@
               "$ref": "#/components/schemas/NewVariant"
             },
             "description": "At most 100. With them, sku, price and cost go here and not on the product."
+          },
+          "confirm": {
+            "type": "boolean",
+            "description": "true saves prices that would otherwise be answered with confirm_needed."
           }
         },
         "required": [
@@ -3333,6 +3341,10 @@
             ],
             "description": "What one unit costs, of a product without variants. Null: not known. Needs the right cost; without it null changes nothing.",
             "format": "int64"
+          },
+          "confirm": {
+            "type": "boolean",
+            "description": "true saves a price that would otherwise be answered with confirm_needed."
           }
         }
       },
@@ -10923,6 +10935,31 @@
               }
             }
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "confirm_needed": {
+                    "value": {
+                      "error": {
+                        "code": "confirm_needed",
+                        "message": "Ada harga yang perlu dicek sebelum disimpan."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`confirm_needed`: A price looks like a slip, and nothing was saved: Rp 0, under Rp 100, a fifth or less of what it was, or five times or more. `message` asks about the first in Indonesian and `details.items` lists every question. Send the same body again with `confirm: true` to save it as it is.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "413": {
             "content": {
               "application/json": {
@@ -11755,6 +11792,14 @@
             "content": {
               "application/json": {
                 "examples": {
+                  "confirm_needed": {
+                    "value": {
+                      "error": {
+                        "code": "confirm_needed",
+                        "message": "Ada harga yang perlu dicek sebelum disimpan."
+                      }
+                    }
+                  },
                   "conflict": {
                     "value": {
                       "error": {
@@ -11793,7 +11838,7 @@
                 }
               }
             },
-            "description": "`sku_taken`: Another product of the shop has this SKU, on itself or on a variant, whatever the letter case. `details.product_id` is that product: after a create whose answer was lost, it is the one you made. `details.archived` true: bring it back instead of making a second one.\n\n`plan_limit`: The shop's plan has no room for it. `details` has `quota`, `used` and `max`. A product takes one place, or one per variant; archived products take none.\n\n`conflict`: Something else changed the same product, its images or its category at the same moment, and nothing was saved. Read it again, then retry. For an order the code is `order_changed`.\n\n`recipes_off`: The shop has ingredients and recipes switched off.",
+            "description": "`sku_taken`: Another product of the shop has this SKU, on itself or on a variant, whatever the letter case. `details.product_id` is that product: after a create whose answer was lost, it is the one you made. `details.archived` true: bring it back instead of making a second one.\n\n`plan_limit`: The shop's plan has no room for it. `details` has `quota`, `used` and `max`. A product takes one place, or one per variant; archived products take none.\n\n`conflict`: Something else changed the same product, its images or its category at the same moment, and nothing was saved. Read it again, then retry. For an order the code is `order_changed`.\n\n`recipes_off`: The shop has ingredients and recipes switched off.\n\n`confirm_needed`: A price looks like a slip, and nothing was saved: Rp 0, under Rp 100, a fifth or less of what it was, or five times or more. `message` asks about the first in Indonesian and `details.items` lists every question. Send the same body again with `confirm: true` to save it as it is.",
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
@@ -12610,6 +12655,14 @@
             "content": {
               "application/json": {
                 "examples": {
+                  "confirm_needed": {
+                    "value": {
+                      "error": {
+                        "code": "confirm_needed",
+                        "message": "Ada harga yang perlu dicek sebelum disimpan."
+                      }
+                    }
+                  },
                   "conflict": {
                     "value": {
                       "error": {
@@ -12664,7 +12717,7 @@
                 }
               }
             },
-            "description": "`sku_taken`: Another product of the shop has this SKU, on itself or on a variant, whatever the letter case. `details.product_id` is that product: after a create whose answer was lost, it is the one you made. `details.archived` true: bring it back instead of making a second one.\n\n`plan_limit`: The shop's plan has no room for it. `details` has `quota`, `used` and `max`. A product takes one place, or one per variant; archived products take none.\n\n`conflict`: Something else changed the same product, its images or its category at the same moment, and nothing was saved. Read it again, then retry. For an order the code is `order_changed`.\n\n`recipes_off`: The shop has ingredients and recipes switched off.\n\n`unit_locked`: The unit cannot change while any outlet holds stock of the product, an open order has it, or it has a recipe.\n\n`ingredient_in_use`: A recipe uses this product. `details.products` lists the products made with it, by `id` and `name`.",
+            "description": "`sku_taken`: Another product of the shop has this SKU, on itself or on a variant, whatever the letter case. `details.product_id` is that product: after a create whose answer was lost, it is the one you made. `details.archived` true: bring it back instead of making a second one.\n\n`plan_limit`: The shop's plan has no room for it. `details` has `quota`, `used` and `max`. A product takes one place, or one per variant; archived products take none.\n\n`conflict`: Something else changed the same product, its images or its category at the same moment, and nothing was saved. Read it again, then retry. For an order the code is `order_changed`.\n\n`recipes_off`: The shop has ingredients and recipes switched off.\n\n`confirm_needed`: A price looks like a slip, and nothing was saved: Rp 0, under Rp 100, a fifth or less of what it was, or five times or more. `message` asks about the first in Indonesian and `details.items` lists every question. Send the same body again with `confirm: true` to save it as it is.\n\n`unit_locked`: The unit cannot change while any outlet holds stock of the product, an open order has it, or it has a recipe.\n\n`ingredient_in_use`: A recipe uses this product. `details.products` lists the products made with it, by `id` and `name`.",
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"

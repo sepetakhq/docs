@@ -53,6 +53,7 @@ curl -s "https://api.sepetak.com/api/merchant/v1/shops/$SEPETAK_SHOP/prices" \
 - `cost` perlu izin **Harga modal**. Field yang tidak dikirim tidak berubah.
 - Satu baris salah? Tidak ada yang tersimpan. `details.lines` menyebut baris dan sebabnya ([Kesalahan](/merchant/kesalahan)).
 - Mengirim ulang isi yang sama tidak mengubah apa pun.
+- Harga yang tampak salah ketik ditanyakan dulu, sama seperti di backoffice: jadi Rp 0, di bawah Rp 100, turun ke seperlima atau kurang, atau naik lima kali lipat atau lebih. Jawabannya `409 confirm_needed`, dan belum ada yang tersimpan. `details.items` berisi setiap pertanyaannya. Kalau harganya memang benar, kirim isi yang sama dengan `"confirm": true`. Ini juga berlaku untuk produk baru dan **Ubah produk**.
 
 Pemilik toko bisa melihat harga lama dan baru di backoffice, dan mendapat email kalau lebih dari 20 barang berubah.
 
