@@ -111,3 +111,35 @@
     min-width: 8.5rem;
   }
 }
+
+/* The language switch (the only dropdown in the bar) stays in sight on a
+   narrow screen, where the theme puts it two taps deep. A phone gets the
+   icon; the label stays for screen readers. */
+@media (max-width: 996px) {
+  .navbar__items--right > .dropdown {
+    display: inline-block;
+  }
+  /* The theme lays the search box over whatever is beside it. */
+  .navbar__items--right > [class*='navbarSearchContainer'] {
+    position: static;
+  }
+}
+@media (max-width: 480px) {
+  .navbar__items--right > .dropdown {
+    padding: 0 0.25rem;
+  }
+  .navbar__items--right > .dropdown > .navbar__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    font-size: 0;
+  }
+  .navbar__items--right > .dropdown > .navbar__link svg {
+    margin: 0;
+  }
+  .navbar__items--right > .dropdown > .navbar__link::after {
+    display: none;
+  }
+}
