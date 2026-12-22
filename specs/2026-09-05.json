@@ -2254,6 +2254,17 @@
                   "destination_label": {
                     "type": "string"
                   },
+                  "destination_point": {
+                    "properties": {
+                      "lat": {
+                        "type": "number"
+                      },
+                      "lng": {
+                        "type": "number"
+                      }
+                    },
+                    "type": "object"
+                  },
                   "destination_ref": {
                     "type": "string"
                   },
