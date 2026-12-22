@@ -921,7 +921,7 @@
           },
           "kind": {
             "type": "string",
-            "description": "void: items off an open table order. free: items given away (Gratis). discount: a percentage off by hand. sale_void: a whole paid Kasir sale undone. One of `void`, `free`, `discount`, `sale_void`; more may be added.",
+            "description": "void: items off an open table order. free: items given away (Gratis). discount: a percentage off by hand. sale_void: a whole paid sale undone, at the Kasir or through this API. One of `void`, `free`, `discount`, `sale_void`; more may be added.",
             "x-extensible-enum": [
               "void",
               "free",
@@ -1215,7 +1215,7 @@
               "string",
               "null"
             ],
-            "description": "Where the work stands on Layar Pesanan. new: not started. done: served, or collected. Null when it is not on that screen: a link nobody paid yet, a sale handed over at once. One of `new`, `preparing`, `ready`, `done`; more may be added.",
+            "description": "Where the work stands on Layar Pesanan. new: not started. done: served, or collected. Null when it is not on that screen: a link nobody paid yet, a sale handed over at once, a cancelled order. One of `new`, `preparing`, `ready`, `done`; more may be added.",
             "x-extensible-enum": [
               "new",
               "preparing",
@@ -3977,7 +3977,7 @@
               "string",
               "null"
             ],
-            "description": "Where the work stands on Layar Pesanan. new: not started. done: served, or collected. Null when it is not on that screen: a link nobody paid yet, a sale handed over at once. One of `new`, `preparing`, `ready`, `done`; more may be added.",
+            "description": "Where the work stands on Layar Pesanan. new: not started. done: served, or collected. Null when it is not on that screen: a link nobody paid yet, a sale handed over at once, a cancelled order. One of `new`, `preparing`, `ready`, `done`; more may be added.",
             "x-extensible-enum": [
               "new",
               "preparing",
