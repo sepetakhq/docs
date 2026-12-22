@@ -9,18 +9,18 @@ sidebar_position: 23
 Perlu izin **Pesanan**. Ketiganya menjawab pesanan seperti keadaannya sekarang.
 
 ```sh title="kirim.sh"
-curl -s "https://api.sepetak.com/api/merchant/v1/shops/$SEPETAK_SHOP/orders/$SEPETAK_ORDER/ship" \
+curl -s "https://api.sepetak.com/merchant/v1/shops/$SEPETAK_SHOP/orders/$SEPETAK_ORDER/ship" \
   -H "Authorization: Bearer $SEPETAK_KEY" \
   -d '{"awb": "JNE0012345678"}'
 ```
 
 ```sh title="selesai.sh"
-curl -s -X POST "https://api.sepetak.com/api/merchant/v1/shops/$SEPETAK_SHOP/orders/$SEPETAK_ORDER/complete" \
+curl -s -X POST "https://api.sepetak.com/merchant/v1/shops/$SEPETAK_SHOP/orders/$SEPETAK_ORDER/complete" \
   -H "Authorization: Bearer $SEPETAK_KEY"
 ```
 
 ```sh title="batal.sh"
-curl -s "https://api.sepetak.com/api/merchant/v1/shops/$SEPETAK_SHOP/orders/$SEPETAK_UNPAID/cancel" \
+curl -s "https://api.sepetak.com/merchant/v1/shops/$SEPETAK_SHOP/orders/$SEPETAK_UNPAID/cancel" \
   -H "Authorization: Bearer $SEPETAK_KEY" \
   -d '{"reason": "Pembeli batal"}'
 ```

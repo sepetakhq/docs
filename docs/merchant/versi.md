@@ -6,7 +6,7 @@ sidebar_position: 33
 
 # Versi
 
-Versi ada di alamatnya: `/api/merchant/v1`. Versi ini hanya bertambah.
+Versi ada di alamatnya: `/merchant/v1`. Versi ini hanya bertambah.
 
 **Bisa terjadi kapan saja**, jadi siapkan program Anda:
 

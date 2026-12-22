@@ -20,7 +20,7 @@ Kalau yang Anda perlukan hanya angkanya, tidak perlu menyalin pesanan. Tiga lapo
 
 ```sh title="laporan.sh"
 curl -s -o penjualan.csv \
-  "https://api.sepetak.com/api/merchant/v1/shops/$SEPETAK_SHOP/reports/sales?from=2026-12-14&to=2026-12-20&format=csv" \
+  "https://api.sepetak.com/merchant/v1/shops/$SEPETAK_SHOP/reports/sales?from=2026-12-14&to=2026-12-20&format=csv" \
   -H "Authorization: Bearer $SEPETAK_KEY"
 cat penjualan.csv
 ```

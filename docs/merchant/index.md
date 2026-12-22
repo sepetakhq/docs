@@ -11,11 +11,11 @@ import CopyPrompt from '@site/src/components/CopyPrompt';
 
 Hubungkan ERP, akuntansi, gudang, atau bot pesanan Anda ke toko Sepetak. Server Anda yang memanggil, dengan kunci API dari pemilik toko.
 
-- **Alamat:** `https://api.sepetak.com/api/merchant/v1`
+- **Alamat:** `https://api.sepetak.com/merchant/v1`
 - **Kunci:** `sak_…`, dibuat [pemilik toko](/merchant/kunci)
 - **Paket:** mulai Mula. Mau mencoba dulu? Ada [30 hari gratis untuk pengembang](/merchant/uji-coba)
 - **Referensi:** [semua alamat dan field](/merchant/api), dalam bahasa Inggris
-- **Spesifikasi:** [`openapi.json`](https://api.sepetak.com/api/merchant/v1/openapi.json) (OpenAPI 3.1), bisa dibuka tanpa kunci
+- **Spesifikasi:** [`openapi.json`](https://api.sepetak.com/merchant/v1/openapi.json) (OpenAPI 3.1), bisa dibuka tanpa kunci
 
 ## Pakai AI? Salin prompt ini
 
@@ -42,4 +42,4 @@ Sebelum dipakai sungguhan, baca [Kesalahan](/merchant/kesalahan), [Batas](/merch
 
 ## In English
 
-The merchant API connects your own server to a Sepetak shop. Base URL `https://api.sepetak.com/api/merchant/v1`, header `Authorization: Bearer sak_…`, shops on the Mula plan and up. The owner makes the key in the backoffice under Pengaturan › Domain & API › Kunci API and ticks what it may change. Start with `GET /key`. Lists are read with a cursor; prices, products, photos, stock and orders can be written. The [reference](/merchant/api) is in English.
+The merchant API connects your own server to a Sepetak shop. Base URL `https://api.sepetak.com/merchant/v1`, header `Authorization: Bearer sak_…`, shops on the Mula plan and up. The owner makes the key in the backoffice under Pengaturan › Domain & API › Kunci API and ticks what it may change. Start with `GET /key`. Lists are read with a cursor; prices, products, photos, stock and orders can be written. The [reference](/merchant/api) is in English.

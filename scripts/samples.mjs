@@ -2,7 +2,7 @@
 // Runs the code in docs/merchant: every fenced block with a title is a whole
 // program. Needs a server with a key, so it is not part of CI:
 //
-//   SEPETAK_API=http://localhost:8090/api/merchant/v1 SEPETAK_KEY=sak_... npm run samples
+//   SEPETAK_API=http://localhost:8090/merchant/v1 SEPETAK_KEY=sak_... npm run samples
 //
 // Needs php, python3 (with requests), jq and sh. The key needs every right, and
 // the shop Kasir, Layar Pesanan, Ambil nanti and Link bayar: the samples make
@@ -15,7 +15,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
-export const LIVE_API = 'https://api.sepetak.com/api/merchant/v1';
+export const LIVE_API = 'https://api.sepetak.com/merchant/v1';
 const DOCS = new URL('../docs/merchant/', import.meta.url).pathname;
 // The smallest photo there is.
 const JPEG =

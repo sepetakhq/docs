@@ -193,7 +193,7 @@ const APIS = [
     title: 'Merchant API (server to server, API key)',
     dir: 'merchant',
     rules: [
-      'Base URL `https://api.sepetak.com/api/merchant/v1`. Send `Authorization: Bearer <key>`. Shops on the Mula plan and up.',
+      'Base URL `https://api.sepetak.com/merchant/v1`. Send `Authorization: Bearer <key>`. Shops on the Mula plan and up.',
       'Read the key (`sak_...`) from a server environment variable. Never ask for it in chat, print it, log it, commit it, or put it in a browser or mobile app: a request with an `Origin` header is refused.',
       'Start with `GET /key`: it lists the shops this key opens and what it may do. Use the shop `id`, never the slug.',
       "Money is whole rupiah as an integer. Quantities are decimals in the sale unit: `1.25` is 1.25 kg. Times are UTC; a date alone is in the outlet's own time zone.",

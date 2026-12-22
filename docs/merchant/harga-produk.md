@@ -11,7 +11,7 @@ Perlu izin **Harga & produk**. Produk dengan varian: kode, harga, dan modalnya a
 ## Produk baru
 
 ```sh title="produk-baru.sh"
-curl -s "https://api.sepetak.com/api/merchant/v1/shops/$SEPETAK_SHOP/products" \
+curl -s "https://api.sepetak.com/merchant/v1/shops/$SEPETAK_SHOP/products" \
   -H "Authorization: Bearer $SEPETAK_KEY" \
   -d '{
     "name": "Kopi Susu Gula Aren",
@@ -41,7 +41,7 @@ Ribuan produk sekaligus? Impor Excel di backoffice lebih cepat.
 Paling banyak 100 barang per panggilan, menurut `sku` atau ID kami. Semua tersimpan, atau tidak sama sekali.
 
 ```sh title="harga.sh"
-curl -s "https://api.sepetak.com/api/merchant/v1/shops/$SEPETAK_SHOP/prices" \
+curl -s "https://api.sepetak.com/merchant/v1/shops/$SEPETAK_SHOP/prices" \
   -H "Authorization: Bearer $SEPETAK_KEY" \
   -d '{"lines": [
         {"sku": "KSG-R", "price": 19000},
@@ -62,7 +62,7 @@ Pemilik toko bisa melihat harga lama dan baru di backoffice, dan mendapat email 
 `PATCH /shops/{shop}/products/{id}` mengubah hanya field yang Anda kirim dan menjawab produk utuh.
 
 ```sh title="ubah-produk.sh"
-curl -s -X PATCH "https://api.sepetak.com/api/merchant/v1/shops/$SEPETAK_SHOP/products/$SEPETAK_PRODUCT" \
+curl -s -X PATCH "https://api.sepetak.com/merchant/v1/shops/$SEPETAK_SHOP/products/$SEPETAK_PRODUCT" \
   -H "Authorization: Bearer $SEPETAK_KEY" \
   -d '{"description": "Espresso, susu segar, dan gula aren."}'
 ```
@@ -75,7 +75,7 @@ curl -s -X PATCH "https://api.sepetak.com/api/merchant/v1/shops/$SEPETAK_SHOP/pr
 Varian yang belum punya kode diisi lewat alamatnya sendiri, satu per satu. `weight_grams` juga bisa:
 
 ```sh title="kode-varian.sh"
-curl -s -X PATCH "https://api.sepetak.com/api/merchant/v1/shops/$SEPETAK_SHOP/products/$SEPETAK_PRODUCT/variants/$SEPETAK_VARIANT" \
+curl -s -X PATCH "https://api.sepetak.com/merchant/v1/shops/$SEPETAK_SHOP/products/$SEPETAK_PRODUCT/variants/$SEPETAK_VARIANT" \
   -H "Authorization: Bearer $SEPETAK_KEY" \
   -d '{"sku": "KSG-R"}'
 ```
@@ -85,7 +85,7 @@ curl -s -X PATCH "https://api.sepetak.com/api/merchant/v1/shops/$SEPETAK_SHOP/pr
 Tiga langkah: minta alamat unggah, kirim berkasnya, lalu pasang ke produk. Contoh ini memakai `jq` untuk membaca jawabannya.
 
 ```sh title="foto.sh"
-API="https://api.sepetak.com/api/merchant/v1/shops/$SEPETAK_SHOP"
+API="https://api.sepetak.com/merchant/v1/shops/$SEPETAK_SHOP"
 KUNCI="Authorization: Bearer $SEPETAK_KEY"
 
 unggah=$(curl -s "$API/image-uploads" -H "$KUNCI" -d '{"content_type": "image/jpeg"}')

@@ -6,7 +6,7 @@ import {join} from 'node:path';
 export const SPEC_DIR = new URL('../specs/', import.meta.url).pathname;
 export const LIVE_SPEC_URL = 'https://sepetak.com/openapi.json';
 // The merchant API has one document: v1 only grows.
-export const MERCHANT_SPEC_URL = 'https://api.sepetak.com/api/merchant/v1/openapi.json';
+export const MERCHANT_SPEC_URL = 'https://api.sepetak.com/merchant/v1/openapi.json';
 export const MERCHANT_SPEC = 'merchant-v1';
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 

@@ -4,16 +4,16 @@ The source of [docs.sepetak.com](https://docs.sepetak.com), in Indonesian: how t
 
 ## What is where
 
-| Path                                                                                  | What                                                                                                                                                                                       | Edited by           |
-| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------- |
-| `docs/index.md`, `docs/konvensi.md`                                                   | The home page, and what the three APIs share                                                                                                                                               | hand                |
-| `specs/<version>.json`                                                                | The OpenAPI document per API version, copied from `https://sepetak.com/openapi.json`                                                                                                       | `npm run spec:sync` |
-| `docs/merchant/*.md`                                                                  | The merchant API guide                                                                                                                                                                     | hand                |
-| `docs/guide/*.md`                                                                     | The storefront API guide                                                                                                                                                                   | hand                |
-| `docs/mcp/*.md`                                                                       | The MCP guide                                                                                                                                                                              | hand                |
-| `specs/merchant-v1.json`                                                              | The merchant API's OpenAPI document, copied from `https://api.sepetak.com/api/merchant/v1/openapi.json`; until that is live, from `backend/internal/httpapi/openapi/` in the platform repo | `npm run spec:sync` |
-| `docs/changelog.md`                                                                   | What each version changed (`info.x-changes`)                                                                                                                                               | `npm run generate`  |
-| `build/**/*.md`, `build/llms.txt`, `build/**/llms-full.txt`, `build/api/reference.md` | The site for machines: every page as Markdown at its route plus `.md`, plus the index agents read                                                                                          | `npm run build`     |
+| Path                                                                                  | What                                                                                                                                                                                   | Edited by           |
+| ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
+| `docs/index.md`, `docs/konvensi.md`                                                   | The home page, and what the three APIs share                                                                                                                                           | hand                |
+| `specs/<version>.json`                                                                | The OpenAPI document per API version, copied from `https://sepetak.com/openapi.json`                                                                                                   | `npm run spec:sync` |
+| `docs/merchant/*.md`                                                                  | The merchant API guide                                                                                                                                                                 | hand                |
+| `docs/guide/*.md`                                                                     | The storefront API guide                                                                                                                                                               | hand                |
+| `docs/mcp/*.md`                                                                       | The MCP guide                                                                                                                                                                          | hand                |
+| `specs/merchant-v1.json`                                                              | The merchant API's OpenAPI document, copied from `https://api.sepetak.com/merchant/v1/openapi.json`; until that is live, from `backend/internal/httpapi/openapi/` in the platform repo | `npm run spec:sync` |
+| `docs/changelog.md`                                                                   | What each version changed (`info.x-changes`)                                                                                                                                           | `npm run generate`  |
+| `build/**/*.md`, `build/llms.txt`, `build/**/llms-full.txt`, `build/api/reference.md` | The site for machines: every page as Markdown at its route plus `.md`, plus the index agents read                                                                                      | `npm run build`     |
 
 Nothing about the API's shape is written here by hand. The platform generates the spec from its own types; this repo renders it. If the reference is wrong, the fix is in the platform.
 
@@ -41,7 +41,7 @@ Two checks need the platform and run by hand before a release:
 
 ```sh
 SEPETAK_BACKEND=../sepetak-platform/backend npm test     # the limits and the MCP tools against the code
-SEPETAK_API=http://localhost:8090/api/merchant/v1 SEPETAK_KEY=sak_... npm run samples   # every program in the guide
+SEPETAK_API=http://localhost:8090/merchant/v1 SEPETAK_KEY=sak_... npm run samples   # every program in the guide
 ```
 
 ## Versions

@@ -215,7 +215,7 @@ test('llms index keeps the three APIs apart, each with its rules', () => {
   const [, merchant, storefront, mcp, other] = llmsIndex(routes, '2026-09-09').split('\n## ');
   assert.match(merchant, /\(https:\/\/docs\.sepetak\.com\/merchant\.md\)\n- \[Buat kunci\]/);
   assert.match(merchant, /environment variable/);
-  assert.match(merchant, /api\/merchant\/v1\/openapi\.json/);
+  assert.match(merchant, /api\.sepetak\.com\/merchant\/v1\/openapi\.json/);
   assert.match(storefront, /X-API-Version: 2026-09-09/);
   assert.match(storefront, /storefront\.md\)\n- \[Access\][^\n]*: No key\./);
   assert.match(mcp, /mcp\.md\)\n- \[Alat\]/);

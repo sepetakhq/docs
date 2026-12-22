@@ -81,7 +81,7 @@ Simpan kunci di server, misalnya sebagai environment variable. Jangan di halaman
 
 | API        | Cara memilih versi                     | Yang berubah                                            |
 | ---------- | -------------------------------------- | ------------------------------------------------------- |
-| API toko   | Di alamatnya: `/api/merchant/v1`       | Hanya bertambah ([Versi](/merchant/versi))              |
+| API toko   | Di alamatnya: `/merchant/v1`           | Hanya bertambah ([Versi](/merchant/versi))              |
 | Storefront | Header `X-API-Version`, berisi tanggal | Tiap tanggal tetap bentuknya ([Versi](/guide/versions)) |
 | MCP        | Tidak ada                              | Alat bisa bertambah                                     |
 

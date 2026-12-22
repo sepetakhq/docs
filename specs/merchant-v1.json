@@ -17422,7 +17422,7 @@
   ],
   "servers": [
     {
-      "url": "https://api.sepetak.com/api/merchant/v1"
+      "url": "https://api.sepetak.com/merchant/v1"
     }
   ],
   "tags": [

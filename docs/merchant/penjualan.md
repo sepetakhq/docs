@@ -53,7 +53,7 @@ Program ini menyalin pesanan, produk, dan stok semua toko di kunci Anda ke satu 
 import json, os, sqlite3, sys, time
 import requests
 
-API = 'https://api.sepetak.com/api/merchant/v1'
+API = 'https://api.sepetak.com/merchant/v1'
 sesi = requests.Session()
 sesi.headers['Authorization'] = 'Bearer ' + os.environ['SEPETAK_KEY']
 
@@ -133,7 +133,7 @@ print(hari, 'total', total)
 function ambil(string $path): array {
     foreach ([2, 4, 8, 16, 32, 0] as $tunggu) {          // 0: percobaan terakhir
         $jeda = $tunggu;
-        $c = curl_init('https://api.sepetak.com/api/merchant/v1' . $path);
+        $c = curl_init('https://api.sepetak.com/merchant/v1' . $path);
         curl_setopt_array($c, [
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_TIMEOUT => 30,
@@ -196,7 +196,7 @@ if ($berhenti) {
 Beberapa alat otomasi tidak punya tempat menyimpan. Pakai `changed_since` dengan waktu dua hari lalu, sekali tiap malam, dan simpan menurut `id` seperti biasa. Data yang terulang tidak masalah.
 
 ```js title="malam.mjs"
-const API = 'https://api.sepetak.com/api/merchant/v1';
+const API = 'https://api.sepetak.com/merchant/v1';
 const headers = {Authorization: `Bearer ${process.env.SEPETAK_KEY}`};
 const ambil = async (path) => {
   const r = await fetch(API + path, {headers, signal: AbortSignal.timeout(30_000)});

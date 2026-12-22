@@ -20,7 +20,7 @@ Keduanya untuk satu outlet dan paling banyak 100 barang per panggilan. Semua bar
 ## Barang masuk dan keluar
 
 ```sh title="stok-masuk.sh"
-curl -s "https://api.sepetak.com/api/merchant/v1/shops/$SEPETAK_SHOP/stock/adjustments" \
+curl -s "https://api.sepetak.com/merchant/v1/shops/$SEPETAK_SHOP/stock/adjustments" \
   -H "Authorization: Bearer $SEPETAK_KEY" \
   -H "Idempotency-Key: PO-118" \
   -d "{
@@ -63,7 +63,7 @@ Sebutkan kapan angkanya benar, dengan salah satu dari dua cara:
 - **`movements_cursor`** untuk sistem gudang yang punya angkanya sendiri dari daftar pergerakan: `next_cursor` terakhir yang sudah masuk ke angka Anda.
 
 ```sh title="hitung.sh"
-curl -s "https://api.sepetak.com/api/merchant/v1/shops/$SEPETAK_SHOP/stock/counts" \
+curl -s "https://api.sepetak.com/merchant/v1/shops/$SEPETAK_SHOP/stock/counts" \
   -H "Authorization: Bearer $SEPETAK_KEY" \
   -H "Idempotency-Key: hitung-2026-12-20" \
   -d "{

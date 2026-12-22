@@ -15,7 +15,7 @@ export SEPETAK_KEY=sak_...
 ## 1. Cek kuncinya
 
 ```sh title="cek-kunci.sh"
-curl -s https://api.sepetak.com/api/merchant/v1/key \
+curl -s https://api.sepetak.com/merchant/v1/key \
   -H "Authorization: Bearer $SEPETAK_KEY"
 ```
 
@@ -52,7 +52,7 @@ Simpan `shops[].id`. Semua alamat lain memakainya, dan nilainya tidak pernah ber
 ### curl
 
 ```sh title="pesanan.sh"
-curl -s "https://api.sepetak.com/api/merchant/v1/shops/$SEPETAK_SHOP/orders?limit=5" \
+curl -s "https://api.sepetak.com/merchant/v1/shops/$SEPETAK_SHOP/orders?limit=5" \
   -H "Authorization: Bearer $SEPETAK_KEY"
 ```
 
@@ -63,7 +63,7 @@ Isi `SEPETAK_SHOP` dengan ID toko dari langkah 1.
 ```php title="pesanan.php"
 <?php
 function ambil(string $path): array {
-    $c = curl_init('https://api.sepetak.com/api/merchant/v1' . $path);
+    $c = curl_init('https://api.sepetak.com/merchant/v1' . $path);
     curl_setopt_array($c, [
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_TIMEOUT => 30,
@@ -89,7 +89,7 @@ Node.js 18 ke atas, tanpa paket tambahan.
 
 ```js title="pesanan.mjs"
 async function ambil(path) {
-  const r = await fetch('https://api.sepetak.com/api/merchant/v1' + path, {
+  const r = await fetch('https://api.sepetak.com/merchant/v1' + path, {
     headers: {Authorization: `Bearer ${process.env.SEPETAK_KEY}`},
     signal: AbortSignal.timeout(30_000),
   });
@@ -112,7 +112,7 @@ import os
 import requests
 
 def ambil(path):
-    r = requests.get('https://api.sepetak.com/api/merchant/v1' + path, timeout=30,
+    r = requests.get('https://api.sepetak.com/merchant/v1' + path, timeout=30,
                      headers={'Authorization': 'Bearer ' + os.environ['SEPETAK_KEY']})
     if r.status_code != 200:
         raise RuntimeError(f'{r.status_code} {r.text}')
