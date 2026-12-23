@@ -95,6 +95,15 @@ Baris dengan `applied` `false` dan `reason` `newer_count` dibiarkan, karena ada 
 
 Yang Anda tulis sendiri datang lagi di sini dengan `ref_type` `api` dan `ref_id` sama dengan `id` di jawaban tulisan Anda. Lewati supaya tidak dihitung dua kali.
 
+Jumlah yang datang bisa dibetulkan bisnis sesudah diterima, di transfer atau di [pesan barang](/pos/integration/purchases). Pembetulannya adalah pergerakan baru dengan `ref_type` `receipt_fix`:
+
+| `reason`      | `ref_id` menunjuk |
+| ------------- | ----------------- |
+| `transfer_in` | ID transfernya    |
+| `receive`     | ID pesan barang   |
+
+`delta`-nya bisa di bawah 0, walau `reason`-nya `receive` atau `transfer_in`. Jangan menganggap keduanya selalu barang masuk.
+
 ### Saldo awal
 
 Pembacaan pertama hanya sejauh riwayat paket toko, jadi menjumlah `delta` saja bisa kurang. Saldo awal tiap barang di tiap outlet:

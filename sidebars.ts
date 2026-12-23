@@ -37,7 +37,7 @@ const sidebars: SidebarsConfig = {
     heading('Mulai', pages(I, 'create-key first-call testing')),
     heading('Panduan', [
       group('Penjualan dan uang', I, 'sales webhooks reports journal bank-matching expenses'),
-      group('Produk dan stok', I, 'products edit-products variants edit-stock recipes transfers'),
+      group('Produk dan stok', I, 'products edit-products variants edit-stock recipes transfers purchases'),
       group('Pesanan', I, 'create-order outside-orders tables edit-order'),
       group('Pelanggan, kru, dan toko', I, 'customers points promotions attendance holidays'),
     ]),

@@ -23,6 +23,10 @@ Membaca perlu izin **Keuangan**, mengubah perlu **Pengeluaran**.
 
 `amount` adalah tagihannya, `paid_amount` yang sudah dibayar, dan `remaining` utangnya.
 
+`supplier_id` menunjuk [pemasoknya](/pos/integration/purchases), dan tetap sama walau namanya diganti. Isinya `null` kalau pemasoknya belum tercatat.
+
+Tagihan dari pesan barang punya `source` `receipt`, dan `ref_id`-nya ID pesan barang. Selama belum dibayar sama sekali, `amount`-nya bisa berubah, atau tagihannya terhapus (`deleted_at`), saat bisnis membetulkan jumlah yang datang.
+
 ## Mengirim
 
 Program ini mencatat tagihan yang belum dibayar, lalu pembayarannya. Dijalankan dua kali, keduanya tetap satu.

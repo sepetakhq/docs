@@ -23,6 +23,10 @@ Reading needs the right **Keuangan** (Finance), changing needs **Pengeluaran** (
 
 `amount` is the bill, `paid_amount` what has been paid, and `remaining` what is still owed.
 
+`supplier_id` points to [the supplier](/pos/integration/purchases), and stays the same when the name is changed. It is `null` when the supplier is not on record.
+
+A bill from a purchase order has `source` `receipt`, and its `ref_id` is the ID of the purchase order. While nothing of it is paid, its `amount` can change, or the bill is deleted (`deleted_at`), when the business corrects what arrived.
+
 ## Sending
 
 This program records an unpaid bill, then its payment. Run it twice and there is still one of each.

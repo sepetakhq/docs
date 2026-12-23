@@ -95,6 +95,15 @@ A line with `applied` `false` and `reason` `newer_count` is left alone, because 
 
 What you write yourself comes back here with `ref_type` `api` and a `ref_id` equal to the `id` in the answer to your write. Skip it so it is not counted twice.
 
+The business can correct what arrived after receiving it, on a transfer or a [purchase order](/pos/integration/purchases). The correction is a new movement with `ref_type` `receipt_fix`:
+
+| `reason`      | `ref_id` points to           |
+| ------------- | ---------------------------- |
+| `transfer_in` | The ID of the transfer       |
+| `receive`     | The ID of the purchase order |
+
+Its `delta` can be below 0, although its `reason` is `receive` or `transfer_in`. Do not take those two to always mean items coming in.
+
 ### Opening balance
 
 The first read only goes back as far as the history of the shop's plan, so adding up `delta` alone can fall short. The opening balance of each item at each outlet:
