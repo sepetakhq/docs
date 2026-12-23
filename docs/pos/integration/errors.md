@@ -101,17 +101,18 @@ Tiap baris di `details.lines` punya `index` (dari 0) dan `code`:
 
 ### Varian, kategori, dan resep
 
-| Status dan kode           | Artinya                                                                                     | Yang harus dilakukan                                      |
-| ------------------------- | ------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| `409 no_variants`         | Produknya tidak punya varian.                                                               | Tambah yang pertama di backoffice, atau buat produk baru. |
-| `409 variant_exists`      | Varian dengan pilihan itu sudah ada, dengan SKU lain. `details.variant_id` menyebutnya.     | Pakai varian itu.                                         |
-| `409 variant_has_stock`   | Outlet masih punya stoknya, lebih atau kurang dari 0. `details.outlets` menyebutnya.        | Buat 0 di tiap outlet dulu.                               |
-| `409 variant_in_orders`   | Ada pesanan terbuka dengan varian ini. `details.order_ids` menyebutnya.                     | Tunggu selesai, atau batalkan.                            |
-| `409 variant_in_transfer` | Ada transfer yang belum diterima. `details.transfer_ids` menyebutnya.                       | Terima atau batalkan transfernya.                         |
-| `409 last_variant`        | Ini varian terakhir.                                                                        | Arsipkan produknya.                                       |
-| `409 category_exists`     | Nama itu sudah dipakai kategori lain. `details.key` menyebutnya.                            | Pakai kategori itu, atau nama lain.                       |
-| `409 category_in_use`     | Ada promosi untuk kategori ini, mungkin sudah diarsipkan. `details.promotions` menyebutnya. | Ganti kategori di promosinya dulu.                        |
-| `409 stock_held`          | `at_sale` tidak bisa dinyalakan selama produknya punya stok.                                | Buat stoknya 0 dulu.                                      |
+| Status dan kode                 | Artinya                                                                                                              | Yang harus dilakukan                                      |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| `409 no_variants`               | Produknya tidak punya varian.                                                                                        | Tambah yang pertama di backoffice, atau buat produk baru. |
+| `409 variant_exists`            | Varian dengan pilihan itu sudah ada, dengan SKU lain. `details.variant_id` menyebutnya.                              | Pakai varian itu.                                         |
+| `409 variant_has_stock`         | Outlet masih punya stoknya, lebih atau kurang dari 0. `details.outlets` menyebutnya.                                 | Buat 0 di tiap outlet dulu.                               |
+| `409 variant_in_orders`         | Ada pesanan terbuka dengan varian ini. `details.order_ids` menyebutnya.                                              | Tunggu selesai, atau batalkan.                            |
+| `409 variant_in_transfer`       | Ada transfer yang belum diterima. `details.transfer_ids` menyebutnya.                                                | Terima atau batalkan transfernya.                         |
+| `409 variant_in_purchase_order` | Ada di pesan barang yang belum diterima atau dibatalkan. `details.purchase_order_ids` menyebutnya, paling banyak 20. | Terima atau batalkan pesan barangnya.                     |
+| `409 last_variant`              | Ini varian terakhir.                                                                                                 | Arsipkan produknya.                                       |
+| `409 category_exists`           | Nama itu sudah dipakai kategori lain. `details.key` menyebutnya.                                                     | Pakai kategori itu, atau nama lain.                       |
+| `409 category_in_use`           | Ada promosi untuk kategori ini, mungkin sudah diarsipkan. `details.promotions` menyebutnya.                          | Ganti kategori di promosinya dulu.                        |
+| `409 stock_held`                | `at_sale` tidak bisa dinyalakan selama produknya punya stok.                                                         | Buat stoknya 0 dulu.                                      |
 
 ### Ubah pesanan
 

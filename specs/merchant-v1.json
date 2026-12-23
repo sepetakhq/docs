@@ -1793,7 +1793,7 @@
           },
           "source": {
             "type": "string",
-            "description": "What made it. manual: typed in, or sent through this API. receipt: goods in with a bill; while nothing of it is paid, the shop correcting what arrived changes its amount, or deletes it. drawer: cash taken from the till's drawer. payroll: a pay run. One of `manual`, `receipt`, `drawer`, `payroll`; more may be added.",
+            "description": "What made it. manual: typed in, or sent through this API. receipt: goods in with a bill; while nothing of it is paid, the shop correcting what arrived can change its amount, or delete it. drawer: cash taken from the till's drawer. payroll: a pay run. One of `manual`, `receipt`, `drawer`, `payroll`; more may be added.",
             "x-extensible-enum": [
               "manual",
               "receipt",
@@ -33696,6 +33696,14 @@
                       }
                     }
                   },
+                  "variant_in_purchase_order": {
+                    "value": {
+                      "error": {
+                        "code": "variant_in_purchase_order",
+                        "message": "Varian ini masih ada di pesan barang yang belum diterima. Terima atau batalkan dulu."
+                      }
+                    }
+                  },
                   "variant_in_transfer": {
                     "value": {
                       "error": {
@@ -33710,7 +33718,7 @@
                 }
               }
             },
-            "description": "`variant_has_stock`: An outlet has stock of the variant, above or below 0, which would disappear with it. `details.outlets` lists them by `outlet_id` and `on_hand`. Bring each to 0 first.\n\n`variant_in_orders`: An order that is not completed or cancelled has the variant. `details.order_ids` lists at most 20.\n\n`variant_in_transfer`: A stock transfer between outlets that is not received or cancelled has the variant. `details.transfer_ids` lists at most 20.\n\n`ingredient_in_use`: A recipe uses this product. `details.products` lists the products made with it, by `id` and `name`.\n\n`last_variant`: It is the product's last variant. Archive the product instead.\n\n`sku_taken`: Another product of the shop has this SKU, on itself or on a variant, whatever the letter case. `details.product_id` is that product: after a create whose answer was lost, it is the one you made. `details.archived` true: bring it back instead of making a second one.",
+            "description": "`variant_has_stock`: An outlet has stock of the variant, above or below 0, which would disappear with it. `details.outlets` lists them by `outlet_id` and `on_hand`. Bring each to 0 first.\n\n`variant_in_orders`: An order that is not completed or cancelled has the variant. `details.order_ids` lists at most 20.\n\n`variant_in_transfer`: A stock transfer between outlets that is not received or cancelled has the variant. `details.transfer_ids` lists at most 20.\n\n`variant_in_purchase_order`: An order to a supplier that is not received or cancelled has the variant. `details.purchase_order_ids` lists at most 20.\n\n`ingredient_in_use`: A recipe uses this product. `details.products` lists the products made with it, by `id` and `name`.\n\n`last_variant`: It is the product's last variant. Archive the product instead.\n\n`sku_taken`: Another product of the shop has this SKU, on itself or on a variant, whatever the letter case. `details.product_id` is that product: after a create whose answer was lost, it is the one you made. `details.archived` true: bring it back instead of making a second one.",
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
