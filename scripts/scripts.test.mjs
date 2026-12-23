@@ -381,7 +381,8 @@ test('an address that was ever public still opens', () => {
     return path;
   };
   const opens = (path) => {
-    const route = path.replace(/\/reference\.md$|\.md$/, '');
+    // /id is the Indonesian twin of the same page.
+    const route = path.replace(/^\/id\//, '/').replace(/\/reference\.md$|\.md$/, '');
     return (
       /^\/pos\/(integration|storefront)\/api$/.test(route) ||
       ['.md', '/index.md'].some((end) => existsSync(new URL(`../docs${route}${end}`, import.meta.url)))

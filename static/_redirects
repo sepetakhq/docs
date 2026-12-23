@@ -6,5 +6,5 @@
 /api /pos/storefront/api 301
 /api.md /pos/storefront/api.md 301
 /api/reference.md /pos/storefront/api/reference.md 301
-/merchant /pos/integration 301
-/merchant.md /pos/integration.md 301
+/merchant /id/pos/integration 302
+/merchant.md /id/pos/integration.md 302
