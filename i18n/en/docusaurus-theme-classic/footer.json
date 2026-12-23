@@ -1,0 +1,38 @@
+{
+  "link.title.Untuk AI dan program": {
+    "message": "For AI and programs"
+  },
+  "link.title.Bantuan": {
+    "message": "Help"
+  },
+  "link.item.label.openapi.json (API Integrasi)": {
+    "message": "openapi.json (Integration API)"
+  },
+  "link.item.label.Ketentuan API": {
+    "message": "API terms"
+  },
+  "link.item.label.Masuk": {
+    "message": "Sign in"
+  },
+  "link.item.label.Daftar": {
+    "message": "Sign up"
+  },
+  "copyright": {
+    "message": "© 2026 Sepetak · Made in Indonesia"
+  },
+  "link.title.Sepetak": {
+    "message": "Sepetak"
+  },
+  "link.item.label.llms.txt": {
+    "message": "llms.txt"
+  },
+  "link.item.label.llms-full.txt": {
+    "message": "llms-full.txt"
+  },
+  "link.item.label.openapi.json (API Toko Online)": {
+    "message": "openapi.json (Storefront API)"
+  },
+  "link.item.label.halo@sepetak.com": {
+    "message": "halo@sepetak.com"
+  }
+}

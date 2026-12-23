@@ -1,0 +1,10 @@
+/guide/mcp /pos/ai 301
+/guide/mcp.md /pos/ai.md 301
+/guide/* /pos/storefront/:splat 301
+/changelog /pos/storefront/changelog 301
+/changelog.md /pos/storefront/changelog.md 301
+/api /pos/storefront/api 301
+/api.md /pos/storefront/api.md 301
+/api/reference.md /pos/storefront/api/reference.md 301
+/merchant /id/pos/integration 302
+/merchant.md /id/pos/integration.md 302

@@ -1,0 +1,68 @@
+{
+  "sidebar.integration.doc.Ringkasan": {
+    "message": "Overview"
+  },
+  "sidebar.integration.category.Mulai": {
+    "message": "Start"
+  },
+  "sidebar.integration.category.Panduan": {
+    "message": "Guides"
+  },
+  "sidebar.integration.category.Referensi": {
+    "message": "Reference"
+  },
+  "sidebar.integration.category.Penjualan dan uang": {
+    "message": "Sales and money"
+  },
+  "sidebar.integration.category.Produk dan stok": {
+    "message": "Products and stock"
+  },
+  "sidebar.integration.category.Pesanan": {
+    "message": "Orders"
+  },
+  "sidebar.integration.category.Pelanggan, kru, dan toko": {
+    "message": "Customers, staff and shop"
+  },
+  "sidebar.integration.link.Semua panggilan (English)": {
+    "message": "All calls"
+  },
+  "sidebar.integration.link.Konvensi": {
+    "message": "Conventions"
+  },
+  "sidebar.storefront.doc.Ringkasan": {
+    "message": "Overview"
+  },
+  "sidebar.storefront.category.Mulai": {
+    "message": "Start"
+  },
+  "sidebar.storefront.category.Panduan": {
+    "message": "Guides"
+  },
+  "sidebar.storefront.category.Referensi": {
+    "message": "Reference"
+  },
+  "sidebar.storefront.link.Semua panggilan (English)": {
+    "message": "All calls"
+  },
+  "sidebar.storefront.link.Konvensi": {
+    "message": "Conventions"
+  },
+  "sidebar.ai.doc.Ringkasan": {
+    "message": "Overview"
+  },
+  "sidebar.ai.category.Mulai": {
+    "message": "Start"
+  },
+  "sidebar.ai.category.Panduan": {
+    "message": "Guides"
+  },
+  "sidebar.ai.category.Referensi": {
+    "message": "Reference"
+  },
+  "sidebar.ai.link.Konvensi": {
+    "message": "Conventions"
+  },
+  "version.label": {
+    "message": "Next"
+  }
+}

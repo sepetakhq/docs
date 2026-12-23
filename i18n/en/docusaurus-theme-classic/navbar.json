@@ -1,0 +1,17 @@
+{
+  "title": {
+    "message": "sepetak docs"
+  },
+  "item.label.Produk": {
+    "message": "Products"
+  },
+  "item.label.POS": {
+    "message": "POS"
+  },
+  "item.label.sepetak.com": {
+    "message": "sepetak.com"
+  },
+  "item.label.GitHub": {
+    "message": "GitHub"
+  }
+}

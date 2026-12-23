@@ -1,0 +1,56 @@
+name: Spec sync
+
+# The platform releases on its own days. Once a day, or by hand right after a
+# release, this copies the specs it serves and opens one PR with the diff.
+# A PR of this repo never depends on what the platform shipped.
+#
+# Needs Settings > Actions > "Allow GitHub Actions to create pull requests".
+on:
+  schedule:
+    - cron: '20 1 * * *' # 08:20 WIB
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: spec-sync
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run spec:sync && npm run generate
+
+      # A PR opened with this token starts no CI, so it is checked here. It is
+      # opened all the same: a guide that no longer fits the spec is the news.
+      - id: check
+        run: npm test && npm run build
+        continue-on-error: true
+
+      - name: open or update the PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ steps.check.outcome }}
+        run: |
+          if [ -z "$(git status --porcelain -- specs docs/pos/storefront/changelog.md i18n)" ]; then
+            echo "in sync"; exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -C spec-sync
+          git add specs docs/pos/storefront/changelog.md i18n
+          git commit -m 'Sync specs with the platform'
+          git push --force origin spec-sync
+          body="Copied from the live platform by the spec-sync workflow. Tests and build: $RESULT. Read the diff in specs/: that is the change."
+          if [ -n "$(gh pr list --head spec-sync --state open --json number --jq '.[].number')" ]; then
+            gh pr edit spec-sync --body "$body"
+          else
+            gh pr create --head spec-sync --base main --title 'Sync specs with the platform' --body "$body"
+          fi

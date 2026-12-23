@@ -1,0 +1,12 @@
+{
+  "theme.SearchBar.label": {"message": "Cari"},
+  "theme.SearchBar.noResultsText": {"message": "Tidak ada hasil"},
+  "theme.SearchBar.seeAll": {"message": "Lihat semua hasil"},
+  "theme.SearchPage.emptyResultsTitle": {"message": "Cari di dokumentasi"},
+  "theme.SearchPage.existingResultsTitle": {"message": "Hasil pencarian untuk \"{query}\""},
+  "theme.SearchPage.inputPlaceholder": {"message": "Ketik yang dicari"},
+  "theme.SearchPage.inputLabel": {"message": "Cari"},
+  "theme.SearchPage.searchContext.everywhere": {"message": "Semua"},
+  "theme.SearchPage.documentsFound.plurals": {"message": "{count} halaman ditemukan"},
+  "theme.SearchPage.noResultsText": {"message": "Tidak ada halaman yang cocok"}
+}
