@@ -66,10 +66,11 @@ Needs **Pemasok & pesan barang** switched on, except `correct_received` on a tra
 | `save_supplier`         | Adding, changing or archiving a supplier                   | Change ⚠ |
 | `create_purchase_order` | Creating a purchase order                                  | Change   |
 | `update_purchase_order` | Changing its note or items                                 | Change ⚠ |
-| `send_purchase_order`   | Marking it sent, with the text for WhatsApp                | Change   |
 | `cancel_purchase_order` | Cancelling                                                 | Change ⚠ |
 | `bill_purchase_order`   | Filling in the invoice total of a received purchase order  | Change   |
 | `correct_received`      | Correcting what arrived, on a purchase order or a transfer | Change ⚠ |
+
+A saved purchase order counts as ordered. The assistant sends nothing to the supplier: it gives you the text and a WhatsApp link to send yourself.
 
 ## Orders and customers
 

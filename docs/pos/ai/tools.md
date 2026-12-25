@@ -66,10 +66,11 @@ Perlu **Pemasok & pesan barang** menyala, kecuali `correct_received` untuk trans
 | `save_supplier`         | Menambah, mengubah, atau mengarsipkan pemasok                 | Ubah ⚠ |
 | `create_purchase_order` | Membuat pesan barang                                          | Ubah   |
 | `update_purchase_order` | Mengubah catatan atau barangnya                               | Ubah ⚠ |
-| `send_purchase_order`   | Menandai dikirim, dengan teks untuk WhatsApp                  | Ubah   |
 | `cancel_purchase_order` | Membatalkan                                                   | Ubah ⚠ |
 | `bill_purchase_order`   | Mengisi total nota pesan barang yang sudah diterima           | Ubah   |
 | `correct_received`      | Membetulkan jumlah yang datang, di pesan barang atau transfer | Ubah ⚠ |
+
+Pesan barang yang tersimpan berarti sudah dipesan. Asisten tidak mengirim apa pun ke pemasok: ia memberi Anda teks dan link WhatsApp untuk Anda kirim sendiri.
 
 ## Pesanan dan pelanggan
 

@@ -43,7 +43,6 @@ for p in sorted(saved('purchase-orders'), key=lambda p: p['number']):
 
 | `status`    | In the backoffice                       |
 | ----------- | --------------------------------------- |
-| `draft`     | Draf (Draft)                            |
 | `sent`      | Menunggu barang (Waiting for the goods) |
 | `received`  | Diterima (Received)                     |
 | `cancelled` | Dibatalkan (Cancelled)                  |

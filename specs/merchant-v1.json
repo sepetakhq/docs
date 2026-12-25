@@ -7307,9 +7307,8 @@
           },
           "status": {
             "type": "string",
-            "description": "draft: not sent to the supplier yet. sent: waiting for the goods. received: the goods are in. cancelled: dropped. One of `draft`, `sent`, `received`, `cancelled`; more may be added.",
+            "description": "sent: waiting for the goods. received: the goods are in. cancelled: dropped. One of `sent`, `received`, `cancelled`; more may be added.",
             "x-extensible-enum": [
-              "draft",
               "sent",
               "received",
               "cancelled"
@@ -7350,7 +7349,7 @@
               "string",
               "null"
             ],
-            "description": "When it was sent. Null when it never was.",
+            "description": "When it was ordered: the time it was made.",
             "format": "date-time"
           },
           "received_at": {
