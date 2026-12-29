@@ -39,9 +39,10 @@ Bentuknya selalu sama. Program Anda memeriksa status dan `code`. `message` untuk
 
 ## Saat mengubah data
 
-| Status dan kode | Artinya                         | Yang harus dilakukan              |
-| --------------- | ------------------------------- | --------------------------------- |
-| `413 too_large` | Isi permintaan lebih dari 1 MB. | Bagi menjadi beberapa permintaan. |
+| Status dan kode            | Artinya                                          | Yang harus dilakukan              |
+| -------------------------- | ------------------------------------------------ | --------------------------------- |
+| `413 too_large`            | Isi permintaan lebih dari 1 MB.                  | Bagi menjadi beberapa permintaan. |
+| `415 unsupported_encoding` | Isi permintaan terkompresi (`Content-Encoding`). | Kirim ulang tanpa kompresi.       |
 
 ### Baris yang ditolak
 
