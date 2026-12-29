@@ -39,9 +39,10 @@ The shape is always the same. Your program checks the status and `code`. `messag
 
 ## When changing data
 
-| Status and code | Meaning                        | What to do                      |
-| --------------- | ------------------------------ | ------------------------------- |
-| `413 too_large` | The request body is over 1 MB. | Split it into several requests. |
+| Status and code            | Meaning                                              | What to do                         |
+| -------------------------- | ---------------------------------------------------- | ---------------------------------- |
+| `413 too_large`            | The request body is over 1 MB.                       | Split it into several requests.    |
+| `415 unsupported_encoding` | The request body is compressed (`Content-Encoding`). | Send it again without compression. |
 
 ### Refused lines
 

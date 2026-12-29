@@ -11019,6 +11019,31 @@
               }
             }
           },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "content": {
               "application/json": {
@@ -13277,6 +13302,31 @@
               }
             }
           },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "content": {
               "application/json": {
@@ -13610,6 +13660,31 @@
               }
             },
             "description": "`too_large`: The body is over 1 MB.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
@@ -13959,6 +14034,31 @@
               }
             },
             "description": "`too_large`: The body is over 1 MB.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
@@ -14629,6 +14729,31 @@
               }
             }
           },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "content": {
               "application/json": {
@@ -15247,6 +15372,31 @@
               }
             },
             "description": "`too_large`: The body is over 1 MB.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
@@ -15996,6 +16146,31 @@
               }
             },
             "description": "`too_large`: The body is over 1 MB.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
@@ -16781,6 +16956,31 @@
               }
             }
           },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "422": {
             "content": {
               "application/json": {
@@ -17172,6 +17372,31 @@
               }
             },
             "description": "`too_large`: The body is over 1 MB.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
@@ -17893,6 +18118,31 @@
               }
             }
           },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "content": {
               "application/json": {
@@ -18369,6 +18619,31 @@
               }
             }
           },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "422": {
             "content": {
               "application/json": {
@@ -18774,6 +19049,31 @@
               }
             }
           },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "content": {
               "application/json": {
@@ -19146,6 +19446,31 @@
               }
             }
           },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "content": {
               "application/json": {
@@ -19437,6 +19762,31 @@
               }
             },
             "description": "`too_large`: The body is over 1 MB.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
@@ -19756,6 +20106,31 @@
               }
             }
           },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "content": {
               "application/json": {
@@ -20064,6 +20439,31 @@
               }
             },
             "description": "`too_large`: The body is over 1 MB.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
@@ -21941,6 +22341,31 @@
               }
             }
           },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "422": {
             "content": {
               "application/json": {
@@ -22493,6 +22918,31 @@
               }
             },
             "description": "`too_large`: The body is over 1 MB.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
@@ -23410,6 +23860,31 @@
               }
             }
           },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "content": {
               "application/json": {
@@ -23922,6 +24397,31 @@
               }
             }
           },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "content": {
               "application/json": {
@@ -24393,6 +24893,31 @@
               }
             }
           },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "content": {
               "application/json": {
@@ -24850,6 +25375,31 @@
               }
             },
             "description": "`too_large`: The body is over 1 MB.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
@@ -25326,6 +25876,31 @@
               }
             },
             "description": "`too_large`: The body is over 1 MB.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
@@ -25826,6 +26401,31 @@
               }
             },
             "description": "`too_large`: The body is over 1 MB.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
@@ -26626,6 +27226,31 @@
               }
             }
           },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "content": {
               "application/json": {
@@ -27097,6 +27722,31 @@
               }
             },
             "description": "`too_large`: The body is over 1 MB.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
@@ -27754,6 +28404,31 @@
               }
             }
           },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "content": {
               "application/json": {
@@ -28086,6 +28761,31 @@
               }
             },
             "description": "`too_large`: The body is over 1 MB.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
@@ -28453,6 +29153,31 @@
               }
             },
             "description": "`too_large`: The body is over 1 MB.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
@@ -29392,6 +30117,31 @@
               }
             }
           },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "content": {
               "application/json": {
@@ -30311,6 +31061,31 @@
               }
             }
           },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "content": {
               "application/json": {
@@ -31015,6 +31790,31 @@
               }
             }
           },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "content": {
               "application/json": {
@@ -31397,6 +32197,31 @@
               }
             }
           },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "content": {
               "application/json": {
@@ -31715,6 +32540,31 @@
               }
             },
             "description": "`too_large`: The body is over 1 MB.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
@@ -32212,6 +33062,31 @@
               }
             },
             "description": "`too_large`: The body is over 1 MB.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
@@ -32879,6 +33754,31 @@
               }
             }
           },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "content": {
               "application/json": {
@@ -33375,6 +34275,31 @@
               }
             }
           },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "content": {
               "application/json": {
@@ -33836,6 +34761,31 @@
               }
             },
             "description": "`too_large`: The body is over 1 MB.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
@@ -34620,6 +35570,31 @@
               }
             }
           },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "422": {
             "content": {
               "application/json": {
@@ -35338,6 +36313,31 @@
               }
             },
             "description": "`too_large`: The body is over 1 MB.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
@@ -38728,6 +39728,31 @@
               }
             }
           },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "content": {
               "application/json": {
@@ -39431,6 +40456,31 @@
               }
             }
           },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "content": {
               "application/json": {
@@ -39781,6 +40831,31 @@
               }
             },
             "description": "`too_large`: The body is over 1 MB.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
@@ -41143,6 +42218,31 @@
               }
             }
           },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "422": {
             "content": {
               "application/json": {
@@ -41594,6 +42694,31 @@
               }
             },
             "description": "`too_large`: The body is over 1 MB.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
@@ -42387,6 +43512,31 @@
               }
             }
           },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "422": {
             "content": {
               "application/json": {
@@ -42790,6 +43940,31 @@
               }
             }
           },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "content": {
               "application/json": {
@@ -43119,6 +44294,31 @@
               }
             },
             "description": "`too_large`: The body is over 1 MB.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
@@ -44214,6 +45414,31 @@
               }
             }
           },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "422": {
             "content": {
               "application/json": {
@@ -44902,6 +46127,31 @@
               }
             }
           },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "content": {
               "application/json": {
@@ -45290,6 +46540,31 @@
               }
             }
           },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "content": {
               "application/json": {
@@ -45662,6 +46937,31 @@
               }
             },
             "description": "`too_large`: The body is over 1 MB.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unsupported_encoding": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_encoding",
+                        "message": "Permintaan terkompresi tidak bisa diterima. Kirim ulang tanpa kompresi."
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`unsupported_encoding`: The body is compressed (`Content-Encoding`). Send it as it is.",
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
