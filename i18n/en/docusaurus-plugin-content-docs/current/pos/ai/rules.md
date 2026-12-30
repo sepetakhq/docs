@@ -34,11 +34,11 @@ These errors carry the latest list of shops in `details.shops`, so the assistant
 
 ## Retrying
 
-Tools that move stock or money accept `ref_id`, a UUID: `receive_stock`, `record_waste`, `record_production`, `record_expense`, `pay_expense`, `create_pay_link` and `create_transfer`. Send again with the same `ref_id`, and nothing happens twice. A new bill or transfer uses a new one.
+Tools that move stock or money accept `ref_id`, a UUID: `receive_stock`, `record_waste`, `record_production`, `record_expense`, `pay_expense`, `create_pay_link`, `create_transfer`, `create_purchase_order` and `correct_received`. Send again with the same `ref_id`, and nothing happens twice. A new bill or transfer uses a new one.
 
 Is `ref_id` empty in a tool that does not require it? The same call within about ten minutes is treated as a retry, and the answer is `already_recorded`. Do you really want to record it twice? Send a new `ref_id`.
 
-Sending, receiving and cancelling a transfer each happen only once; a retry answers `transfer_moved`. If `create_transfer` with `send: true` fails, `details.transfer_id` is the draft left behind: send it with `send_transfer`, or cancel it.
+Sending, receiving and cancelling a transfer each happen only once; a retry answers `transfer_moved`. If `create_transfer` with `send: true` fails, no transfer is created.
 
 ## Changing data safely
 

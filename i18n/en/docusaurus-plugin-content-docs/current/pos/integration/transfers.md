@@ -48,6 +48,14 @@ for i in t['lines']:                                          # one broke on the
 - Did everything arrive? Receive it with the body `{}`. Is something missing? List **all** lines with the quantity that arrived. What is missing goes into no stock at all.
 - **The same transfer counts only once**, even if it is received in two systems. The second one is answered with `X-Changed` `false`, or `409 transfer_moved` if the quantities differ.
 
+## Requests from another outlet
+
+`requested` `true`: the receiving outlet asked for the items (**Minta dari outlet lain**, Ask another outlet), and `qty_requested` on each line is what was asked. While it is still a `draft`, the sending outlet has not agreed, and `send` sends everything asked. **Do not send every `draft` automatically.** In the backoffice, the sender can lower the quantities: `qty` 0 means that line was not sent.
+
+## Corrected quantities
+
+After `received`, the business can correct `qty_received` in the backoffice. The transfer arrives again through the cursor, so replace your copy. The stock shows up as a [`receipt_fix`](/pos/integration/edit-stock#movements) movement.
+
 ## Copying transfers
 
 `GET /shops/{shop}/transfers` uses a [cursor](/pos/integration/sales), and `GET /shops/{shop}/transfers/{id}` reads one. In the list of [stock movements](/pos/integration/edit-stock#movements), `ref_id` points to the ID of the transfer. Do not count the same items from both lists.

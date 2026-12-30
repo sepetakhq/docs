@@ -93,7 +93,7 @@ Each line in `details.lines` has an `index` (from 0) and a `code`:
 | `409 confirm_needed`    | Something looks like a typing mistake: a price, the total of a `paid` order, or a promotion that makes items free. Nothing was saved yet. `message` and `details` explain it. | Show it to a person. If it is correct, send it again with `"confirm": true`.           |
 | `409 plan_limit`        | The capacity of the shop's plan is full. `details` holds `quota`, `used` and `max`.                                                                                           | Archive products, or the shop owner upgrades the plan.                                 |
 | `409 conflict`          | Someone changed it at the same moment.                                                                                                                                        | Read it again, then retry.                                                             |
-| `409 unit_locked`       | The unit cannot be changed while there is still stock, an open order or a recipe.                                                                                             | Leave the unit as it is.                                                               |
+| `409 unit_locked`       | The unit cannot be changed while there is stock, a recipe, an open order, or an unfinished transfer or purchase order.                                                        | Leave the unit as it is.                                                               |
 | `409 recipes_off`       | The shop has not turned on **Resep & bahan baku** (Recipes & ingredients).                                                                                                    | The shop owner turns it on. Do not send `ingredient`.                                  |
 | `409 ingredient_in_use` | This product or variant is an ingredient of a recipe. `details.products` names the finished products.                                                                         | Change the recipe first.                                                               |
 | `400 recipe_invalid`    | The recipe is wrong, or blocks this change. When you send a recipe, `details` gives `field`, `code` and `line` (from 0).                                                      | Fix the recipe.                                                                        |
@@ -102,17 +102,18 @@ Each line in `details.lines` has an `index` (from 0) and a `code`:
 
 ### Variants, categories and recipes
 
-| Status and code           | Meaning                                                                                       | What to do                                                    |
-| ------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| `409 no_variants`         | The product has no variants.                                                                  | Add the first one in the backoffice, or create a new product. |
-| `409 variant_exists`      | A variant with those options already exists, with another SKU. `details.variant_id` names it. | Use that variant.                                             |
-| `409 variant_has_stock`   | An outlet still has stock of it, above or below 0. `details.outlets` names them.              | Set it to 0 at each outlet first.                             |
-| `409 variant_in_orders`   | There are open orders with this variant. `details.order_ids` names them.                      | Wait until they are done, or cancel them.                     |
-| `409 variant_in_transfer` | There are transfers that have not been received. `details.transfer_ids` names them.           | Receive or cancel the transfers.                              |
-| `409 last_variant`        | This is the last variant.                                                                     | Archive the product.                                          |
-| `409 category_exists`     | Another category already uses that name. `details.key` names it.                              | Use that category, or another name.                           |
-| `409 category_in_use`     | There is a promotion for this category, possibly archived. `details.promotions` names it.     | Change the category in the promotion first.                   |
-| `409 stock_held`          | `at_sale` cannot be turned on while the product has stock.                                    | Set its stock to 0 first.                                     |
+| Status and code                 | Meaning                                                                                                           | What to do                                                    |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| `409 no_variants`               | The product has no variants.                                                                                      | Add the first one in the backoffice, or create a new product. |
+| `409 variant_exists`            | A variant with those options already exists, with another SKU. `details.variant_id` names it.                     | Use that variant.                                             |
+| `409 variant_has_stock`         | An outlet still has stock of it, above or below 0. `details.outlets` names them.                                  | Set it to 0 at each outlet first.                             |
+| `409 variant_in_orders`         | There are open orders with this variant. `details.order_ids` names them.                                          | Wait until they are done, or cancel them.                     |
+| `409 variant_in_transfer`       | There are transfers that have not been received. `details.transfer_ids` names them.                               | Receive or cancel the transfers.                              |
+| `409 variant_in_purchase_order` | It is on a purchase order that is not received or cancelled. `details.purchase_order_ids` names them, at most 20. | Receive or cancel the purchase orders.                        |
+| `409 last_variant`              | This is the last variant.                                                                                         | Archive the product.                                          |
+| `409 category_exists`           | Another category already uses that name. `details.key` names it.                                                  | Use that category, or another name.                           |
+| `409 category_in_use`           | There is a promotion for this category, possibly archived. `details.promotions` names it.                         | Change the category in the promotion first.                   |
+| `409 stock_held`                | `at_sale` cannot be turned on while the product has stock.                                                        | Set its stock to 0 first.                                     |
 
 ### Changing orders
 

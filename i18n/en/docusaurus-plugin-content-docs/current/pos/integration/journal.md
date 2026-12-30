@@ -74,6 +74,8 @@ From the [list of expenses](/pos/integration/expenses), on the date `spent_on`:
 
 Then each `payments[]` on the date `paid_on`: debit Accounts payable, credit bank or cash. For `source` `drawer`, the credit is Clearing CASH. That money also appears in the shift's `cash_moves`, so book it once. Pay (`payroll`) may already be booked by your payroll software.
 
+An unpaid `receipt` bill can change its `amount` or be deleted when the business [corrects what arrived](/pos/integration/expenses). Compare it with what you have booked, then book the difference. Deleted: reverse all of it.
+
 ## The journal program
 
 This program runs `sync.py` first, then books the difference between what should be there and what is already recorded. New orders, cancellations and late fees all take the same path, and running it twice doubles nothing.

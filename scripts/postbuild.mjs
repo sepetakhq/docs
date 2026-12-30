@@ -213,6 +213,7 @@ const APIS = [
       "Money is whole rupiah as an integer. Quantities are decimals in the sale unit: `1.25` is 1.25 kg. Times are UTC; a date alone is in the outlet's own time zone.",
       'To copy orders, products, stock or customers, send the `next_cursor` of each answer as `?cursor=` until `has_more` is false, store it, and go on from it next time. Upsert by `id`. Never copy by date: late offline sales and cancellations would be missed.',
       "Repeat safely with the same body: a new order or booking needs `external_id`, a new product or variant `sku`, and stock, transfers, productions, expenses, promotions and points an `Idempotency-Key`. Use the number of the document in the user's own system, never a random one made per attempt. A repeated product create answers `409 sku_taken`; `details.product_id` is then the product you already made.",
+      'A transfer `draft` with `requested` true is another outlet asking: sending it sends all that was asked. Send it only when a person agreed.',
       'Never invent an ID, a method or an app: read it first, from `GET /shops/{shop}`, the lists or your copy.',
       "`pay_by` `paid`, `/pay` and `/confirm-transfer` write down money that somebody already received. Call them only for money the user's system has seen, with the exact amount. No call moves money, takes cash or refunds.",
       'When a buyer comes as `deleted`, delete every copy and never send them again.',

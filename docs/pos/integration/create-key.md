@@ -27,14 +27,15 @@ Setiap kunci bisa membaca pesanan, produk, stok, transfer, promosi, reservasi, p
 
 ### Boleh melihat juga
 
-| Centang                 | Nama di API        | Yang terbuka                                                                                                                                                                                               |
-| ----------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Data pelanggan**      | `customer_contact` | Nama, HP, email, alamat, titik peta, dan catatan pembeli. Centang hanya jika memang perlu.                                                                                                                 |
-| **Harga modal & resep** | `cost`             | Harga modal dan resep produk, dan laporan laba-rugi.                                                                                                                                                       |
-| **Keuangan**            | `finance`          | [Pengeluaran](/pos/integration/expenses), [shift kasir, Saldo, dan penarikan](/pos/integration/bank-matching). Gaji ikut terlihat sebagai satu jumlah di pengeluaran, tanpa nama. Tidak bisa menarik uang. |
-| **Data kru**            | `staff`            | [Nama, peran, absensi, jadwal, dan komisi](/pos/integration/attendance). Beri tahu kru kalau datanya dikirim ke sistem lain.                                                                               |
+| Centang                    | Nama di API        | Yang terbuka                                                                                                                                                                                               |
+| -------------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Data pelanggan**         | `customer_contact` | Nama, HP, email, alamat, titik peta, dan catatan pembeli. Juga catatan pemasok dan pesan barang. Centang hanya jika memang perlu.                                                                          |
+| **Harga modal & resep**    | `cost`             | Harga modal dan resep produk, harga beli di pesan barang, dan laporan laba-rugi.                                                                                                                           |
+| **Keuangan**               | `finance`          | [Pengeluaran](/pos/integration/expenses), [shift kasir, Saldo, dan penarikan](/pos/integration/bank-matching). Gaji ikut terlihat sebagai satu jumlah di pengeluaran, tanpa nama. Tidak bisa menarik uang. |
+| **Data kru**               | `staff`            | [Nama, peran, absensi, jadwal, dan komisi](/pos/integration/attendance). Beri tahu kru kalau datanya dikirim ke sistem lain.                                                                               |
+| **Pemasok & pesan barang** | `purchases`        | [Pemasok dan pesan barang](/pos/integration/purchases). Kunci lama belum punya hak ini.                                                                                                                    |
 
-Tanpa hak **Data pelanggan** atau **Harga modal & resep**, field-nya tetap ada tetapi berisi `null`. `code` promosi dan `voucher_code` pesanan berisi `null` tanpa **Promo & poin**. Daftar keuangan dan kru dijawab `403 right_required`. `GET /key` menyebut hak mana yang menyala, jadi Anda tahu apakah `null` berarti kosong atau tidak diizinkan.
+Tanpa hak **Data pelanggan** atau **Harga modal & resep**, field-nya tetap ada tetapi berisi `null`. `code` promosi dan `voucher_code` pesanan berisi `null` tanpa **Promo & poin**. Daftar keuangan, kru, dan pemasok dijawab `403 right_required`. `GET /key` menyebut hak mana yang menyala, jadi Anda tahu apakah `null` berarti kosong atau tidak diizinkan.
 
 ### Bisa mengubah
 

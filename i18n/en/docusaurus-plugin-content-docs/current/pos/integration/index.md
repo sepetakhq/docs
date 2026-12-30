@@ -120,6 +120,13 @@ Ingredients and what the kitchen made.
 Send and receive goods.
 
 </div>
+<div className="pick">
+
+#### [Suppliers and purchase orders](/pos/integration/purchases)
+
+Copy purchases into your system.
+
+</div>
 </div>
 
 ### Orders

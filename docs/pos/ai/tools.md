@@ -39,21 +39,38 @@ Tanda ⚠ berarti alat itu menimpa atau menghapus sesuatu. Banyak aplikasi memin
 
 ## Stok
 
-| Alat                                                   | Untuk                                                                         | Akses  |
-| ------------------------------------------------------ | ----------------------------------------------------------------------------- | ------ |
-| `get_stock`, `list_low_stock`                          | Stok per outlet, dan yang hampir habis                                        | Baca   |
-| `get_stock_history`                                    | Barang masuk dan keluar                                                       | Baca   |
-| `get_daily_stock`                                      | Lembar **Stok hari ini** satu outlet                                          | Baca   |
-| `list_transfers`                                       | 100 transfer antar-outlet terakhir                                            | Baca   |
-| `list_productions`                                     | **Catat produksi** hari ini                                                   | Baca   |
-| `receive_stock`                                        | Barang datang. Harga belinya menjadi harga modal, dan `total` menjadi Belanja | Ubah   |
-| `record_waste`                                         | Barang rusak atau hilang                                                      | Ubah   |
-| `adjust_stock`                                         | Menetapkan jumlah stok                                                        | Ubah ⚠ |
-| `create_transfer`, `send_transfer`, `receive_transfer` | Memindahkan barang antar-outlet                                               | Ubah   |
-| `cancel_transfer`                                      | Membatalkan. Barang yang sudah dikirim kembali ke pengirim                    | Ubah ⚠ |
-| `set_recipe`                                           | Mengganti resep. Perlu **Resep & bahan baku**                                 | Ubah ⚠ |
-| `record_production`                                    | Mencatat produksi                                                             | Ubah   |
-| `cancel_production`                                    | Membatalkan produksi hari ini, sebelum hasilnya terjual atau dipindah         | Ubah ⚠ |
+| Alat                                                   | Untuk                                                                                                       | Akses  |
+| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- | ------ |
+| `get_stock`, `list_low_stock`                          | Stok per outlet, dan yang hampir habis                                                                      | Baca   |
+| `get_stock_history`                                    | Barang masuk dan keluar                                                                                     | Baca   |
+| `get_daily_stock`                                      | Lembar **Stok hari ini** satu outlet                                                                        | Baca   |
+| `list_transfers`                                       | 100 transfer antar-outlet terakhir                                                                          | Baca   |
+| `list_productions`                                     | **Catat produksi** hari ini                                                                                 | Baca   |
+| `receive_stock`                                        | Barang datang, juga untuk satu pesan barang. Harga belinya menjadi harga modal, dan `total` menjadi Belanja | Ubah   |
+| `record_waste`                                         | Barang rusak atau hilang                                                                                    | Ubah   |
+| `adjust_stock`                                         | Menetapkan jumlah stok                                                                                      | Ubah ⚠ |
+| `create_transfer`, `send_transfer`, `receive_transfer` | Memindahkan atau meminta barang antar-outlet. Yang dikirim bisa kurang dari draf                            | Ubah   |
+| `cancel_transfer`                                      | Membatalkan. Barang yang sudah dikirim kembali ke pengirim                                                  | Ubah ⚠ |
+| `set_recipe`                                           | Mengganti resep. Perlu **Resep & bahan baku**                                                               | Ubah ⚠ |
+| `record_production`                                    | Mencatat produksi                                                                                           | Ubah   |
+| `cancel_production`                                    | Membatalkan produksi hari ini, sebelum hasilnya terjual atau dipindah                                       | Ubah ⚠ |
+
+## Pemasok & pesan barang
+
+Perlu **Pemasok & pesan barang** menyala, kecuali `correct_received` untuk transfer. Membuat dan mengubah pesan barang juga perlu paket Tumbuh atau Skala.
+
+| Alat                    | Untuk                                                         | Akses  |
+| ----------------------- | ------------------------------------------------------------- | ------ |
+| `list_suppliers`        | Pemasok, dan yang masih terutang                              | Baca   |
+| `list_purchase_orders`  | Pesan barang                                                  | Baca   |
+| `save_supplier`         | Menambah, mengubah, atau mengarsipkan pemasok                 | Ubah ⚠ |
+| `create_purchase_order` | Membuat pesan barang                                          | Ubah   |
+| `update_purchase_order` | Mengubah catatan atau barangnya                               | Ubah ⚠ |
+| `cancel_purchase_order` | Membatalkan                                                   | Ubah ⚠ |
+| `bill_purchase_order`   | Mengisi total nota pesan barang yang sudah diterima           | Ubah   |
+| `correct_received`      | Membetulkan jumlah yang datang, di pesan barang atau transfer | Ubah ⚠ |
+
+Pesan barang yang tersimpan berarti sudah dipesan. Asisten tidak mengirim apa pun ke pemasok: ia memberi Anda teks dan link WhatsApp untuk Anda kirim sendiri.
 
 ## Pesanan dan pelanggan
 

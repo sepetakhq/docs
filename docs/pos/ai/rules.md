@@ -34,11 +34,11 @@ Kesalahan ini membawa daftar toko terbaru di `details.shops`, jadi asisten bisa 
 
 ## Mengulang
 
-Alat yang memindahkan stok atau uang menerima `ref_id`, sebuah UUID: `receive_stock`, `record_waste`, `record_production`, `record_expense`, `pay_expense`, `create_pay_link`, dan `create_transfer`. Kirim lagi dengan `ref_id` yang sama, dan tidak ada yang terjadi dua kali. Tagihan atau transfer baru memakai yang baru.
+Alat yang memindahkan stok atau uang menerima `ref_id`, sebuah UUID: `receive_stock`, `record_waste`, `record_production`, `record_expense`, `pay_expense`, `create_pay_link`, `create_transfer`, `create_purchase_order`, dan `correct_received`. Kirim lagi dengan `ref_id` yang sama, dan tidak ada yang terjadi dua kali. Tagihan atau transfer baru memakai yang baru.
 
 `ref_id` kosong di alat yang tidak mewajibkannya? Panggilan yang sama dalam sekitar sepuluh menit dianggap pengulangan, dan jawabannya `already_recorded`. Memang ingin mencatat dua kali? Kirim `ref_id` baru.
 
-Mengirim, menerima, dan membatalkan transfer masing-masing hanya terjadi sekali; pengulangannya dijawab `transfer_moved`. Kalau `create_transfer` dengan `send: true` gagal, `details.transfer_id` adalah draf yang tertinggal: kirim dengan `send_transfer`, atau batalkan.
+Mengirim, menerima, dan membatalkan transfer masing-masing hanya terjadi sekali; pengulangannya dijawab `transfer_moved`. Kalau `create_transfer` dengan `send: true` gagal, tidak ada transfer yang dibuat.
 
 ## Mengubah dengan aman
 

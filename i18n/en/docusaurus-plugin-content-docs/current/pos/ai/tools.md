@@ -39,21 +39,38 @@ The ⚠ mark means the tool overwrites or deletes something. Many apps ask for y
 
 ## Stock
 
-| Tool                                                   | For                                                                                                   | Access   |
-| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- | -------- |
-| `get_stock`, `list_low_stock`                          | Stock per outlet, and what is almost out                                                              | Read     |
-| `get_stock_history`                                    | Items in and out                                                                                      | Read     |
-| `get_daily_stock`                                      | The **Stok hari ini** (Stock today) sheet of one outlet                                               | Read     |
-| `list_transfers`                                       | The last 100 transfers between outlets                                                                | Read     |
-| `list_productions`                                     | Today's **Catat produksi** (Record production)                                                        | Read     |
-| `receive_stock`                                        | Items that arrive. Their purchase price becomes the cost, and `total` becomes **Belanja** (Purchases) | Change   |
-| `record_waste`                                         | Damaged or lost items                                                                                 | Change   |
-| `adjust_stock`                                         | Setting the stock quantity                                                                            | Change ⚠ |
-| `create_transfer`, `send_transfer`, `receive_transfer` | Moving items between outlets                                                                          | Change   |
-| `cancel_transfer`                                      | Cancelling. Items already sent go back to the sender                                                  | Change ⚠ |
-| `set_recipe`                                           | Replacing a recipe. Needs **Resep & bahan baku** (Recipes & ingredients)                              | Change ⚠ |
-| `record_production`                                    | Recording production                                                                                  | Change   |
-| `cancel_production`                                    | Cancelling today's production, before the result is sold or moved                                     | Change ⚠ |
+| Tool                                                   | For                                                                                                                              | Access   |
+| ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| `get_stock`, `list_low_stock`                          | Stock per outlet, and what is almost out                                                                                         | Read     |
+| `get_stock_history`                                    | Items in and out                                                                                                                 | Read     |
+| `get_daily_stock`                                      | The **Stok hari ini** (Stock today) sheet of one outlet                                                                          | Read     |
+| `list_transfers`                                       | The last 100 transfers between outlets                                                                                           | Read     |
+| `list_productions`                                     | Today's **Catat produksi** (Record production)                                                                                   | Read     |
+| `receive_stock`                                        | Items that arrive, also for a purchase order. Their purchase price becomes the cost, and `total` becomes **Belanja** (Purchases) | Change   |
+| `record_waste`                                         | Damaged or lost items                                                                                                            | Change   |
+| `adjust_stock`                                         | Setting the stock quantity                                                                                                       | Change ⚠ |
+| `create_transfer`, `send_transfer`, `receive_transfer` | Moving items between outlets, or asking for them. Less than the draft can be sent                                                | Change   |
+| `cancel_transfer`                                      | Cancelling. Items already sent go back to the sender                                                                             | Change ⚠ |
+| `set_recipe`                                           | Replacing a recipe. Needs **Resep & bahan baku** (Recipes & ingredients)                                                         | Change ⚠ |
+| `record_production`                                    | Recording production                                                                                                             | Change   |
+| `cancel_production`                                    | Cancelling today's production, before the result is sold or moved                                                                | Change ⚠ |
+
+## Suppliers and purchase orders
+
+Needs **Pemasok & pesan barang** switched on, except `correct_received` on a transfer. Creating and changing a purchase order also needs the plan Tumbuh or Skala.
+
+| Tool                    | For                                                        | Access   |
+| ----------------------- | ---------------------------------------------------------- | -------- |
+| `list_suppliers`        | Suppliers, and what is still owed                          | Read     |
+| `list_purchase_orders`  | Purchase orders                                            | Read     |
+| `save_supplier`         | Adding, changing or archiving a supplier                   | Change ⚠ |
+| `create_purchase_order` | Creating a purchase order                                  | Change   |
+| `update_purchase_order` | Changing its note or items                                 | Change ⚠ |
+| `cancel_purchase_order` | Cancelling                                                 | Change ⚠ |
+| `bill_purchase_order`   | Filling in the invoice total of a received purchase order  | Change   |
+| `correct_received`      | Correcting what arrived, on a purchase order or a transfer | Change ⚠ |
+
+A saved purchase order counts as ordered. The assistant sends nothing to the supplier: it gives you the text and a WhatsApp link to send yourself.
 
 ## Orders and customers
 
