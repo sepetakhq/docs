@@ -249,6 +249,7 @@ Hanya perlu angkanya? Ambil langsung dari [Laporan](/pos/integration/reports). P
 | `expenses`                                      | [Pengeluaran](/pos/integration/expenses)                            |
 | `cash-shifts`, `balance/entries`, `withdrawals` | [Shift kasir, Saldo, dan penarikan](/pos/integration/bank-matching) |
 | `transfers`                                     | [Transfer antar-outlet](/pos/integration/transfers)                 |
+| `suppliers`, `purchase-orders`                  | [Pemasok & pesan barang](/pos/integration/purchases)                |
 | `reservations`                                  | [Reservasi](/pos/integration/tables)                                |
 | `promotions`                                    | [Promosi dan voucher](/pos/integration/promotions)                  |
 

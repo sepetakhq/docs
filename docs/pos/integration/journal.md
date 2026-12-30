@@ -74,6 +74,8 @@ Dari [daftar pengeluaran](/pos/integration/expenses), di tanggal `spent_on`:
 
 Lalu tiap `payments[]` di tanggal `paid_on`: debit Utang usaha, kredit bank atau kas. Untuk `source` `drawer`, kreditnya penampung CASH. Uang itu juga muncul di `cash_moves` shiftnya, jadi bukukan sekali. Gaji (`payroll`) mungkin sudah dibukukan software gaji Anda.
 
+Tagihan `receipt` yang belum dibayar bisa berubah `amount`-nya atau terhapus saat bisnis [membetulkan barang yang datang](/pos/integration/expenses). Bandingkan dengan yang sudah Anda bukukan, lalu bukukan selisihnya. Terhapus: balik seluruhnya.
+
 ## Program jurnal
 
 Program ini menjalankan `sinkron.py` dulu, lalu membukukan selisih antara yang seharusnya dan yang sudah tercatat. Pesanan baru, pembatalan, dan biaya yang menyusul memakai jalan yang sama, dan menjalankannya dua kali tidak menggandakan apa pun.

@@ -249,6 +249,7 @@ Only need the figures? Get them directly from [Reports](/pos/integration/reports
 | `expenses`                                      | [Expenses](/pos/integration/expenses)                                |
 | `cash-shifts`, `balance/entries`, `withdrawals` | [Cash shifts, Saldo and withdrawals](/pos/integration/bank-matching) |
 | `transfers`                                     | [Transfers between outlets](/pos/integration/transfers)              |
+| `suppliers`, `purchase-orders`                  | [Suppliers and purchase orders](/pos/integration/purchases)          |
 | `reservations`                                  | [Reservations](/pos/integration/tables)                              |
 | `promotions`                                    | [Promotions and vouchers](/pos/integration/promotions)               |
 

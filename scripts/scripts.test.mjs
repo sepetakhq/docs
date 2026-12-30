@@ -360,6 +360,8 @@ test('every MCP tool of the code is on the tools page, and no other', {skip: !ba
   const label = {reads: 'Baca', writes: 'Ubah', destroys: 'Ubah\u00a0⚠', photo: 'Ubah'};
   // Opening the photo box changes nothing, but it is offered only with write access.
   kinds.set('open_photo_box', 'photo');
+  // Closed on the live server (SHOP_PIXEL=false): no shop is offered it yet.
+  kinds.delete('get_meta_pixel');
   const listed = new Map();
   for (const row of page('pos/ai/tools').matchAll(/^\| (`.*?) +\| .* \| ([^|]+?) +\|$/gm))
     for (const [, tool] of row[1].matchAll(/`([a-z_]+)`/g)) listed.set(tool, row[2]);
@@ -625,6 +627,7 @@ test('the samples are whole programs and call the live address', () => {
       'malam.mjs',
       'meja.py',
       'pelanggan.py',
+      'pembelian.py',
       'pesan.py',
       'pesanan.mjs',
       'pesanan.php',
@@ -961,6 +964,8 @@ test("the limits are the code's", () => {
     'customers',
     'expenses',
     'transfers',
+    'suppliers',
+    'purchase-orders',
     'reservations',
     'promotions',
     'withdrawals',

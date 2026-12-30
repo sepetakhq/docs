@@ -48,6 +48,14 @@ for b in t['lines']:                                          # satu pecah di ja
 - Semuanya datang utuh? Terima dengan isi `{}`. Ada yang kurang? Sebutkan **semua** baris dengan jumlah yang datang. Yang kurang tidak masuk stok mana pun.
 - **Transfer yang sama hanya terhitung sekali**, walau diterima di dua sistem. Yang kedua dijawab `X-Changed` `false`, atau `409 transfer_moved` kalau jumlahnya beda.
 
+## Permintaan dari outlet lain
+
+`requested` `true`: outlet tujuan yang meminta barangnya (**Minta dari outlet lain**), dan `qty_requested` di tiap baris adalah yang diminta. Selama masih `draft`, outlet pengirim belum setuju, dan `send` mengirim semua yang diminta. **Jangan mengirim setiap `draft` secara otomatis.** Di backoffice, pengirim bisa mengurangi jumlahnya: `qty` 0 berarti baris itu tidak dikirim.
+
+## Jumlah yang dibetulkan
+
+Sesudah `received`, bisnis bisa membetulkan `qty_received` di backoffice. Transfernya datang lagi lewat cursor, jadi ganti salinan Anda. Stoknya muncul sebagai pergerakan [`receipt_fix`](/pos/integration/edit-stock#pergerakan).
+
 ## Menyalin transfer
 
 `GET /shops/{shop}/transfers` memakai [cursor](/pos/integration/sales), dan `GET /shops/{shop}/transfers/{id}` membaca satu. Di daftar [pergerakan stok](/pos/integration/edit-stock#pergerakan), `ref_id` menunjuk ID transfernya. Jangan menghitung barang yang sama dari kedua daftar.

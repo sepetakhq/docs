@@ -120,6 +120,13 @@ Bahan baku dan hasil dapur.
 Kirim dan terima barang.
 
 </div>
+<div className="pick">
+
+#### [Pemasok & pesan barang](/pos/integration/purchases)
+
+Salin pembelian ke sistem Anda.
+
+</div>
 </div>
 
 ### Pesanan

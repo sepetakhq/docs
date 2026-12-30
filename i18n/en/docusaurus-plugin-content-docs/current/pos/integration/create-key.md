@@ -27,14 +27,15 @@ Every key can read orders, products, stock, transfers, promotions, reservations,
 
 ### Can also see
 
-| Tick                                     | Name in the API    | What it opens                                                                                                                                                                                        |
-| ---------------------------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Data pelanggan** (Customer data)       | `customer_contact` | The buyer's name, phone, email, address, map point and notes. Tick it only if it is really needed.                                                                                                   |
-| **Harga modal & resep** (Cost & recipes) | `cost`             | Product costs and recipes, and the profit and loss report.                                                                                                                                           |
-| **Keuangan** (Finance)                   | `finance`          | [Expenses](/pos/integration/expenses), [cash shifts, Saldo and withdrawals](/pos/integration/bank-matching). Pay is visible too, as one amount in expenses, without names. It cannot withdraw money. |
-| **Data kru** (Staff data)                | `staff`            | [Names, roles, attendance, schedules and commission](/pos/integration/attendance). Tell the staff if their data is sent to another system.                                                           |
+| Tick                                                       | Name in the API    | What it opens                                                                                                                                                                                        |
+| ---------------------------------------------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Data pelanggan** (Customer data)                         | `customer_contact` | The buyer's name, phone, email, address, map point and notes. Also the notes on suppliers and purchase orders. Tick it only if it is really needed.                                                  |
+| **Harga modal & resep** (Cost & recipes)                   | `cost`             | Product costs and recipes, the purchase prices on purchase orders, and the profit and loss report.                                                                                                   |
+| **Keuangan** (Finance)                                     | `finance`          | [Expenses](/pos/integration/expenses), [cash shifts, Saldo and withdrawals](/pos/integration/bank-matching). Pay is visible too, as one amount in expenses, without names. It cannot withdraw money. |
+| **Data kru** (Staff data)                                  | `staff`            | [Names, roles, attendance, schedules and commission](/pos/integration/attendance). Tell the staff if their data is sent to another system.                                                           |
+| **Pemasok & pesan barang** (Suppliers and purchase orders) | `purchases`        | [Suppliers and purchase orders](/pos/integration/purchases). Older keys do not have this right.                                                                                                      |
 
-Without the right **Data pelanggan** or **Harga modal & resep**, the fields are still there but hold `null`. A promotion's `code` and an order's `voucher_code` hold `null` without **Promo & poin** (Promotions & points). Finance and staff lists answer `403 right_required`. `GET /key` tells you which rights are on, so you know whether `null` means empty or not allowed.
+Without the right **Data pelanggan** or **Harga modal & resep**, the fields are still there but hold `null`. A promotion's `code` and an order's `voucher_code` hold `null` without **Promo & poin** (Promotions & points). Finance, staff and supplier lists answer `403 right_required`. `GET /key` tells you which rights are on, so you know whether `null` means empty or not allowed.
 
 ### Can change
 
